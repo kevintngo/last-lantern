@@ -1,4 +1,7 @@
-export type TowerKind = 'archer' | 'bombard' | 'storm' | 'guard';
+export type CoreTower = 'archer' | 'bombard' | 'storm' | 'guard';
+/** Each level after the first has one tower of its own, built once per game there. */
+export type UniqueTower = 'beehive' | 'heron' | 'hearth' | 'harpoon' | 'mirror' | 'quench' | 'orrery';
+export type TowerKind = CoreTower | UniqueTower;
 export type EnemyKind =
   | 'snuffer' | 'wickrat' | 'ironlid' | 'gloombat' | 'boss'
   | 'strawjack' | 'thistlekin' | 'gourdbrute' | 'rookwing' | 'barleymow'
@@ -48,6 +51,8 @@ export interface EnemyDef {
   enrage?: { at: number; speed: number };
   /** Calls up helpers as it walks. */
   summon?: { kind: EnemyKind; count: number; cd: number };
+  /** Runs hot: cold water cracks its armour twice as deep. */
+  hot?: boolean;
   /** Which sound it makes when it goes. */
   voice?: 'goblin' | 'squeak' | 'splash' | 'bat';
   /** Short tags shown on the "new foe" card. */
@@ -68,6 +73,20 @@ export interface TowerLevel {
   soldierHp?: number;
   soldierArmor?: number;
   respawn?: number;
+  /** Seconds a swarm stings, a soaking or a mark lasts. */
+  dur?: number;
+  /** Share of a foe's armour taken off while it is heated or soaked. */
+  melt?: number;
+  /** Extra damage a marked foe takes from everything (0.25 = a quarter more). */
+  mark?: number;
+  /** Foes marked at once. */
+  targets?: number;
+  /** Seconds a harpooned flyer is held down on the road. */
+  ground?: number;
+  /** A ray heats up to this many times its first strength the longer it holds one foe. */
+  ramp?: number;
+  /** Share of armour a shot goes straight through. */
+  pierce?: number;
   /** One-line summary of what this tier adds, for the upgrade button. */
   note: string;
 }
@@ -79,6 +98,10 @@ export interface TowerDef {
   damage: DamageKind;
   hitsAir: boolean;
   levels: TowerLevel[];
+  /** The one level this tower belongs to (built once there); core towers have none. */
+  home?: LevelId;
+  /** Words for the card's subtitle when the usual "damage · reach" does not say it. */
+  kindWord?: string;
 }
 
 export interface SpellDef {
@@ -182,6 +205,10 @@ export interface LevelDef {
   startGold: number;
   /** Every foe on this level has its health multiplied by this. */
   hp: number;
+  /** What a foe of the last wave pays, as a share of its bounty, falling evenly over the last third of the waves. */
+  latePay?: number;
+  /** And by this on one layout or the other, so both play about as hard. */
+  layoutHp?: Partial<Record<Variant, number>>;
   /** The last wave's foes are this much tougher again (0.5 = half as tough again), rising evenly from the first wave. */
   ramp?: number;
   waves: WaveDef[];

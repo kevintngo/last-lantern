@@ -1,11 +1,12 @@
 import { angDiff, clamp, easeOutBack, lerp, sat } from '../core/math';
 import { EMBER, MECH, SOLDIERS, TOWERS } from '../data/defs';
-import type { LayoutData, LevelTheme, TowerKind } from '../data/types';
+import type { LayoutData, LevelTheme, SoldierKind, TowerKind } from '../data/types';
 import type { Anim, TowerMarks } from '../render/atlas';
 import type { Renderer } from '../render/renderer';
 import type { MechEvent } from '../sim/mech';
 import type { PathSample } from '../sim/path';
-import { LANE_PX, hopPhase, type Enemy, type GameEvent, type Soldier, type Tower, type World } from '../sim/world';
+import { HERON_SPEED, LANE_PX, POSE_TIME, RAY_WARM, hopPhase, type Enemy, type GameEvent, type Shot, type Soldier, type Swarm, type Tower, type World } from '../sim/world';
+import { CHEER_TIME, DEATH_TIME, FLINCH_TIME, GLOAT_TIME, HOLDS, POSE_DRAWING, READY_BEAT, attackTime, drawingAt } from './acting';
 import { spriteOf } from './sprites';
 
 /** Things the view asks the rest of the game to do. */
@@ -26,6 +27,14 @@ const CANNON_ANGLES = [
   [0, 25, 55, 90, 125, 155, 180, 195, 235, 270, 305, 335],
 ];
 const FLY_ALT = 1.55;
+/** How high a flyer pinned by a harpoon skims along, metres. */
+const LOW_ALT = 0.32;
+/** The heron: how tall it is drawn, metres, how long its stab takes, and how high it bows its flight. */
+const HERON_H = 0.86;
+const STAB_TIME = 0.56;
+const HERON_ARC = 0.55;
+/** The flame in each hearth's fire, by tier: the open pit, the oven, the forge. */
+const HEARTH_FLAME = [0.5, 0.36, 0.42];
 /**
  * Standing about: the settled drawings from each fighter's own sheet, held as a slow moving hold
  * (drawing number, seconds held).
@@ -62,6 +71,19 @@ interface EnemyView {
   /** Seconds before another hit may flash this one again. */
   cool: number;
   lastStep: number;
+  /** How far through its walk it is, in whole cycles, and the seconds one cycle takes at full speed. */
+  cyc: number;
+  cycT: number;
+  poseSeq: number;
+  /** A flyer knocked about in the air: seconds into the tumble, or -1. */
+  flinch: number;
+  hp: number;
+  /** A turn waiting for the next footfall, and how long it has waited. */
+  wantDir: 0 | 1 | 2;
+  wantFlip: boolean;
+  waited: number;
+  /** How high it flies just now, metres: a flyer pinned by a harpoon sinks, and rises again when it shakes free. */
+  alt: number;
 }
 interface SoldierView {
   t: number;
@@ -73,6 +95,10 @@ interface SoldierView {
   atkSeq: number;
   hitSeq: number;
   flash: number;
+  /** Seconds into a flinch, or -1. */
+  flinch: number;
+  /** Seconds into a cheer (negative while waiting for its turn), or null. */
+  cheer: number | null;
 }
 interface TowerView {
   shotSeq: number;
@@ -85,6 +111,53 @@ interface TowerView {
   pop: number;
   fromLevel: number;
   glow: number;
+  /** A heron roost's bird, once it has been seen. */
+  bird: Bird | null;
+  /** Seconds since this tower last made a sound of its own (the ones that would chime on every shot wait a while). */
+  quiet: number;
+}
+/**
+ * The heron off a roost. It sits on its perch until the roost fires, flies out along the shot, stabs, and flies home.
+ * Positions are map pixels: the ground point under it and how high above that it is.
+ */
+interface Bird {
+  state: 'perch' | 'out' | 'stab' | 'home';
+  t: number;
+  x: number;
+  y: number;
+  alt: number;
+  x0: number;
+  y0: number;
+  alt0: number;
+  dur: number;
+  shot: Shot | null;
+  flip: boolean;
+  /** Where its stab lands: height above the ground. */
+  alt1: number;
+}
+/** A harpoon in flight, then being wound back in on its line. */
+interface Harpoon {
+  shot: Shot;
+  tower: Tower;
+  /** Map pixels: where it leaves the gun and how high above its tower's ground that is; how high it passes its mark. */
+  mx: number;
+  my: number;
+  h0: number;
+  hT: number;
+  /** Where along its flight it passes its mark (0..1). */
+  uT: number;
+  /** Seconds into the wind-back, or -1 while it is still flying; and where it stopped. */
+  reel: number;
+  ex: number;
+  ey: number;
+  rot: number;
+}
+/** The thin line an orrery draws to each foe it marks. */
+interface Thread {
+  x: number;
+  y: number;
+  e: Enemy;
+  t: number;
 }
 interface Fx {
   an: Anim;
@@ -102,6 +175,9 @@ interface Fx {
 }
 /** A foe that has got past the defence, in the air on its way to the flame. */
 interface Leaper {
+  /** A boss first stands and gloats for this long, playing `pre`. */
+  wait: number;
+  pre: Anim | null;
   an: Anim;
   fr: number;
   x0: number;
@@ -215,6 +291,8 @@ export class GameView {
   private scorch: { x: number; y: number; t: number; s: number }[] = [];
   private motes: Mote[] = [];
   private leapers: Leaper[] = [];
+  /** Foes on the field last frame: when that drops to none, the wave is beaten. */
+  private foesWere = 0;
   private sparks: Spark[] = [];
   /** Lives the sim has already taken whose taker has not reached the flame yet: the counter waits for the hit. */
   livesInFlight = 0;
@@ -239,6 +317,10 @@ export class GameView {
   private lensT = 0;
   private puffT = 0;
   private forkSide: [number, number] = [-1, 1];
+  private harpoons: Harpoon[] = [];
+  private threads: Thread[] = [];
+  /** How far each swarm of bees has spread out over its foes (0 bunched up, 1 spread over them). */
+  private readonly spread = new Map<number, number>();
   private lx = 0;
   private ly = 0;
   private llv = 0;
@@ -253,6 +335,10 @@ export class GameView {
     for (const n of ['flame', 'puff', 'explosion', 'flash', 'spark', 'ember_hit', 'coin', 'meteor', 'heal', 'sparkle']) this.A[n] = r.atlas.get('fx.' + n);
     for (const n of ['scaffold', 'arrow', 'bomb', 'block', 'mallet', 'flag', 'scorch', 'shield', 'lantern']) this.A[n] = r.atlas.get('prop.' + n);
     for (const n of ['jet', 'shatter']) if (r.atlas.has('fx.' + n)) this.A[n] = r.atlas.get('fx.' + n);
+    // the level's own tower and what it throws (only the level whose tower it is has these loaded)
+    for (const n of ['bee', 'harpoon', 'drop', 'star']) if (r.atlas.has('prop.' + n)) this.A[n] = r.atlas.get('prop.' + n);
+    if (r.atlas.has('fx.splash')) this.A.splash = r.atlas.get('fx.splash');
+    for (const n of ['perch', 'fly_side', 'strike']) if (r.atlas.has('heron.' + n)) this.A['heron_' + n] = r.atlas.get('heron.' + n);
     for (const n of ['brazier', 'bale', 'signpost', 'ice', 'buoy', 'straw', 'raft']) if (r.atlas.has('mech.' + n)) this.MA[n] = r.atlas.get('mech.' + n);
     const f = world.mech.fork;
     if (f) {
@@ -265,6 +351,23 @@ export class GameView {
 
   private heightScale(sprite: string, height: number): number {
     return height / this.r.atlas.heightOf(sprite);
+  }
+
+  /**
+   * Seconds one walk cycle takes at full speed: as long as the drawn stride takes to cover the ground, so the feet stay
+   * put. The heavy ones move far slower than their legs are long; for them the beat is kept from dragging.
+   */
+  private cycleTime(sprite: string, e: Enemy): number {
+    const stride = this.r.atlas.strideOf(sprite);
+    if (e.flying || e.def.hop || !stride) return 0.72;
+    const m = stride * (e.def.height / this.r.atlas.heightOf(sprite));
+    return clamp(m / e.def.speed, 0.5, e.def.boss ? 1.3 : e.def.height >= 2 ? 1.1 : 1.0);
+  }
+
+  private soldierCycle(kind: SoldierKind): number {
+    const d = SOLDIERS[kind];
+    const stride = this.r.atlas.strideOf(kind) || 1.4;
+    return clamp((stride * (d.height / this.r.atlas.heightOf(kind))) / d.speed, 0.4, 1);
   }
 
   private px(x: number): number {
@@ -289,7 +392,7 @@ export class GameView {
           if (this.r.atlas.has(name)) {
             this.lightAt(x, y);
             const tint = this.tintFor(Math.max(this.llv, 0.16), 0.45);
-            this.corpses.push({ an: this.r.atlas.get(name), x, y, t: 0, scale: this.heightScale(sprite, en.def.height), flip: v ? v.flip : false, alt: en.flying ? FLY_ALT : 0, r: tint[0], g: tint[1], b: tint[2] });
+            this.corpses.push({ an: this.r.atlas.get(name), x, y, t: 0, scale: this.heightScale(sprite, en.def.height), flip: v ? v.flip : false, alt: v ? v.alt : en.flying ? FLY_ALT : 0, r: tint[0], g: tint[1], b: tint[2] });
           } else this.spawnFx('puff', x, y, 0.7, y + 2);
           this.ev.delete(en.id);
           if (e.bounty > 0) this.hooks.coin(x, y - en.def.height * this.ppu * 0.5, e.bounty);
@@ -303,21 +406,25 @@ export class GameView {
         case 'leak': {
           // through the gate: it springs at the lantern, and the hit lands when it gets there
           const en = e.enemy;
-          const sprite = this.ev.get(en.id)?.sprite ?? spriteOf(this.r.atlas, en.def);
+          const ev = this.ev.get(en.id);
+          const sprite = ev?.sprite ?? spriteOf(this.r.atlas, en.def);
           const boss = !!en.def.boss;
           const L = this.layout.lantern;
           const x = this.px(en.x);
           const gy = this.py(en.y);
           const atk = sprite + '.attack';
           const pounce = this.r.atlas.has(atk);
-          const an = pounce ? this.r.atlas.get(atk) : this.r.atlas.get(sprite + (en.flying ? '.fly_side' : '.walk_side'));
+          const an = pounce ? this.r.atlas.get(atk) : this.r.atlas.get(sprite + (en.def.flying ? '.fly_side' : '.walk_side'));
           this.lightAt(x, gy);
           const tint = this.tintFor(Math.max(this.llv, 0.35), 0.45);
-          // the big one only has to reach up; the rest have to jump for it
+          // the big one only has to reach up; the rest have to jump for it. The big one gloats first.
           const reach = boss ? 0.34 : 1;
+          const gloat = sprite + '.gloat';
+          const pre = boss && this.r.atlas.has(gloat) ? this.r.atlas.get(gloat) : null;
           this.leapers.push({
+            wait: pre ? GLOAT_TIME : 0, pre,
             an, fr: pounce ? Math.min(an.n - 1, Math.round(an.n * 0.3)) : 0,
-            x0: x, y0: gy - (en.flying ? FLY_ALT * this.ppu : 0),
+            x0: x, y0: gy - (ev ? ev.alt : en.flying ? FLY_ALT : 0) * this.ppu,
             x1: lerp(x, L[0], reach), y1: lerp(gy, L[1] + this.layout.flameH * 0.25, reach),
             t: 0, dur: boss ? 0.5 : 0.4, arc: (boss ? 0.35 : 0.95) * this.ppu,
             scale: this.heightScale(sprite, en.def.height), flip: L[0] < x, boss, lives: e.lives, r: tint[0], g: tint[1], b: tint[2],
@@ -335,7 +442,71 @@ export class GameView {
           else if (t.kind === 'bombard') {
             this.hooks.sfx('cannon', tx);
             this.shake = Math.max(this.shake, 0.12 + t.level * 0.05);
-          } else this.hooks.sfx('zap', tx);
+          } else if (t.kind === 'storm') this.hooks.sfx('zap', tx);
+          else if (t.kind === 'harpoon' && e.shot) {
+            this.hooks.sfx('bow', tx, 0.9);
+            this.launchHarpoon(t, e.shot);
+          } else if (t.kind === 'heron' && e.shot) {
+            const b = this.birdOf(t);
+            b.state = 'out';
+            b.t = 0;
+            b.shot = e.shot;
+            b.x0 = b.x;
+            b.y0 = b.y;
+            b.alt0 = b.alt;
+            b.alt1 = e.shot.target?.flying ? (FLY_ALT - 0.5) * this.ppu : 0;
+          }
+          break;
+        }
+        case 'strike': {
+          // the heron lands its stab beside its prey, on the side it came in from
+          const t = e.tower;
+          const x = this.px(e.x);
+          const y = this.py(e.y);
+          if (t && t.alive) {
+            const b = this.birdOf(t);
+            const side = b.x0 <= x ? -1 : 1;
+            b.state = 'stab';
+            b.t = 0;
+            b.shot = null;
+            b.x = x + side * ((e.enemy?.def.radius ?? 0.4) + 0.38) * this.ppu;
+            b.y = y + 2;
+            b.alt = e.enemy?.flying ? (FLY_ALT - 0.5) * this.ppu : 0;
+            b.flip = side > 0;
+          }
+          if (e.hit) {
+            const h = e.enemy ? (e.enemy.def.height * 0.55 + (e.enemy.flying ? FLY_ALT : 0)) * this.ppu : 0;
+            this.spawnFx('ember_hit', x, y - h, 0.6, y + 3);
+            this.hooks.sfx('arrow_hit', x);
+          }
+          break;
+        }
+        case 'pierce': {
+          const en = e.enemy;
+          const x = this.px(en.x);
+          const y = this.py(en.y);
+          this.spawnFx('ember_hit', x, y - (en.def.height * 0.5 + (en.flying ? FLY_ALT : 0)) * this.ppu, 0.6, y + 3);
+          this.hooks.sfx('arrow_hit', x, 0.8);
+          break;
+        }
+        case 'grounded':
+          // pinned: it comes down with a bump of dust; shaken free, it beats its way back up
+          if (!e.up) this.spawnFx('puff', this.px(e.enemy.x), this.py(e.enemy.y), 0.5, this.py(e.enemy.y) + 2);
+          break;
+        case 'marked': {
+          const t = e.tower;
+          const m = this.marks(t);
+          const ox = this.px(t.x) + (m.orrery ? m.orrery[0] : 0) * this.ppu;
+          const oy = this.py(t.y) + (m.orrery ? m.orrery[1] : -2) * this.ppu;
+          this.spawnFx('sparkle', ox, oy, 0.7, this.py(t.y) + 0.4);
+          for (const en of e.targets) this.threads.push({ x: ox, y: oy, e: en, t: 0 });
+          const v = this.tview(t);
+          v.glow = 1;
+          // a soft chime now and then, or for the big one; not on every mark
+          if (v.quiet > 4 || e.targets.some((q) => q.def.boss)) {
+            this.hooks.sfx('star', ox, 0.3);
+            v.quiet = 0;
+          }
           break;
         }
         case 'arrowEnd': {
@@ -349,6 +520,21 @@ export class GameView {
         case 'blast': {
           const x = this.px(e.x);
           const y = this.py(e.y);
+          if (e.from === 'jet') {
+            // the quench tower's water comes down: a splash, and steam off anything hot it caught
+            if (this.A.splash) this.spawnFx('splash', x, y, 0.85 + e.level * 0.1, y + 6);
+            // (no hiss for the steam: on this level a hiss is the warning that a vent is about to go)
+            this.hooks.sfx('splash', x, 0.45);
+            for (const en of this.world.enemies) {
+              if (!en.alive || !en.def.hot || en.flying || Math.hypot(en.x - e.x, en.y - e.y) - en.def.radius * 0.6 > e.r) continue;
+              const ey = this.py(en.y);
+              const f = this.spawnFx('puff', this.px(en.x), ey - en.def.height * this.ppu * 0.5, 0.32 + en.def.height * 0.08, ey + 4);
+              f.vy = -80;
+              f.speed = 0.6;
+              f.tint = 0.9;
+            }
+            break;
+          }
           const s = e.from === 'meteor' ? 0.9 : 0.8 + e.level * 0.18;
           this.spawnFx('explosion', x, y, s, y + 6);
           this.scorch.push({ x, y, t: 0, s: s * 0.8 });
@@ -446,9 +632,20 @@ export class GameView {
         case 'rally':
           this.hooks.sfx('rally', this.px(e.tower.rallyX));
           break;
-        case 'spawn':
-          if (e.enemy.def.boss) this.hooks.sfx('boss_roar', this.px(e.enemy.x));
+        case 'pose': {
+          const en = e.enemy;
+          const x = this.px(en.x);
+          const y = this.py(en.y);
+          if (e.pose === 'roar') {
+            this.hooks.sfx('boss_roar', x);
+            this.shake = Math.max(this.shake, 0.45);
+            this.spawnFx('puff', x, y, 1.6, y + 2);
+          } else if (e.pose === 'hurt') {
+            this.shake = Math.max(this.shake, 0.3);
+            this.spawnFx('puff', x, y, 1.2, y + 2);
+          }
           break;
+        }
         case 'enrage': {
           const en = e.enemy;
           const x = this.px(en.x);
@@ -461,8 +658,6 @@ export class GameView {
         case 'summon': {
           for (const c of e.helpers) this.spawnFx('puff', this.px(c.x), this.py(c.y), 0.6, this.py(c.y) + 2);
           this.hooks.sfx('summon', this.px(e.enemy.x));
-          const v = this.ev.get(e.enemy.id);
-          if (v) v.act = 0;
           break;
         }
         case 'mech':
@@ -481,10 +676,111 @@ export class GameView {
   private tview(t: Tower): TowerView {
     let v = this.tv.get(t.id);
     if (!v) {
-      v = { shotSeq: t.shotSeq, since: 9, shooter: 0, angle: 0.6, recoil: 0, slices: 0, wasBuilding: true, pop: 0, fromLevel: -1, glow: 0 };
+      v = { shotSeq: t.shotSeq, since: 9, shooter: 0, angle: 0.6, recoil: 0, slices: 0, wasBuilding: true, pop: 0, fromLevel: -1, glow: 0, bird: null, quiet: 9 };
       this.tv.set(t.id, v);
     }
     return v;
+  }
+
+  /** Where a roost's heron stands when it is home: the ground under the perch, and the perch's height above it. */
+  private perchOf(t: Tower): [number, number, number] {
+    const m = this.marks(t);
+    const p = m.perch ?? [0, -m.height];
+    return [this.px(t.x) + p[0] * this.ppu, this.py(t.y) + 1, -p[1] * this.ppu];
+  }
+
+  private birdOf(t: Tower): Bird {
+    const v = this.tview(t);
+    if (!v.bird) {
+      const [x, y, alt] = this.perchOf(t);
+      v.bird = { state: 'perch', t: 0, x, y, alt, x0: x, y0: y, alt0: alt, dur: 0, shot: null, flip: false, alt1: 0 };
+    }
+    return v.bird;
+  }
+
+  /** The heron, one frame on: out along its shot, through its stab, and home again. */
+  private stepBird(t: Tower, b: Bird, dt: number): void {
+    const [px, py, palt] = this.perchOf(t);
+    b.t += dt;
+    if (t.buildT > 0) {
+      // the roost is being rebuilt: it waits nearby, and is back on the new perch when that stands
+      b.state = 'perch';
+      b.shot = null;
+    }
+    if (b.state === 'out') {
+      const s = b.shot;
+      if (!s || (!s.alive && b.t > 0.05)) {
+        // its prey was taken from under it: back home
+        b.state = 'home';
+        b.t = 0;
+      } else {
+        const u = sat(s.t / s.dur);
+        // it comes down beside its prey, not on top of it
+        const tx = this.px(s.tx);
+        const side = b.x0 <= tx ? -1 : 1;
+        const ex = tx + side * ((s.target?.def.radius ?? 0.4) + 0.38) * this.ppu;
+        const ey = this.py(s.ty) + 2;
+        b.x = lerp(b.x0, ex, u);
+        b.y = lerp(b.y0, ey, u);
+        b.alt = lerp(b.alt0, b.alt1, u) + HERON_ARC * this.ppu * 4 * u * (1 - u);
+        if (Math.abs(ex - b.x0) > 4) b.flip = ex < b.x0;
+      }
+    }
+    if (b.state === 'stab' && b.t >= STAB_TIME) {
+      b.state = 'home';
+      b.t = 0;
+    }
+    if (b.state === 'home') {
+      if (b.t <= dt) {
+        b.x0 = b.x;
+        b.y0 = b.y;
+        b.alt0 = b.alt;
+        const dist = Math.hypot(px - b.x, (py - b.y) / this.kk) / this.ppu;
+        b.dur = Math.max(0.3, dist / HERON_SPEED);
+        if (Math.abs(px - b.x) > 4) b.flip = px < b.x;
+      }
+      const u = sat(b.t / b.dur);
+      b.x = lerp(b.x0, px, u);
+      b.y = lerp(b.y0, py, u);
+      b.alt = lerp(b.alt0, palt, u) + HERON_ARC * this.ppu * 4 * u * (1 - u);
+      if (u >= 1) b.state = 'perch';
+    }
+    if (b.state === 'perch') {
+      b.x = px;
+      b.y = py;
+      b.alt = palt;
+      // keeps an eye on the road it last fished
+      b.flip = t.aimX < t.x;
+    }
+  }
+
+  private launchHarpoon(t: Tower, s: Shot): void {
+    const m = this.marks(t);
+    const g = m.gun ?? [0, -1.4];
+    const a = Math.atan2(this.py(t.aimY) - this.py(t.y), this.px(t.aimX) - this.px(t.x));
+    const v = this.tview(t);
+    v.angle = a;
+    // the muzzle: out along the barrel from the turntable
+    const reach = (0.45 + t.level * 0.08) * this.ppu;
+    const mx = this.px(t.x) + g[0] * this.ppu + Math.cos(a) * reach;
+    const my = this.py(t.y) + (g[1] - 0.18) * this.ppu + Math.sin(a) * reach * 0.6;
+    const e = s.target;
+    const len = Math.hypot(s.tx - s.sx, s.ty - s.sy) || 1;
+    const uT = e ? clamp(Math.hypot(t.aimX - t.x, t.aimY - t.y) / len, 0.15, 1) : 0.7;
+    const hT = e ? (e.def.height * 0.5 + (e.flying ? FLY_ALT : 0)) * this.ppu : 0.4 * this.ppu;
+    this.harpoons.push({ shot: s, tower: t, mx, my, h0: this.py(t.y) - my, hT, uT, reel: -1, ex: mx, ey: my, rot: a });
+  }
+
+  /** Where a flying harpoon is, map pixels, a little way (`u`, 0..1) along its flight. */
+  private harpoonAt(h: Harpoon, u: number): [number, number] {
+    const s = h.shot;
+    const gx = lerp(this.px(s.sx), this.px(s.tx), u);
+    const gy = lerp(this.py(s.sy), this.py(s.ty), u);
+    // it leaves the gun high and passes its mark at the mark's own height, and keeps on down that line, never below the ground
+    const ht = Math.max(0.12 * this.ppu, h.h0 + ((h.hT - h.h0) * u) / h.uT);
+    // start from the muzzle rather than the tower's foot
+    const k = sat(u * 6);
+    return [lerp(h.mx, gx, k), lerp(h.my, gy - ht, k)];
   }
 
   private spawnFx(name: string, x: number, y: number, scale: number, key: number, rot = 0, flipY = false, add = 0): Fx {
@@ -564,20 +860,37 @@ export class GameView {
       let v = this.ev.get(e.id);
       if (!v) {
         const sprite = spriteOf(this.r.atlas, e.def);
-        v = { sprite, scale: this.heightScale(sprite, e.def.height), t: Math.random() * 2, dir: 0, flip: false, act: -1, atkSeq: e.atkSeq, healSeq: e.healSeq, hitSeq: e.hitSeq, flash: 0, cool: 0, lastStep: -1 };
+        v = {
+          sprite, scale: this.heightScale(sprite, e.def.height), t: Math.random() * 2, dir: 0, flip: false, act: -1, atkSeq: e.atkSeq, healSeq: e.healSeq,
+          hitSeq: e.hitSeq, flash: 0, cool: 0, lastStep: -1, cyc: Math.random(), cycT: this.cycleTime(sprite, e), poseSeq: e.poseSeq, flinch: -1, hp: e.hp,
+          wantDir: 0, wantFlip: false, waited: 0, alt: e.flying ? FLY_ALT : 0,
+        };
         this.ev.set(e.id, v);
       }
-      const moving = !(e.blocker && e.engaged) && !e.atWall;
+      const altWant = e.flying ? FLY_ALT : e.def.flying ? LOW_ALT : 0;
+      v.alt += (altWant - v.alt) * Math.min(1, simDt * (altWant < v.alt ? 7 : 2.5));
+      const moving = !(e.blocker && e.engaged) && !e.atWall && e.poseT <= 0;
       const sp = w.speedOf(e) / e.def.speed;
-      v.t += simDt * (moving ? 0.55 + 0.45 * sp : 1);
+      v.t += simDt;
+      // the feet keep pace with the ground: a slowed foe steps slowly
+      if (moving) v.cyc += (simDt / v.cycT) * (e.flying ? 0.55 + 0.45 * sp : Math.max(0.2, sp));
       if (v.act >= 0) v.act += simDt;
       if (e.atkSeq !== v.atkSeq) {
         v.atkSeq = e.atkSeq;
         v.act = 0;
       }
-      if (e.healSeq !== v.healSeq) {
-        v.healSeq = e.healSeq;
-        v.act = 0;
+      v.healSeq = e.healSeq;
+      if (e.poseSeq !== v.poseSeq) {
+        // a drawn moment takes over from whatever blow was being drawn
+        v.poseSeq = e.poseSeq;
+        v.act = -1;
+      }
+      // a flyer hit hard tumbles in the air
+      if (e.def.flying && v.flinch < 0 && (v.hp - e.hp) / e.maxHp >= 0.14) v.flinch = 0;
+      v.hp = e.hp;
+      if (v.flinch >= 0) {
+        v.flinch += simDt;
+        if (v.flinch >= FLINCH_TIME) v.flinch = -1;
       }
       if (e.hitSeq !== v.hitSeq) {
         v.hitSeq = e.hitSeq;
@@ -589,24 +902,36 @@ export class GameView {
       }
       v.cool -= dt;
       v.flash = Math.max(0, v.flash - dt * 9);
-      // facing: pick the drawing set from the way the road runs on screen, with a little stickiness
+      // facing: pick the drawing set from the way the road runs on screen, with a little stickiness; a walker turns on
+      // a footfall rather than mid-stride
       const sx = e.tx;
       const sy = e.ty * this.kk;
       if (moving) {
         const ax = Math.abs(sx);
         const ay = Math.abs(sy);
         const side = v.dir === 0 ? ax > ay * 0.55 : ax > ay * 0.85;
-        v.dir = side ? 0 : sy > 0 ? 1 : 2;
-        if (Math.abs(sx) > 0.12) v.flip = sx < 0;
+        v.wantDir = side ? 0 : sy > 0 ? 1 : 2;
+        if (Math.abs(sx) > 0.12) v.wantFlip = sx < 0;
+        if (v.wantDir !== v.dir || v.wantFlip !== v.flip) {
+          v.waited += simDt;
+          const footfall = Math.floor(v.cyc * 8) % 4 === 0;
+          if (footfall || v.waited > 0.3 || e.flying || e.def.hop) {
+            v.dir = v.wantDir;
+            v.flip = v.wantFlip;
+            v.waited = 0;
+          }
+        } else v.waited = 0;
       } else if (e.blocker) {
         v.dir = 0;
         v.flip = e.blocker.x < e.x;
+        v.wantDir = 0;
+        v.wantFlip = v.flip;
       }
     }
     for (const s of w.soldiers) {
       let v = this.sv.get(s.id);
       if (!v) {
-        v = { t: Math.random(), idle: 0, ph: Math.random(), dir: 0, act: -1, atkSeq: s.atkSeq, hitSeq: s.hitSeq, flash: 0 };
+        v = { t: Math.random(), idle: 0, ph: Math.random(), dir: 0, act: -1, atkSeq: s.atkSeq, hitSeq: s.hitSeq, flash: 0, flinch: -1, cheer: null };
         this.sv.set(s.id, v);
       }
       v.t += simDt;
@@ -615,10 +940,22 @@ export class GameView {
       if (s.atkSeq !== v.atkSeq) {
         v.atkSeq = s.atkSeq;
         v.act = 0;
+        v.flinch = -1;
       }
       if (s.hitSeq !== v.hitSeq) {
         v.hitSeq = s.hitSeq;
         if (v.flash < 0.3) v.flash = 1;
+        // knocked back on his heels, unless he is in the middle of a swing of his own
+        if (v.act < 0 && v.flinch < 0) v.flinch = 0;
+      }
+      if (v.flinch >= 0) {
+        v.flinch += simDt;
+        if (v.flinch >= FLINCH_TIME) v.flinch = -1;
+      }
+      if (v.cheer !== null) {
+        // waits until he is back at his post, then plays
+        if (v.cheer >= 0 || s.state === 'idle') v.cheer += simDt;
+        if (v.cheer >= CHEER_TIME || v.act >= 0 || w.enemies.length > 0 || (v.cheer >= 0 && s.state !== 'idle')) v.cheer = null;
       }
       v.flash = Math.max(0, v.flash - dt * 8);
       const ax = Math.abs(s.vx);
@@ -626,9 +963,19 @@ export class GameView {
       if (ax + ay > 0.2) v.dir = ax > ay * 0.6 ? 0 : s.vy > 0 ? 1 : 2;
       else v.dir = 0;
     }
+    // a wave beaten: every soldier cheers, each a moment after the last
+    const foes = w.enemies.length;
+    if (foes === 0 && this.foesWere > 0 && (w.nextIn !== null || w.state === 'won')) {
+      for (const s of w.soldiers) {
+        const v = this.sv.get(s.id);
+        if (v && v.act < 0) v.cheer = -0.15 - Math.random() * 0.45;
+      }
+    }
+    this.foesWere = foes;
     for (const t of w.towers) {
       const v = this.tview(t);
       v.since += simDt;
+      v.quiet += simDt;
       v.recoil = Math.max(0, v.recoil - simDt * 3.2);
       v.pop = Math.max(0, v.pop - dt * 3);
       v.glow = Math.max(0, v.glow - dt * 3);
@@ -637,6 +984,11 @@ export class GameView {
         v.since = 0;
         v.shooter ^= 1;
         v.recoil = 1;
+        // a sun mirror turning its ray on: heard when it starts up, not on every change of foe
+        if (t.kind === 'mirror' && t.beam && v.quiet > 3) {
+          this.hooks.sfx('lens', this.px(t.x), 0.55);
+          v.quiet = 0;
+        }
         if (t.kind === 'bombard') {
           const m = this.marks(t);
           const gx = this.px(t.x) + (m.gun ? m.gun[0] : 0) * this.ppu;
@@ -650,10 +1002,11 @@ export class GameView {
           this.flashes.push({ x: mx, y: my + 150, radius: 620, r: 1, g: 0.78, b: 0.45, power: 0.9, t: 0, dur: 0.22 });
         }
       }
-      if (t.kind === 'bombard' && t.buildT <= 0) {
+      if ((t.kind === 'bombard' || t.kind === 'harpoon') && t.buildT <= 0) {
         const want = Math.atan2(this.py(t.aimY) - this.py(t.y), this.px(t.aimX) - this.px(t.x));
         v.angle += angDiff(v.angle, want) * Math.min(1, simDt * 7);
       }
+      if (t.kind === 'heron') this.stepBird(t, this.birdOf(t), simDt);
       // building: the storeys land one after another
       if (t.buildT > 0) {
         const p = 1 - t.buildT / t.buildDur;
@@ -686,7 +1039,36 @@ export class GameView {
       f.y += f.vy * simDt;
     }
     this.fx = this.fx.filter((f) => f.t < f.an.dur * f.an.n);
+    // harpoons: once one has flown its length it is wound back in along its line
+    for (const h of this.harpoons) {
+      if (h.reel < 0) {
+        if (h.shot.alive && h.tower.alive) continue;
+        const u = h.shot.alive ? sat(h.shot.t / h.shot.dur) : 1;
+        const [ex, ey] = this.harpoonAt(h, u);
+        const [bx, by] = this.harpoonAt(h, u - 0.03);
+        h.ex = ex;
+        h.ey = ey;
+        h.rot = Math.atan2(ey - by, ex - bx);
+        h.reel = 0;
+      } else h.reel += simDt;
+    }
+    this.harpoons = this.harpoons.filter((h) => h.reel < 0.42 && h.tower.alive);
+    for (const th of this.threads) th.t += simDt;
+    this.threads = this.threads.filter((th) => th.t < 0.5);
+    // bees spread out over the knot of foes they are stinging, and bunch up to fly
+    for (const s of this.world.swarms) {
+      const k = this.spread.get(s.id) ?? 0;
+      this.spread.set(s.id, k + ((s.arrived && !s.home ? 1 : 0) - k) * Math.min(1, simDt * 3));
+    }
+    if (this.spread.size > this.world.swarms.length + 16) {
+      const alive = new Set(this.world.swarms.map((s) => s.id));
+      for (const id of this.spread.keys()) if (!alive.has(id)) this.spread.delete(id);
+    }
     for (const l of this.leapers) {
+      if (l.wait > 0) {
+        l.wait -= simDt;
+        continue;
+      }
       l.t += simDt;
       if (l.t >= l.dur) this.strike(l);
     }
@@ -709,7 +1091,7 @@ export class GameView {
     this.bits = this.bits.filter((b) => b.t < b.life);
     this.stepMech(dt, simDt);
     for (const c of this.corpses) c.t += simDt;
-    this.corpses = this.corpses.filter((c) => c.t < c.an.dur * c.an.n);
+    this.corpses = this.corpses.filter((c) => c.t < DEATH_TIME);
     for (const f of this.flashes) f.t += simDt;
     this.flashes = this.flashes.filter((f) => f.t < f.dur);
     for (const b of this.bolts) b.t += simDt;
@@ -839,6 +1221,15 @@ export class GameView {
       if (t.kind === 'archer' && m.flame) addLight(x + m.flame[0] * ppu, y + 40, 520, warm[0], warm[1], warm[2], 0.5 * flick(t.id));
       else if (t.kind === 'guard') addLight(x, y + 70, 330, warm[0], warm[1], warm[2], 0.3 * flick(t.id, 0.6));
       else if (t.kind === 'storm') addLight(x, y + 30, 360, 0.5, 0.74, 1, 0.2 + 0.4 * (this.tv.get(t.id)?.glow ?? 0));
+      else if (t.kind === 'hearth') {
+        // the hearth's warmth reaches about as far as its heat does
+        const reach = w.towerLevel(t).range * ppu * 0.85;
+        addLight(x + (m.flame ? m.flame[0] : 0) * ppu, y + 50, reach, warm[0], warm[1], warm[2], 0.4 * flick(t.id, 0.8));
+      } else if (t.kind === 'mirror' && t.beam && t.beam.alive) {
+        const heat = sat(t.beamT / RAY_WARM);
+        const e = t.beam;
+        addLight(this.px(e.x), this.py(e.y) + 20, 200 + 90 * heat, 1, 0.86, 0.6, (0.16 + 0.2 * heat) * flick(t.id, 1.6));
+      } else if (t.kind === 'orrery') addLight(x, y + 30, 300, 0.75, 0.82, 1, 0.12 + 0.3 * (this.tv.get(t.id)?.glow ?? 0));
     }
     for (const s of w.shots) {
       if (s.t < 0) continue;
@@ -867,7 +1258,7 @@ export class GameView {
 
     // --- the fallen play out their exits
     for (const c of this.corpses) {
-      const fr = Math.min(c.an.n - 1, Math.floor(c.t / c.an.dur));
+      const fr = drawingAt(HOLDS.death, c.an.n, DEATH_TIME, c.t);
       B.put(c.an, fr, c.x, c.y - c.alt * ppu, c.y + 0.5, c.scale, c.flip, c.r, c.g, c.b, 1, 0, 0, 0, 1, 1, 1 + this.lift);
     }
 
@@ -915,6 +1306,10 @@ export class GameView {
         const gy = lerp(this.py(s.sy), y1, u);
         B.put(this.A.bomb, 0, x, y, gy + 80, 0.85 + s.level * 0.15);
         S.rect(r.atlas.dot, lerp(this.px(s.sx), x1, u) - 26, gy - 9, 52, 18, 0, 1, 1, 1, 0.55);
+      } else if (s.kind === 'jet') {
+        this.drawJet(s, u);
+      } else if (s.kind === 'heron' || s.kind === 'harpoon') {
+        // the heron and the harpoons are drawn on their own, below
       } else {
         const x = this.px(s.tx);
         const gy = this.py(s.ty);
@@ -923,6 +1318,30 @@ export class GameView {
         B.put(an, Math.floor(this.time / an.dur), x + (1 - u) * 120, y, gy + 90, 1.05, false, 1, 1, 1, 1, 0, 0.12);
         S.rect(r.atlas.dot, x - 60 * u, gy - 20 * u, 120 * u, 40 * u, 0, 1, 1, 1, 0.5 * u);
       }
+    }
+
+    // --- the level towers' own doings
+    for (const h of this.harpoons) this.drawHarpoon(h);
+    for (const t of w.towers) {
+      if (t.kind === 'heron' && t.buildT <= 0) this.drawBird(t);
+      else if (t.kind === 'mirror' && t.beam && t.beam.alive && t.buildT <= 0) this.drawRay(t, t.beam);
+    }
+    for (const s of w.swarms) this.drawSwarm(s);
+    for (const th of this.threads) {
+      // a thread of starlight to each foe the orrery marks, gone in half a second
+      const e = th.e;
+      if (!e.alive) continue;
+      const ev = this.ev.get(e.id);
+      const ex = this.px(e.x);
+      const ey = this.py(e.y) - (e.def.height * 0.6 + (ev ? ev.alt : 0)) * ppu;
+      const u = th.t / 0.5;
+      const a = (1 - u) * (1 - u);
+      const len = Math.hypot(ex - th.x, ey - th.y);
+      const ang = Math.atan2(ey - th.y, ex - th.x);
+      // it is drawn out from the orrery to the foe over the first moment
+      const reach = len * sat(th.t / 0.12);
+      B.rect(r.atlas.white, th.x, th.y, reach, 5, 2e5, 0.7, 0.8, 1, 0.22 * a, 0.6, ang);
+      B.rect(r.atlas.white, th.x, th.y, reach, 1.8, 2e5 + 1, 1, 0.97, 0.86, 0.85 * a, 0.4, ang);
     }
 
     // --- drawn effects
@@ -934,6 +1353,12 @@ export class GameView {
 
     // --- foes in mid-pounce at the lantern, and what flies off the flame when they land
     for (const l of this.leapers) {
+      if (l.wait > 0 && l.pre) {
+        const fr = drawingAt(HOLDS.gloat, l.pre.n, GLOAT_TIME, GLOAT_TIME - l.wait);
+        r.shadows.putShadow(l.pre, fr, l.x0, l.y0, l.scale, l.flip, this.lx, this.ly, 0.95);
+        B.put(l.pre, fr, l.x0, l.y0, l.y0 + 0.5, l.scale, l.flip, l.r, l.g, l.b, 1, 0, 0, 0, 1, 1, 1 + this.lift);
+        continue;
+      }
       const u = Math.min(1, l.t / l.dur);
       const x = lerp(l.x0, l.x1, u);
       const y = lerp(l.y0, l.y1, u) - l.arc * 4 * u * (1 - u);
@@ -1340,6 +1765,187 @@ export class GameView {
     }
   }
 
+  /** The quench tower's water: a short string of drops arcing from its spout, the first one leading. */
+  private drawJet(s: Shot, u: number): void {
+    const an = this.A.drop;
+    if (!an) return;
+    const r = this.r;
+    const B = r.world;
+    const ppu = this.ppu;
+    const t = s.tower;
+    let x0 = this.px(s.sx);
+    let y0 = this.py(s.sy) - 2.4 * ppu;
+    if (t && t.alive) {
+      const m = this.marks(t);
+      if (m.nozzle) {
+        x0 = this.px(t.x) + m.nozzle[0] * ppu;
+        y0 = this.py(t.y) + m.nozzle[1] * ppu;
+      }
+    }
+    const x1 = this.px(s.tx);
+    const y1 = this.py(s.ty);
+    const arc = (0.35 + Math.hypot(s.tx - s.sx, s.ty - s.sy) * 0.14) * ppu;
+    const at = (q: number): [number, number] => [lerp(x0, x1, q), lerp(y0, y1, q) - arc * 4 * q * (1 - q)];
+    // the drops keep about the same gap whatever the throw, so a short one is a short string rather than a heap
+    const L = Math.hypot(x1 - x0, y1 - y0) + arc;
+    const du = clamp(26 / L, 0.02, 0.09);
+    const n = clamp(Math.round(L / 42), 3, 8);
+    for (let i = 0; i < n; i++) {
+      const q = u - i * du;
+      if (q <= 0) break;
+      const [x, y] = at(q);
+      const [xb, yb] = at(Math.max(0, q - 0.02));
+      // the round end of the drop leads
+      const rot = Math.atan2(y - yb, x - xb) - Math.PI / 2;
+      B.putRot(an, 0, x, y, lerp(this.py(s.sy), y1, q) + 80, (1.6 + s.level * 0.12) * (1 - i * 0.07), rot, 1, 1, 1, 1 - i * 0.09);
+    }
+    const gx = lerp(this.px(s.sx), x1, u);
+    const gy = lerp(this.py(s.sy), y1, u);
+    r.shadows.rect(r.atlas.dot, gx - 16, gy - 5, 32, 10, 0, 1, 1, 1, 0.3);
+  }
+
+  /** A harpoon on its line: flying out, or wound back in once it has flown its length. */
+  private drawHarpoon(h: Harpoon): void {
+    const an = this.A.harpoon;
+    if (!an) return;
+    const r = this.r;
+    const B = r.world;
+    const ppu = this.ppu;
+    let x: number;
+    let y: number;
+    let rot: number;
+    let u = 1;
+    if (h.reel < 0) {
+      u = sat(h.shot.t / h.shot.dur);
+      [x, y] = this.harpoonAt(h, u);
+      const [bx, by] = this.harpoonAt(h, u - 0.03);
+      rot = Math.hypot(x - bx, y - by) > 0.5 ? Math.atan2(y - by, x - bx) : h.rot;
+    } else {
+      // wound in: back along its line, still pointing the way it flew
+      const k = sat(h.reel / 0.42);
+      x = lerp(h.ex, h.mx, k * k);
+      y = lerp(h.ey, h.my, k * k);
+      rot = h.rot;
+    }
+    const key = Math.max(this.py(h.tower.y) + 0.5, lerp(this.py(h.shot.sy), this.py(h.shot.ty), u) + 60);
+    this.lightAt(x, this.py(h.tower.y));
+    const tint = this.tintFor(Math.max(this.llv, 0.3), 0.4);
+    const sc = 0.72 + h.shot.level * 0.06;
+    // the line runs from the gun to the harpoon's tail: taut while it flies, slack as it comes back
+    const back = 1.25 * 0.88 * sc * ppu;
+    const tx = x - Math.cos(rot) * back;
+    const ty = y - Math.sin(rot) * back;
+    const len = Math.hypot(tx - h.mx, ty - h.my);
+    if (len > 4) {
+      const sag = len * (h.reel < 0 ? 0.03 : 0.09);
+      const cx = (h.mx + tx) / 2;
+      const cy = (h.my + ty) / 2 + sag;
+      let px = h.mx;
+      let py = h.my;
+      for (let i = 1; i <= 8; i++) {
+        const q = i / 8;
+        const qx = (1 - q) * (1 - q) * h.mx + 2 * (1 - q) * q * cx + q * q * tx;
+        const qy = (1 - q) * (1 - q) * h.my + 2 * (1 - q) * q * cy + q * q * ty;
+        B.rect(r.atlas.white, px, py, Math.hypot(qx - px, qy - py) + 0.5, 2.4, key - 0.5, 0.52 * tint[0], 0.4 * tint[1], 0.26 * tint[2], 0.95, 0, Math.atan2(qy - py, qx - px));
+        px = qx;
+        py = qy;
+      }
+    }
+    B.putRot(an, 0, x, y, key, sc, rot, tint[0], tint[1], tint[2], 1);
+  }
+
+  /** The heron: on its perch, on the wing, or in the middle of its stab. */
+  private drawBird(t: Tower): void {
+    const r = this.r;
+    const B = r.world;
+    const b = this.birdOf(t);
+    const sc = HERON_H / r.atlas.heightOf('heron');
+    let an: Anim | undefined;
+    let fr = 0;
+    let key: number;
+    if (b.state === 'perch') {
+      an = this.A.heron_perch;
+      // mostly still, now and then a shift of weight and a look about
+      const ph = (this.time + t.id * 1.3) % 3.6;
+      fr = an ? (ph < 2.2 ? 0 : Math.min(an.n - 1, 1 + Math.floor((ph - 2.2) / 0.18))) : 0;
+      key = this.py(t.y) + 0.3;
+    } else if (b.state === 'stab') {
+      an = this.A.heron_strike;
+      fr = an ? Math.min(an.n - 1, Math.floor((b.t / STAB_TIME) * an.n)) : 0;
+      key = b.y + 0.5;
+    } else {
+      an = this.A.heron_fly_side;
+      fr = an ? Math.floor((this.time + t.id) / 0.075) % an.n : 0;
+      key = b.y + 70;
+      r.shadows.rect(r.atlas.dot, b.x - 34, b.y - 11, 68, 22, 0, 1, 1, 1, 0.42);
+    }
+    if (!an) return;
+    this.lightAt(b.x, b.y);
+    const tint = this.tintFor(Math.max(this.llv, 0.25), 0.35);
+    B.put(an, fr, b.x, b.y - b.alt, key, sc, b.flip, tint[0], tint[1], tint[2], 1, 0, 0, 0, 1, 1, 1 + this.lift);
+  }
+
+  /** A sun mirror's ray: a thin warm line that runs hotter the longer it holds one foe. */
+  private drawRay(t: Tower, e: Enemy): void {
+    const r = this.r;
+    const B = r.world;
+    const ppu = this.ppu;
+    const m = this.marks(t);
+    const x0 = this.px(t.x) + (m.mirror ? m.mirror[0] : 0) * ppu;
+    const y0 = this.py(t.y) + (m.mirror ? m.mirror[1] : -2.2) * ppu;
+    const ev = this.ev.get(e.id);
+    const x1 = this.px(e.x);
+    const y1 = this.py(e.y) - (e.def.height * 0.5 + (ev ? ev.alt : 0)) * ppu;
+    const heat = sat(t.beamT / RAY_WARM);
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    const ang = Math.atan2(y1 - y0, x1 - x0);
+    const shim = 0.88 + 0.12 * Math.sin(this.time * 29 + t.id);
+    B.rect(r.atlas.white, x0, y0, len, 4 + 3 * heat, 2e5, 1, 0.82, 0.5, (0.1 + 0.14 * heat) * shim, 0.8, ang);
+    B.rect(r.atlas.white, x0, y0, len, 1.4 + 1 * heat, 2e5 + 1, 1, 0.96, 0.84, (0.7 + 0.25 * heat) * shim, 0.5, ang);
+  }
+
+  /** A swarm of bees: bunched up on the wing, spread over the foes it is stinging, pouring back into the hive. */
+  private drawSwarm(s: Swarm): void {
+    const an = this.A.bee;
+    if (!an) return;
+    const r = this.r;
+    const B = r.world;
+    const ppu = this.ppu;
+    const t = s.tower;
+    const hive = this.marks(t).hive ?? [0, -1];
+    const home = Math.hypot(s.x - t.x, s.y - t.y);
+    const k = sat(home / 1.2);
+    const foe = s.target && s.target.alive && !s.home ? s.target : null;
+    const fv = foe ? this.ev.get(foe.id) : undefined;
+    const foeAlt = foe ? (foe.def.height * 0.55 + (fv ? fv.alt : 0)) * ppu : 0.9 * ppu;
+    const gx = this.px(s.x);
+    const gy = this.py(s.y);
+    const cx = gx + (1 - k) * hive[0] * ppu;
+    const cy = gy - lerp(-hive[1] * ppu, foeAlt, k);
+    const spread = this.spread.get(s.id) ?? 0;
+    const rad = lerp(0.36, s.r * 0.75, spread) * ppu * sat(home / 0.7 + 0.1);
+    const alpha = s.home ? sat(home / 0.45) : 1;
+    // on the wing they all face the way the swarm is going; over their foes each goes its own way
+    const goX = s.home ? t.x - s.x : foe ? foe.x - s.x : 0;
+    const heading = spread < 0.5 && Math.abs(goX) > 0.3 ? (goX < 0 ? 1 : 0) : -1;
+    this.lightAt(gx, gy);
+    const tint = this.tintFor(Math.max(this.llv, 0.3), 0.5);
+    // drawn a good deal larger than life, or they would be specks
+    const n = 5 + s.level * 2;
+    for (let i = 0; i < n; i++) {
+      const ph = s.id * 1.37 + i * 2.39996;
+      const dirn = i % 2 ? 1 : -1;
+      const a = this.time * (3.2 + (i % 4) * 0.7) * dirn + ph;
+      const rr = rad * (0.35 + 0.65 * ((i * 0.618034) % 1));
+      const ox = Math.cos(a) * rr;
+      const oy = Math.sin(a * 1.31 + ph) * rr * 0.5;
+      const bob = Math.sin(this.time * 17 + i * 1.9) * 3;
+      const flip = heading >= 0 ? heading === 1 : -Math.sin(a) * dirn < 0;
+      B.put(an, 0, cx + ox, cy + oy + bob, gy + (oy > 0 ? 40 : -4) + i * 0.01, 1.5, flip, tint[0], tint[1], tint[2], alpha);
+    }
+    r.shadows.rect(r.atlas.dot, gx - rad * 0.7 - 10, gy - 7, rad * 1.4 + 20, 14, 0, 1, 1, 1, 0.2 * alpha * k);
+  }
+
   private drawSelection(): void {
     const r = this.r;
     const w = this.world;
@@ -1474,23 +2080,24 @@ export class GameView {
       }
     } else if (t.kind === 'bombard' && m.gun) {
       const can = r.atlas.get('fx.cannon_' + (t.level + 1));
-      const table = CANNON_ANGLES[t.level];
-      let deg = (v.angle * 180) / Math.PI;
-      deg = ((deg % 360) + 360) % 360;
-      let best = 0;
-      let bd = 999;
-      for (let i = 0; i < table.length; i++) {
-        const d = Math.abs(((deg - table[i] + 540) % 360) - 180);
-        if (d < bd) {
-          bd = d;
-          best = i;
-        }
-      }
+      const best = turnFrame(CANNON_ANGLES[t.level], v.angle);
       const rc = v.recoil * v.recoil * 0.16 * ppu;
       const gx = x + m.gun[0] * ppu - Math.cos(v.angle) * rc;
       const gy = y + m.gun[1] * ppu - Math.sin(v.angle) * rc * 0.6;
       B.put(can, best, gx, gy, y + 0.1, 1, false, tr, tg, tb, 1, v.recoil > 0.8 ? 0.35 : 0, 0, 0, 1, 1 - 0.06 * v.recoil);
       if (m.front) B.put(an, 0, x, y, y + 0.2, pop, false, tr, tg, tb, 1, 0, 0, frontFrac, 1);
+    } else if (t.kind === 'harpoon' && m.gun && r.atlas.has('fx.hgun_' + (t.level + 1))) {
+      // the harpoon gun turns on its pivot like the cannons, and kicks back a little when it lets fly
+      const gun = r.atlas.get('fx.hgun_' + (t.level + 1));
+      const best = turnFrame(CANNON_ANGLES[0], v.angle);
+      const rc = v.recoil * v.recoil * 0.1 * ppu;
+      const gx = x + m.gun[0] * ppu - Math.cos(v.angle) * rc;
+      const gy = y + m.gun[1] * ppu - Math.sin(v.angle) * rc * 0.6;
+      B.put(gun, best, gx, gy, y + 0.1, 1, false, tr, tg, tb, 1);
+      if (m.front) B.put(an, 0, x, y, y + 0.2, pop, false, tr, tg, tb, 1, 0, 0, frontFrac, 1);
+    } else if (t.kind === 'hearth' && m.flame) {
+      const fa = this.A.flame;
+      B.put(fa, Math.floor(this.time / fa.dur + t.id * 3), x + m.flame[0] * ppu, y + m.flame[1] * ppu + 4, y + 0.3, HEARTH_FLAME[t.level] ?? 0.45, false, 1, 1, 1, 1, 0, 0.12);
     } else if (t.kind === 'storm' && m.crystal) {
       // the crystal brightens as the charge builds, and snaps to white on the strike
       const lv = this.world.towerLevel(t);
@@ -1542,26 +2149,57 @@ export class GameView {
       tg *= 0.8;
       tb *= 0.78;
     }
-    let an: Anim;
-    let fr: number;
+    if (e.meltT > 0) {
+      // armour gone soft: it has a warm cast to it while it lasts
+      tr *= 1.07;
+      tg *= 0.97;
+      tb *= 0.9;
+    }
+    let an: Anim | null = null;
+    let fr = 0;
     let flip = v.flip;
     const atk = sprite + '.attack';
     const fighting = (!!e.blocker && e.engaged) || e.atWall;
-    const acting = v.act >= 0 && r.atlas.has(atk);
-    if (acting || (fighting && r.atlas.has(atk))) {
-      an = r.atlas.get(atk);
-      fr = acting ? Math.floor(v.act / (an.dur * 0.85)) : 0;
-      if (fr >= an.n) {
-        fr = 0;
-        v.act = -1;
+    if (e.pose) {
+      // one of its drawn moments; without a drawing of its own, a moment other than a stagger borrows the attack
+      const kind = POSE_DRAWING[e.pose];
+      const name = sprite + '.' + kind;
+      const t = POSE_TIME[e.pose] - e.poseT;
+      if (r.atlas.has(name)) {
+        an = r.atlas.get(name);
+        fr = drawingAt(HOLDS[kind], an.n, POSE_TIME[e.pose], t);
+      } else if (e.pose !== 'stagger' && r.atlas.has(atk)) {
+        an = r.atlas.get(atk);
+        fr = drawingAt(HOLDS.attack, an.n, POSE_TIME[e.pose], t);
       }
-    } else {
-      const base = sprite + (e.flying ? '.fly' : '.walk');
+    } else if (v.flinch >= 0 && r.atlas.has(sprite + '.hit')) {
+      an = r.atlas.get(sprite + '.hit');
+      fr = drawingAt(HOLDS.hit, an.n, FLINCH_TIME, v.flinch);
+    } else if (v.act >= 0 && r.atlas.has(atk)) {
+      const total = attackTime(!!e.def.boss);
+      if (v.act >= total) v.act = -1;
+      else {
+        an = r.atlas.get(atk);
+        fr = drawingAt(HOLDS.attack, an.n, total, v.act);
+      }
+    }
+    if (!an && fighting) {
+      // between blows: squared up to whoever is in the way
+      const ready = sprite + '.ready';
+      if (r.atlas.has(ready)) {
+        an = r.atlas.get(ready);
+        fr = Math.floor((v.t + e.ph * 3) / READY_BEAT) % an.n;
+      } else if (r.atlas.has(atk)) an = r.atlas.get(atk);
+    }
+    // a flyer pinned low by a harpoon still flies, just near the ground
+    const flyer = !!e.def.flying && r.atlas.has(sprite + '.fly_side');
+    if (!an) {
+      const base = sprite + (flyer ? '.fly' : '.walk');
       const turned = base + (v.dir === 1 ? '_front' : '_back');
       // a view that has not been drawn yet falls back to the side view
       const dir = v.dir !== 0 && r.atlas.has(turned) ? v.dir : 0;
       an = r.atlas.get(dir === 0 ? base + '_side' : turned);
-      fr = e.def.hop && sprite === e.def.sprite ? Math.floor(hopPhase(e) * an.n) % an.n : Math.floor(v.t / an.dur) % an.n;
+      fr = e.def.hop && sprite === e.def.sprite ? Math.floor(hopPhase(e) * an.n) % an.n : Math.floor(v.cyc * an.n) % an.n;
       if (dir !== 0) flip = false;
       if (e.def.boss && (fr === 0 || fr === 4) && fr !== v.lastStep) {
         // every footfall of the big one is felt
@@ -1571,9 +2209,9 @@ export class GameView {
       }
       v.lastStep = fr;
     }
-    const alt = e.flying ? (FLY_ALT + 0.12 * Math.sin(v.t * 3)) * ppu : 0;
-    const key = y + (e.flying ? 70 : 0) + e.id * 1e-4;
-    if (e.flying) r.shadows.rect(r.atlas.dot, x - 44, y - 15, 88, 30, 0, 1, 1, 1, 0.6 * alpha);
+    const alt = flyer ? (v.alt + 0.12 * Math.sin(v.t * 3) * sat(v.alt / FLY_ALT)) * ppu : 0;
+    const key = y + (flyer ? 70 * sat(v.alt / FLY_ALT) : 0) + e.id * 1e-4;
+    if (flyer) r.shadows.rect(r.atlas.dot, x - 44, y - 15, 88, 30, 0, 1, 1, 1, 0.6 * alpha);
     else {
       r.shadows.putShadow(an, fr, x, y, scale, flip, this.lx, this.ly, alpha * 0.95);
       const rw = e.def.radius * ppu * 1.5;
@@ -1584,6 +2222,12 @@ export class GameView {
     if (e.hp < e.maxHp && alpha > 0.5) {
       const bw = e.def.boss ? 170 : clamp(e.def.radius * ppu * 1.5, 40, 96);
       this.healthBar(x, y - alt - e.def.height * ppu, bw, sat(e.hp / e.maxHp), !!e.def.boss);
+    }
+    if (e.markT > 0 && this.A.star && alpha > 0.5) {
+      // marked by the orrery: a small star rides above it, over its health bar, until the mark wears off
+      const top = y - alt - e.def.height * ppu - (e.hp < e.maxHp ? (e.def.boss ? 40 : 32) : 14);
+      const tw = 1 + 0.07 * Math.sin(this.time * 5 + e.id);
+      B.putRot(this.A.star, 0, x, top - 12 - 3 * Math.sin(this.time * 2.4 + e.id), 1e6 + 3, 0.6 * tw, 0.14 * Math.sin(this.time * 1.7 + e.id), 1, 1, 1, sat(e.markT * 2.5));
     }
   }
 
@@ -1605,17 +2249,23 @@ export class GameView {
     let sy = 1;
     let lean = 0;
     const moving = Math.abs(s.vx) + Math.abs(s.vy) > 0.2;
+    const swing = attackTime(false);
+    if (v.act >= swing) v.act = -1;
+    const hit = s.kind + '.hit';
+    const cheer = s.kind + '.cheer';
     if (v.act >= 0) {
       an = r.atlas.get(s.kind + '.attack');
-      fr = Math.floor(v.act / (an.dur * 0.8));
-      if (fr >= an.n) {
-        fr = 0;
-        v.act = -1;
-      }
+      fr = drawingAt(HOLDS.attack, an.n, swing, v.act);
+    } else if (v.flinch >= 0 && r.atlas.has(hit)) {
+      an = r.atlas.get(hit);
+      fr = drawingAt(HOLDS.hit, an.n, FLINCH_TIME, v.flinch);
     } else if (moving) {
       an = r.atlas.get(s.kind + (v.dir === 0 ? '.walk_side' : v.dir === 1 ? '.walk_front' : '.walk_back'));
-      fr = Math.floor(v.t / (an.dur * 0.7)) % an.n;
+      fr = Math.floor((v.t / this.soldierCycle(s.kind)) * an.n) % an.n;
       if (v.dir !== 0) flip = false;
+    } else if (v.cheer !== null && v.cheer >= 0 && r.atlas.has(cheer)) {
+      an = r.atlas.get(cheer);
+      fr = drawingAt(HOLDS.cheer, an.n, CHEER_TIME, v.cheer);
     } else {
       an = r.atlas.get(s.kind + '.attack');
       fr = 0;
@@ -1674,6 +2324,22 @@ export class GameView {
   }
 
   readonly lanePx = LANE_PX;
+}
+
+/** Which drawing of a turntable gun points nearest `angle` (radians, clockwise on screen from "right"). */
+function turnFrame(table: number[], angle: number): number {
+  let deg = (angle * 180) / Math.PI;
+  deg = ((deg % 360) + 360) % 360;
+  let best = 0;
+  let bd = 999;
+  for (let i = 0; i < table.length; i++) {
+    const d = Math.abs(((deg - table[i] + 540) % 360) - 180);
+    if (d < bd) {
+      bd = d;
+      best = i;
+    }
+  }
+  return best;
 }
 
 function S_shadowOval(r: Renderer, x: number, y: number, w: number): void {

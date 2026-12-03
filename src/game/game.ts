@@ -1,5 +1,5 @@
 import { clamp } from '../core/math';
-import { EMBER, TOWER_ORDER, TOWERS } from '../data/defs';
+import { EMBER, TOWER_ORDER, TOWERS, uniqueTower } from '../data/defs';
 import { layoutFor } from '../data/levels';
 import type { Difficulty, EnemyKind, LayoutData, LevelDef, SpellKind, TowerKind, Variant } from '../data/types';
 import type { Renderer } from '../render/renderer';
@@ -42,7 +42,7 @@ export class Game {
 
   constructor(readonly r: Renderer, readonly level: LevelDef, readonly variant: Variant, readonly difficulty: Difficulty, private readonly cb: GameCallbacks, seed = (Date.now() & 0xffff) + 1) {
     this.layout = layoutFor(level.id, variant);
-    this.world = new World(level, this.layout, difficulty, seed);
+    this.world = new World(level, this.layout, difficulty, seed, variant);
     this.view = new GameView(r, this.world, this.layout, level.theme, cb);
     this.computePlayRect();
     this.resize(true);
@@ -258,6 +258,10 @@ export class Game {
   build(kind: TowerKind): boolean {
     const s = this.sel;
     if (s.pad < 0) return false;
+    if (!this.world.canBuildKind(kind)) {
+      this.cb.denied('place');
+      return false;
+    }
     if (!this.world.canAfford(kind)) {
       this.cb.denied('gold');
       return false;
@@ -344,9 +348,15 @@ export class Game {
     else this.cb.denied('place');
   }
 
-  /** Keys 1-4: build on the open pad, or on the pad under the pointer, or arm for the next pad tapped. */
+  /** The towers on offer here: the core four, and this level's own (key 5). */
+  get buildKinds(): TowerKind[] {
+    const u = uniqueTower(this.level.id);
+    return u ? [...TOWER_ORDER, u] : TOWER_ORDER;
+  }
+
+  /** Keys 1-5: build on the open pad, or on the pad under the pointer, or arm for the next pad tapped. */
   pickKind(index: number): void {
-    const kind = TOWER_ORDER[index];
+    const kind = this.buildKinds[index];
     if (!kind || this.ended) return;
     const s = this.sel;
     if (s.pad >= 0) {

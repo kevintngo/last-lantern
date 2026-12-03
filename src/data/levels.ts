@@ -31,7 +31,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 2
   {
     id: 'marigold', index: 1, name: 'Marigold Vale', tagline: 'Harvest dusk. Two roads run down to the granary gate.',
-    startGold: 300, hp: 0.76, ramp: 1.0, power: 'bale',
+    startGold: 300, hp: 0.76, ramp: 1.0, layoutHp: { wide: 0.93, tall: 0.95 }, power: 'bale',
     theme: {
       ambient: [1.0, 0.88, 0.78], warm: [1.0, 0.82, 0.55], lightGain: 0.4, shadowDir: [-0.8, 0.36], shadowLen: 1.15,
       shadowColor: [0.3, 0.1, 0.16], shadowAlpha: 0.5, grade: { lift: [0.01, 0.0, 0.0], gain: [1.0, 1.0, 1.0], sat: 1.03 },
@@ -55,7 +55,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 3
   {
     id: 'mosswater', index: 2, name: 'Mosswater Mire', tagline: 'The boardwalk forks round the pond. The lamp on the signpost says which way.',
-    startGold: 320, hp: 0.38, ramp: 1.5, power: 'fork',
+    startGold: 320, hp: 0.38, ramp: 1.5, layoutHp: { wide: 1.12, tall: 0.9 }, power: 'fork',
     theme: {
       ambient: [0.7, 0.84, 0.86], warm: [1.0, 0.8, 0.48], lightGain: 0.8, shadowDir: [-0.7, 0.42], shadowLen: 0.95,
       shadowColor: [0.03, 0.1, 0.14], shadowAlpha: 0.56, grade: { lift: [0.0, 0.006, 0.01], gain: [1.0, 1.0, 1.0], sat: 1.04 },
@@ -79,7 +79,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 4
   {
     id: 'frostspire', index: 3, name: 'Frostspire Summit', tagline: 'The long road winds. The short road does not. Hold both.',
-    startGold: 340, hp: 0.29, ramp: 1.5, power: 'icewall',
+    startGold: 340, hp: 0.29, ramp: 1.5, layoutHp: { wide: 0.87, tall: 1.22 }, power: 'icewall',
     theme: {
       ambient: [0.84, 0.88, 1.0], warm: [1.0, 0.82, 0.58], lightGain: 0.5, shadowDir: [-0.8, 0.38], shadowLen: 1.05,
       shadowColor: [0.2, 0.26, 0.6], shadowAlpha: 0.5, grade: { lift: [0.0, 0.0, 0.01], gain: [1.0, 1.0, 1.0], sat: 1.03 },
@@ -105,7 +105,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 5
   {
     id: 'saltwind', index: 4, name: 'Saltwind Quay', tagline: 'A black sail at the sea wall and a longboat on the sand. The ferry is yours.',
-    startGold: 360, hp: 0.37, ramp: 1.5, power: 'ferry',
+    startGold: 360, hp: 0.37, ramp: 1.5, layoutHp: { wide: 1.08, tall: 0.9 }, power: 'ferry',
     theme: {
       ambient: [1.0, 0.86, 0.84], warm: [1.0, 0.8, 0.52], lightGain: 0.42, shadowDir: [-0.8, 0.36], shadowLen: 1.15,
       shadowColor: [0.24, 0.12, 0.32], shadowAlpha: 0.5, grade: { lift: [0.008, 0.0, 0.004], gain: [1.0, 1.0, 1.0], sat: 1.03 },
@@ -131,7 +131,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 6
   {
     id: 'dunehold', index: 5, name: 'Dunehold', tagline: 'One long road that crosses itself. Stand at the crossing and you hold it twice.',
-    startGold: 380, hp: 0.54, ramp: 2.2, power: 'sun',
+    startGold: 380, hp: 0.54, ramp: 2.2, layoutHp: { wide: 0.83, tall: 0.88 }, power: 'sun',
     theme: {
       ambient: [1.0, 0.94, 0.82], warm: [1.0, 0.86, 0.58], lightGain: 0.25, shadowDir: [-0.75, 0.4], shadowLen: 1.2,
       shadowColor: [0.36, 0.16, 0.22], shadowAlpha: 0.5, grade: { lift: [0.008, 0.002, 0.0], gain: [1.0, 1.0, 1.0], sat: 1.03 },
@@ -158,7 +158,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 7
   {
     id: 'kilnrock', index: 6, name: 'Kilnrock Foundry', tagline: 'The old furnaces still breathe under the road. Stand clear of the grates.',
-    startGold: 400, hp: 0.43, ramp: 1.0, power: 'vents',
+    startGold: 400, hp: 0.43, ramp: 1.0, layoutHp: { wide: 0.92, tall: 0.93 }, latePay: 0.6, power: 'vents',
     theme: {
       ambient: [0.78, 0.64, 0.68], warm: [1.0, 0.68, 0.38], lightGain: 0.9, shadowDir: [-0.7, 0.42], shadowLen: 0.95,
       shadowColor: [0.1, 0.03, 0.07], shadowAlpha: 0.6, grade: { lift: [0.01, 0.0, 0.0], gain: [1.0, 1.0, 1.0], sat: 1.04 },
@@ -185,7 +185,7 @@ export const LEVELS: LevelDef[] = [
   // ------------------------------------------------------------------------------------------------ 8
   {
     id: 'starfall', index: 7, name: 'Starfall Observatory', tagline: 'Three stairs up from the dark. One lens, one flame, one last night.',
-    startGold: 440, hp: 0.39, ramp: 1.0, power: 'lens',
+    startGold: 440, hp: 0.39, ramp: 1.0, layoutHp: { wide: 1.08, tall: 0.85 }, latePay: 0.8, power: 'lens',
     theme: {
       ambient: [0.64, 0.72, 0.94], warm: [1.0, 0.8, 0.55], lightGain: 0.95, shadowDir: [-0.7, 0.42], shadowLen: 1.0,
       shadowColor: [0.05, 0.06, 0.2], shadowAlpha: 0.6, grade: { lift: [0.0, 0.004, 0.012], gain: [1.0, 1.0, 1.0], sat: 1.05 },

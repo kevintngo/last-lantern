@@ -71,23 +71,31 @@ def death(c):
 def shoot():
     return head("archer") + ("Strict SIDE view facing right, feet planted. She looses a glowing arrow slightly downward (about 20 degrees below level), playing once: frame 1 ready stance with an arrow nocked, its tip glowing warm orange; frames 2 and 3 she raises and draws the longbow; frame 4 full draw, held; frame 5 the release, the bowstring snapped forward and the arrow already gone with a short hand-drawn smear; frames 6 to 8 follow-through, then she pulls a new arrow from the quiver and returns to the ready stance of frame 1.") + TAIL
 
-spec = []
-def add(name, prompt, refs):
-    out = f"art-src/chars/{name}.gif"
-    spec.append({"name": name, "endpoint": "openai/gpt-image-2.6/sunburst/edit", "out": out,
-                 "input": {"prompt": prompt, "image_urls": refs, "image_size": {"width": 832, "height": 832}, "background": "transparent",
-                           "output_format": "gif", "frame_count": 8, "frame_duration_ms": 90, "quality": "medium"}})
-
 SHEET = "@concept/05-cast-lineup.png"
-for c, k in CH.items():
-    refs = [SHEET] if c != "snuffer" else ["@art-src/chars/snuffer_ref.png", SHEET]
-    if c == "archer":
-        add("archer_shoot", shoot(), refs)
-        continue
-    for v in ("side", "front", "back"):
-        add(f"{c}_{'fly' if k.get('fly') else 'walk'}_{v}", walk(c, v), refs)
-    if not k.get("fly"):
-        add(f"{c}_attack", attack(c), refs)
-    add(f"{c}_death", death(c), refs)
-json.dump(spec, open(os.path.join(ROOT, "tools/specs/chars.json"), "w"), indent=1)
-print(len(spec), "jobs")
+
+
+def main():
+    spec = []
+
+    def add(name, prompt, refs):
+        out = f"art-src/chars/{name}.gif"
+        spec.append({"name": name, "endpoint": "openai/gpt-image-2.6/sunburst/edit", "out": out,
+                     "input": {"prompt": prompt, "image_urls": refs, "image_size": {"width": 832, "height": 832}, "background": "transparent",
+                               "output_format": "gif", "frame_count": 8, "frame_duration_ms": 90, "quality": "medium"}})
+
+    for c, k in CH.items():
+        refs = [SHEET] if c != "snuffer" else ["@art-src/chars/snuffer_ref.png", SHEET]
+        if c == "archer":
+            add("archer_shoot", shoot(), refs)
+            continue
+        for v in ("side", "front", "back"):
+            add(f"{c}_{'fly' if k.get('fly') else 'walk'}_{v}", walk(c, v), refs)
+        if not k.get("fly"):
+            add(f"{c}_attack", attack(c), refs)
+        add(f"{c}_death", death(c), refs)
+    json.dump(spec, open(os.path.join(ROOT, "tools/specs/chars.json"), "w"), indent=1)
+    print(len(spec), "jobs")
+
+
+if __name__ == "__main__":
+    main()

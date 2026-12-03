@@ -1,7 +1,7 @@
 import { ENEMIES, POWERS, SPELLS, TOWER_ORDER, TOWERS } from '../data/defs';
-import type { EnemyKind, SpellKind, TowerKind, TowerLevel } from '../data/types';
+import type { EnemyDef, EnemyKind, SpellKind, TowerKind, TowerLevel } from '../data/types';
 import type { Game } from '../game/game';
-import { portraitKey } from '../game/sprites';
+import { faceOf, portraitKey } from '../game/sprites';
 import type { Atlas } from '../render/atlas';
 import type { Tower } from '../sim/world';
 import { h, icon, portrait } from './el';
@@ -15,10 +15,13 @@ export interface HudHost {
   touch(): boolean;
 }
 
-const TOWER_ICON: Record<TowerKind, string> = { archer: 'bow', guard: 'shield', storm: 'bolt', bombard: 'bomb' };
+const TOWER_ICON: Record<TowerKind, string> = {
+  archer: 'bow', guard: 'shield', storm: 'bolt', bombard: 'bomb',
+  beehive: 'u_beehive', heron: 'u_heron', hearth: 'u_hearth', harpoon: 'u_harpoon', mirror: 'u_mirror', quench: 'u_quench', orrery: 'u_orrery',
+};
 const SPELL_ICON: Record<SpellKind, string> = { ember: 'ember', watch: 'watch' };
 const TIER = ['I', 'II', 'III'];
-const DAMAGE_WORD = { physical: 'Arrows and iron', magic: 'Lightning', true: 'True' } as const;
+const DAMAGE_WORD = { physical: 'Arrows and iron', magic: 'Lightning', true: 'Burns through armour' } as const;
 
 const fmt = (n: number): string => (Math.round(n * 10) / 10).toString();
 
@@ -370,7 +373,7 @@ export class Hud {
         }
         for (const [kind, count] of sum) {
           const def = ENEMIES[kind];
-          const img = h<'img'>('img', { src: portrait(this.atlas, portraitKey(this.atlas, def), 1), alt: def.name });
+          const img = this.foeImage(def, def.name);
           this.incoming.appendChild(h('div.chip' + (def.boss ? '.boss' : ''), { title: def.name }, img, def.boss ? def.name : '×' + count));
         }
       }
@@ -429,7 +432,8 @@ export class Hud {
         const p = g.screenOf(pad.x, pad.y, lift);
         const btn = this.menu.querySelector('.rbtn') as HTMLElement | null;
         const size = btn ? btn.offsetWidth : 56;
-        const r = size * 1.42;
+        // the level's own tower makes five on the ring: spread them a little wider
+        const r = size * (this.items.length > 4 ? 1.62 : 1.42);
         const m = r + size * 0.62;
         const x = Math.max(m, Math.min(g.r.vw - m, p.x));
         const y = Math.max(this.topInset + m - 8, Math.min(g.r.vh - m - size * 0.3, p.y));
@@ -482,11 +486,14 @@ export class Hud {
     this.menu.replaceChildren(h('div.tm-ring'));
     this.items = [];
     this.menuFor = 'pad';
-    const angles = [-135, -45, 135, 45];
-    TOWER_ORDER.forEach((kind, i) => {
+    // the core four on the diagonals, the level's own tower on top
+    const angles = [-135, -45, 135, 45, -90];
+    const kinds = g.buildKinds;
+    kinds.forEach((kind, i) => {
       const cost = TOWERS[kind].levels[0].cost;
       const costEl = h('span.cost', icon('coin'), String(cost));
-      const btn = h<'button'>('button.rbtn', { 'aria-label': `${TOWERS[kind].name}, ${cost} gold` }, icon(TOWER_ICON[kind]), h('span.key', String(i + 1)), costEl);
+      const own = !!TOWERS[kind].home;
+      const btn = h<'button'>('button.rbtn' + (own ? '.own' : ''), { 'aria-label': `${TOWERS[kind].name}, ${cost} gold` }, icon(TOWER_ICON[kind]), h('span.key', String(i + 1)), costEl);
       const wrap = h('div.tm-item', btn);
       this.place(wrap, angles[i], i);
       const preview = (): void => {
@@ -519,15 +526,17 @@ export class Hud {
         btn,
         cost: costEl,
         sync: () => {
-          const cant = w.gold < cost;
+          const taken = !w.canBuildKind(kind);
+          const cant = taken || w.gold < cost;
           btn.classList.toggle('cant', cant);
           costEl.classList.toggle('cant', cant);
+          costEl.classList.toggle('taken', taken);
         },
       });
       this.menu.appendChild(wrap);
     });
     if (g.preview) {
-      const i = TOWER_ORDER.indexOf(g.preview);
+      const i = kinds.indexOf(g.preview);
       this.items[i]?.btn.classList.add('picked');
       this.showTowerCard(g.preview, 0, null);
     }
@@ -602,6 +611,40 @@ export class Hud {
       row.appendChild(s);
     };
     const dmg = (l: TowerLevel): string => `${l.dmg[0]}–${l.dmg[1]}`;
+    const pct = (v: number | undefined): string => Math.round((v ?? 0) * 100) + '%';
+    const n = next;
+    if (kind === 'beehive') {
+      cell('Sting', dmg(lv), n ? dmg(n) : null);
+      cell('Swarm', fmt(lv.dur ?? 0) + 's', n ? fmt(n.dur ?? 0) + 's' : null);
+      cell('Cloud', fmt(lv.splash ?? 0), n ? fmt(n.splash ?? 0) : null);
+      cell('Range', fmt(lv.range), n ? fmt(n.range) : null);
+      return row;
+    }
+    if (kind === 'hearth') {
+      cell('Melts', pct(lv.melt), n ? pct(n.melt) : null);
+      cell('Singe', dmg(lv), n ? dmg(n) : null);
+      cell('Heat', fmt(lv.range), n ? fmt(n.range) : null);
+      return row;
+    }
+    if (kind === 'mirror') {
+      const dps = (l: TowerLevel): string => `${l.dmg[0]}→${Math.round(l.dmg[0] * (l.ramp ?? 3))}/s`;
+      cell('Burn', dps(lv), n ? dps(n) : null);
+      cell('Range', fmt(lv.range), n ? fmt(n.range) : null);
+      return row;
+    }
+    if (kind === 'quench') {
+      cell('Cracks', pct(lv.melt), n ? pct(n.melt) : null);
+      cell('Slows', pct(lv.slow), n ? pct(n.slow) : null);
+      cell('Spray', fmt(lv.splash ?? 0), n ? fmt(n.splash ?? 0) : null);
+      cell('Range', fmt(lv.range), n ? fmt(n.range) : null);
+      return row;
+    }
+    if (kind === 'orrery') {
+      cell('Marks', String(lv.targets ?? 2), n ? String(n.targets ?? 2) : null);
+      cell('Extra hurt', '+' + pct(lv.mark), n ? '+' + pct(n.mark) : null);
+      cell('Range', fmt(lv.range), n ? fmt(n.range) : null);
+      return row;
+    }
     if (kind === 'guard') {
       cell('Guards', String(lv.soldiers ?? 3), next ? String(next.soldiers ?? 3) : null);
       cell('Health', String(lv.soldierHp ?? 0), next ? String(next.soldierHp ?? 0) : null);
@@ -646,7 +689,7 @@ export class Hud {
         h<'img'>('img', { src: portrait(this.atlas, `tower.${kind}_${shown + 1}`), alt: '' }),
         h(
           'div',
-          h('h3', nx ? `${def.name} ${TIER[shown]}` : level > 0 || sticky ? `${def.name} ${TIER[level]}` : def.name, h('small', `${DAMAGE_WORD[def.damage]} · ${def.hitsAir ? 'reaches flyers' : 'ground only'}`)),
+          h('h3', nx ? `${def.name} ${TIER[shown]}` : level > 0 || sticky ? `${def.name} ${TIER[level]}` : def.name, h('small', `${def.kindWord ?? DAMAGE_WORD[def.damage]} · ${def.hitsAir ? 'reaches flyers' : 'ground only'}${def.home ? ' · one per road' : ''}`)),
           h('p', nx ? nx.note : sticky ? lv.note : def.blurb),
           this.statRow(kind, lv, nx),
         ),
@@ -712,6 +755,12 @@ export class Hud {
     this.foeQueue.push(kind);
   }
 
+  /** A foe's close-up if it has one drawn, else a frame of its walk. */
+  private foeImage(def: EnemyDef, alt: string): HTMLImageElement {
+    const face = faceOf(this.atlas, def);
+    return h<'img'>(face ? 'img.face' : 'img', { src: face ?? portrait(this.atlas, portraitKey(this.atlas, def), 1), alt });
+  }
+
   private nextFoe(): void {
     const kind = this.foeQueue.shift();
     if (!kind) {
@@ -723,7 +772,7 @@ export class Hud {
     this.foe.replaceChildren(
       h(
         'div.flex',
-        h<'img'>('img', { src: portrait(this.atlas, portraitKey(this.atlas, d), 1), alt: '' }),
+        this.foeImage(d, ''),
         h('div', h('div.new', 'New foe'), h('h3', d.name), h('p', d.blurb), h('ul', ...d.traits.map((t) => h('li', t)))),
       ),
     );

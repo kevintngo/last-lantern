@@ -3,7 +3,7 @@ import { Save } from './core/save';
 import { LEVELS } from './data/levels';
 import type { EnemyKind, Variant } from './data/types';
 import { Game, type GameCallbacks } from './game/game';
-import { castSheets } from './game/sprites';
+import { castFaces, castSheets } from './game/sprites';
 import { Input } from './input/input';
 import { Renderer } from './render/renderer';
 import { preloadImages, uiAsset } from './ui/el';
@@ -13,6 +13,7 @@ import { Screens } from './ui/screens';
 const ICONS = [
   'back', 'bag', 'bolt', 'bomb', 'bow', 'close', 'coin', 'ember', 'fast', 'flag', 'gear', 'home', 'horn', 'hourglass', 'lantern', 'lock', 'music', 'pause', 'play', 'restart', 'shield', 'snuffer', 'sound', 'star', 'sword', 'up', 'watch',
   'p_watchfires', 'p_bale', 'p_fork', 'p_icewall', 'p_ferry', 'p_sun', 'p_vents', 'p_lens',
+  'u_beehive', 'u_heron', 'u_hearth', 'u_harpoon', 'u_mirror', 'u_quench', 'u_orrery',
 ];
 
 /** The whole programme: loads, shows the menus, runs a level, and remembers how you did. */
@@ -174,7 +175,7 @@ export class App {
     this.game = null;
     this.hud.detach();
     const tier = this.r.mapTier === 'half' ? '@half' : '';
-    await this.r.atlas.useCast(castSheets(this.r.atlas, level));
+    await Promise.all([this.r.atlas.useCast(castSheets(this.r.atlas, level)), preloadImages(castFaces(this.r.atlas, level))]);
     const game = new Game(this.r, level, this.variant, this.save.data.difficulty, cb);
     await this.r.setMap(`${import.meta.env.BASE_URL}assets/maps/${level.id}_${this.variant}${tier}.webp`, game.layout, level.theme);
     this.game = game;

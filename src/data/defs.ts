@@ -1,4 +1,4 @@
-import type { EnemyDef, EnemyKind, PowerDef, PowerKind, SoldierKind, SpellDef, SpellKind, TowerDef, TowerKind } from './types';
+import type { EnemyDef, EnemyKind, LevelId, PowerDef, PowerKind, SoldierKind, SpellDef, SpellKind, TowerDef, TowerKind } from './types';
 
 export const START_LIVES = 20;
 export const SELL_REFUND = 0.6;
@@ -53,7 +53,108 @@ export const TOWERS: Record<TowerKind, TowerDef> = {
       { cost: 300, range: 6.5, cd: 2.6, dmg: [60, 96], splash: 2.25, note: 'Great bombard: shakes the whole road' },
     ],
   },
+
+  // ---------------------------------------------------------------- each level's own tower, one per game
+  beehive: {
+    kind: 'beehive',
+    name: 'Beehive',
+    home: 'marigold',
+    blurb: 'A cloud of angry bees chases one foe and stings everything packed around it, then moves on to the next. Armour shrugs most stings off.',
+    damage: 'physical',
+    hitsAir: true,
+    levels: [
+      { cost: 130, range: 4.8, cd: 2.6, dmg: [3, 4], splash: 1.1, dur: 3, note: 'One swarm at a time, stinging a whole pack' },
+      { cost: 170, range: 5.2, cd: 2.4, dmg: [5, 7], splash: 1.25, dur: 3.4, note: 'Thatched rack: bigger swarms, sharper stings' },
+      { cost: 250, range: 5.6, cd: 2.2, dmg: [9, 12], splash: 1.4, dur: 3.8, note: 'Honey-house: swarms that hang on for longer' },
+    ],
+  },
+  heron: {
+    kind: 'heron',
+    name: 'Heron Roost',
+    home: 'mosswater',
+    blurb: 'A great heron flies out and spears one foe, healers first. A hopper caught in mid-leap takes the full force. Slow, but every strike counts.',
+    damage: 'physical',
+    hitsAir: true,
+    levels: [
+      { cost: 140, range: 6, cd: 2.6, dmg: [55, 70], note: 'One heron, one deadly strike at a time' },
+      { cost: 180, range: 6.6, cd: 2.3, dmg: [100, 130], note: 'Stilt house: harder strikes, further out' },
+      { cost: 260, range: 7.2, cd: 2, dmg: [170, 220], note: 'Pagoda: the heron strikes like lightning' },
+    ],
+  },
+  hearth: {
+    kind: 'hearth',
+    name: 'Hearth',
+    home: 'frostspire',
+    kindWord: 'Softens armour',
+    blurb: 'Heat rolls off the fire, softening the armour of everything that walks past and singeing it too. Built near your Ice Wall, it thaws that as well.',
+    damage: 'magic',
+    hitsAir: false,
+    levels: [
+      { cost: 120, range: 4, cd: 0.5, dmg: [4, 6], melt: 0.45, note: 'Softens armour on the road around it' },
+      { cost: 170, range: 4.4, cd: 0.5, dmg: [8, 11], melt: 0.6, note: 'Brick oven: hotter, wider, melts deeper' },
+      { cost: 240, range: 4.8, cd: 0.5, dmg: [14, 18], melt: 0.75, note: 'Forge: melts plate right off' },
+    ],
+  },
+  harpoon: {
+    kind: 'harpoon',
+    name: 'Harpoon Gun',
+    home: 'saltwind',
+    blurb: 'Fires a heavy harpoon straight through a whole line of foes, cracking shells as it goes, and drags flyers down to your guards. Slow to reload.',
+    damage: 'physical',
+    hitsAir: true,
+    levels: [
+      { cost: 140, range: 6.4, cd: 3.6, dmg: [45, 60], pierce: 0.5, ground: 3, note: 'Pierces a whole line; pulls flyers down' },
+      { cost: 190, range: 7, cd: 3.3, dmg: [80, 105], pierce: 0.5, ground: 3.5, note: 'Bastion: heavier harpoons, longer reach' },
+      { cost: 270, range: 7.6, cd: 3, dmg: [140, 180], pierce: 0.5, ground: 4, note: 'Harpoon cannon: through anything' },
+    ],
+  },
+  mirror: {
+    kind: 'mirror',
+    name: 'Sun Mirror',
+    home: 'dunehold',
+    blurb: 'Bends a thin ray of sunlight onto one foe. It burns through any armour and grows hotter the longer it holds on. Swarms keep it busy.',
+    damage: 'true',
+    hitsAir: true,
+    levels: [
+      { cost: 140, range: 5.2, cd: 0.1, dmg: [15, 15], ramp: 3, note: 'A ray that grows hotter on one foe' },
+      { cost: 190, range: 5.7, cd: 0.1, dmg: [28, 28], ramp: 3.2, note: 'Obelisk: a fiercer ray' },
+      { cost: 270, range: 6.2, cd: 0.1, dmg: [48, 48], ramp: 3.5, note: 'Sun temple: hot enough to crack stone' },
+    ],
+  },
+  quench: {
+    kind: 'quench',
+    name: 'Quench Tower',
+    home: 'kilnrock',
+    blurb: 'Sprays cold water that slows foes and cracks their armour; slag cools brittle and cracks twice as deep. It cannot reach anything in the air.',
+    damage: 'physical',
+    hitsAir: false,
+    levels: [
+      { cost: 120, range: 5, cd: 1.4, dmg: [10, 14], splash: 1.25, slow: 0.3, slowTime: 2, melt: 0.4, dur: 4, note: 'Soaks a crowd: slows it and cracks armour' },
+      { cost: 170, range: 5.4, cd: 1.3, dmg: [18, 26], splash: 1.4, slow: 0.35, slowTime: 2.2, melt: 0.5, dur: 4.5, note: 'Iron-hooped tank: a wider spray' },
+      { cost: 240, range: 5.8, cd: 1.2, dmg: [30, 42], splash: 1.55, slow: 0.4, slowTime: 2.4, melt: 0.6, dur: 5, note: 'Water tower: a drenching that lasts' },
+    ],
+  },
+  orrery: {
+    kind: 'orrery',
+    name: 'Orrery',
+    home: 'starfall',
+    kindWord: 'Marks foes',
+    blurb: 'Reads the stars and marks the foes nearest the lantern. Marked foes take more damage from everything and cannot mend. It does no damage itself.',
+    damage: 'true',
+    hitsAir: true,
+    levels: [
+      { cost: 130, range: 5.6, cd: 1, dmg: [0, 0], targets: 3, mark: 0.4, dur: 6, note: 'Marks 3 foes: they take 40% more' },
+      { cost: 170, range: 6.2, cd: 0.85, dmg: [0, 0], targets: 4, mark: 0.5, dur: 7, note: 'Pavilion: marks 4, and deeper' },
+      { cost: 230, range: 6.8, cd: 0.7, dmg: [0, 0], targets: 5, mark: 0.6, dur: 8, note: 'Stargazer tower: marks 5 at once' },
+    ],
+  },
 };
+
+/** The tower a level has of its own, if any. */
+export function uniqueTower(level: LevelId): TowerKind | null {
+  for (const d of Object.values(TOWERS)) if (d.home === level) return d.kind;
+  return null;
+}
 
 const foe = (d: Omit<EnemyDef, 'sprite' | 'lives' | 'mres' | 'armor'> & Partial<Pick<EnemyDef, 'sprite' | 'lives' | 'mres' | 'armor'>>): EnemyDef => ({
   sprite: d.kind, lives: 1, mres: 0, armor: 0, ...d,
@@ -271,13 +372,13 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     melee: { dmg: [4, 7], cd: 1.0 }, traits: ['Plain and plentiful'],
   }),
   slagskink: foe({
-    kind: 'slagskink', name: 'Slagskink', fallback: 'wickrat', height: 0.75, voice: 'squeak',
+    kind: 'slagskink', hot: true, name: 'Slagskink', fallback: 'wickrat', height: 0.75, voice: 'squeak',
     blurb: 'Lives in the warm cracks. Comes out all at once.',
     hp: 24, speed: 2.8, bounty: 3, radius: 0.32,
     melee: { dmg: [3, 5], cd: 0.7 }, traits: ['The fastest thing on the road', 'Comes in swarms'],
   }),
   slagback: foe({
-    kind: 'slagback', name: 'Slagback', fallback: 'ironlid', height: 2.3,
+    kind: 'slagback', hot: true, name: 'Slagback', fallback: 'ironlid', height: 2.3,
     blurb: 'Foundry foreman. Wears the furnace door so nobody forgets it.',
     hp: 320, speed: 0.75, armor: 0.75, mres: 0.25, bounty: 20, lives: 2, radius: 0.64,
     enrage: { at: 0.4, speed: 1.5 },
@@ -290,7 +391,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     melee: { dmg: [0, 0], cd: 9 }, traits: ['Flies', 'Arrows pass half through it', 'Lightning does not'],
   }),
   furnaceking: foe({
-    kind: 'furnaceking', name: 'The Furnace King', fallback: 'boss', height: 4.3,
+    kind: 'furnaceking', hot: true, name: 'The Furnace King', fallback: 'boss', height: 4.3,
     blurb: 'The last furnace in Kilnrock, still stoked and walking. He wants the only other fire put out.',
     hp: 4000, speed: 0.5, armor: 0.5, mres: 0.3, bounty: 210, lives: 10, radius: 1.15, boss: true,
     summon: { kind: 'sootling', count: 3, cd: 9 }, enrage: { at: 0.3, speed: 1.4 },

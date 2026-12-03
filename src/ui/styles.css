@@ -467,6 +467,21 @@ p {
   border-color: #ff7a4a;
   background: rgba(70, 12, 8, 0.9);
 }
+/* a drawn close-up sits in a round frame over the end of the chip */
+.chip img.face {
+  height: calc(100% + 10px);
+  aspect-ratio: 1;
+  margin: 0 0.1em 0 calc(-0.15em - 7px);
+  border-radius: 50%;
+  border: 2px solid #c98c2a;
+  background: radial-gradient(circle at 50% 38%, #8a5a2c, #2e1608 72%);
+  object-fit: cover;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.45));
+}
+.chip.boss img.face {
+  border-color: #ff7a4a;
+  background: radial-gradient(circle at 50% 38%, #9a3418, #340a06 72%);
+}
 .wave-tag {
   --h: clamp(30px, 4.6vmin, 40px);
   gap: 0.45em;
@@ -614,6 +629,11 @@ p {
   color: #ff8a73;
   border-color: #a8532a;
 }
+/* the level's own tower: one at a time, so its tag says so once it stands */
+.cost.taken {
+  color: #d8c7a6;
+  border-color: #7a6440;
+}
 .cost.plain {
   padding: 0 0.6em 0.04em;
 }
@@ -646,9 +666,10 @@ p {
   font-size: 1.42em;
   line-height: 1.05;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5em;
+  gap: 0.1em 0.5em;
 }
 .card h3 small {
   font-family: var(--font-text);
@@ -792,6 +813,13 @@ p {
   height: clamp(54px, 10vmin, 78px);
   object-fit: contain;
   flex: none;
+}
+/* a close-up is cut off at the chest: let it fade into the page there */
+.foe img.face {
+  width: clamp(64px, 12vmin, 96px);
+  height: clamp(64px, 12vmin, 96px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
 }
 .foe h3 {
   font-family: var(--font-display);

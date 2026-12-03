@@ -1,7 +1,7 @@
 import { Rng } from '../core/rng';
 import { DIFFICULTY_HP, EMBER, ENEMIES, SELL_REFUND, SOLDIERS, SPELLS, START_LIVES, TOWERS, WATCH } from '../data/defs';
 import type {
-  DamageKind, Difficulty, EnemyDef, EnemyKind, LayoutData, LevelDef, SoldierKind, SpellKind, TowerKind, TowerLevel,
+  DamageKind, Difficulty, EnemyDef, EnemyKind, LayoutData, LevelDef, SoldierKind, SpellKind, TowerKind, TowerLevel, Variant,
 } from '../data/types';
 import { Mech, type MechEvent } from './mech';
 import { Path, type PathSample } from './path';
@@ -11,6 +11,17 @@ export const LANE_PX = 60;
 export const BUILD_TIME = 1.6;
 export const UPGRADE_TIME = 1.2;
 const ARROW_SPEED = 17;
+/** The heron's flying speed, out to its prey (it flies home at the same pace). */
+export const HERON_SPEED = 10;
+const HARPOON_SPEED = 26;
+/** Bees: how fast a swarm flies, how often it stings, how far it will cross to the next foe of a pack. */
+const SWARM_SPEED = 5.5;
+const STING = 0.3;
+const SWARM_HOP = 2.6;
+/** Seconds a foe stays softened after it walks out of a hearth's heat. */
+const HEAT_LINGER = 1.6;
+/** Seconds a sun mirror's ray takes to reach its full heat on one foe. */
+export const RAY_WARM = 2.5;
 const ENGAGE_R = 2.1;
 const CONTACT = 1.0;
 /** A hopper's rhythm: one bound every HOP seconds, in the air for the middle part of it. */
@@ -20,6 +31,19 @@ const HOP_AIR: [number, number] = [0.25, 0.75];
 export function hopPhase(e: Enemy): number {
   return (e.age / HOP + e.ph) % 1;
 }
+
+/**
+ * A drawn moment that holds a foe on the spot: a boss announcing itself, a boss rocked at half health, a summoning,
+ * a temper lost, a healing spell, or a stagger from a blast.
+ */
+export type Pose = 'roar' | 'hurt' | 'summon' | 'rage' | 'cast' | 'stagger';
+export const POSE_TIME: Record<Pose, number> = { roar: 1.3, hurt: 1.0, summon: 0.8, rage: 0.75, cast: 0.6, stagger: 0.38 };
+/** How far down its road a boss has come when it stops to roar: far enough to be in sight. */
+const ROAR_AT = 3.5;
+/** Seconds from the start of a swing to the drawing where it lands; the big ones swing slower. */
+export const SWING = 0.345;
+export const BOSS_TEMPO = 1.25;
+export const swingTime = (def: EnemyDef): number => SWING * (def.boss ? BOSS_TEMPO : 1);
 
 export interface Enemy {
   id: number;
@@ -67,6 +91,23 @@ export interface Enemy {
   atWall: boolean;
   /** Its own offset in any rhythm it keeps, 0..1. */
   ph: number;
+  /** The drawn moment it is in, and how long that still holds it. */
+  pose: Pose | null;
+  poseT: number;
+  poseSeq: number;
+  /** A boss: has announced itself, and has been rocked at half health. */
+  roared: boolean;
+  shaken: boolean;
+  /** Seconds until the blow it has started comes down, or -1. */
+  swing: number;
+  /** Armour softened by heat or cracked by cold water: how much (share of its armour), and for how long. */
+  melt: number;
+  meltT: number;
+  /** Marked by the orrery: how much extra hurt it takes, and for how long. */
+  mark: number;
+  markT: number;
+  /** A harpooned flyer: seconds it is still held down on the road. */
+  groundT: number;
 }
 
 export interface Soldier {
@@ -86,6 +127,8 @@ export interface Soldier {
   atkT: number;
   atkSeq: number;
   hitSeq: number;
+  /** Seconds until the blow it has started comes down, or -1. */
+  swing: number;
   target: Enemy | null;
   blocking: boolean;
   state: 'walk' | 'idle' | 'engage' | 'fight';
@@ -118,11 +161,14 @@ export interface Tower {
   aimX: number;
   aimY: number;
   alive: boolean;
+  /** What a sun mirror's ray is holding, and for how long it has held it. */
+  beam: Enemy | null;
+  beamT: number;
 }
 
 export interface Shot {
   id: number;
-  kind: 'arrow' | 'shell' | 'meteor';
+  kind: 'arrow' | 'shell' | 'meteor' | 'heron' | 'harpoon' | 'jet';
   sx: number;
   sy: number;
   x: number;
@@ -137,6 +183,27 @@ export interface Shot {
   splash: number;
   level: number;
   alive: boolean;
+  /** Foes a harpoon has already gone through. */
+  hit?: Enemy[];
+}
+
+/** A cloud of bees from a beehive: it chases one foe and stings everything packed around it. */
+export interface Swarm {
+  id: number;
+  tower: Tower;
+  x: number;
+  y: number;
+  target: Enemy | null;
+  /** Seconds of stinging left once it has arrived. */
+  life: number;
+  tick: number;
+  arrived: boolean;
+  /** Gone home: it found nothing more to sting. */
+  home: boolean;
+  dmg: [number, number];
+  r: number;
+  level: number;
+  alive: boolean;
 }
 
 export type GameEvent =
@@ -145,7 +212,11 @@ export type GameEvent =
   | { type: 'leak'; enemy: Enemy; lives: number }
   | { type: 'shoot'; tower: Tower; shot: Shot | null }
   | { type: 'arrowEnd'; x: number; y: number; hit: boolean; enemy: Enemy | null }
-  | { type: 'blast'; x: number; y: number; r: number; from: 'shell' | 'meteor'; level: number }
+  | { type: 'blast'; x: number; y: number; r: number; from: 'shell' | 'meteor' | 'jet'; level: number }
+  | { type: 'strike'; tower: Tower | null; enemy: Enemy | null; x: number; y: number; hit: boolean }
+  | { type: 'pierce'; enemy: Enemy }
+  | { type: 'grounded'; enemy: Enemy; up: boolean }
+  | { type: 'marked'; tower: Tower; targets: Enemy[] }
   | { type: 'bolt'; tower: Tower; chain: Enemy[] }
   | { type: 'build'; tower: Tower }
   | { type: 'upgrade'; tower: Tower }
@@ -159,6 +230,7 @@ export type GameEvent =
   | { type: 'spell'; kind: SpellKind; x: number; y: number }
   | { type: 'rally'; tower: Tower }
   | { type: 'enrage'; enemy: Enemy }
+  | { type: 'pose'; enemy: Enemy; pose: Pose }
   | { type: 'summon'; enemy: Enemy; helpers: Enemy[] }
   | { type: 'mech'; what: MechEvent; x: number; y: number; i: number }
   | { type: 'end'; won: boolean; stars: number };
@@ -187,6 +259,7 @@ export class World {
   readonly soldiers: Soldier[] = [];
   readonly towers: Tower[] = [];
   readonly shots: Shot[] = [];
+  readonly swarms: Swarm[] = [];
   events: GameEvent[] = [];
   gold: number;
   lives = START_LIVES;
@@ -208,15 +281,16 @@ export class World {
   /** This level's own mechanism. */
   readonly mech: Mech;
 
-  constructor(readonly level: LevelDef, readonly layout: LayoutData, readonly difficulty: Difficulty = 'normal', seed = 7) {
+  constructor(readonly level: LevelDef, readonly layout: LayoutData, readonly difficulty: Difficulty = 'normal', seed = 7, variant: Variant = 'wide') {
     this.ppu = layout.ppu;
     this.k = layout.k;
     this.paths = layout.paths.map((p) => new Path(p, layout.ppu, layout.k));
     this.pads = layout.pads.map((p) => ({ x: p[0] / layout.ppu, y: p[1] / (layout.ppu * layout.k), tower: null }));
     this.gold = level.startGold;
     this.rng = new Rng(seed);
-    this.hpScale = DIFFICULTY_HP[difficulty];
-    this.mech = new Mech(this, this.hpScale);
+    // the two layouts of a level are evened out by how tough their foes are
+    this.hpScale = DIFFICULTY_HP[difficulty] * (level.layoutHp?.[variant] ?? 1);
+    this.mech = new Mech(this, DIFFICULTY_HP[difficulty]);
   }
 
   get totalWaves(): number {
@@ -251,15 +325,22 @@ export class World {
     return this.gold >= TOWERS[kind].levels[level].cost;
   }
 
+  /** Whether this kind of tower can go up here at all: a level's own tower only on that level, and one at a time. */
+  canBuildKind(kind: TowerKind): boolean {
+    const home = TOWERS[kind].home;
+    return !home || (home === this.level.id && !this.towers.some((t) => t.kind === kind));
+  }
+
   build(padIndex: number, kind: TowerKind): Tower | null {
     const pad = this.pads[padIndex];
-    if (!pad || pad.tower || this.state !== 'play') return null;
+    if (!pad || pad.tower || this.state !== 'play' || !this.canBuildKind(kind)) return null;
     const lv = TOWERS[kind].levels[0];
     if (this.gold < lv.cost) return null;
     this.gold -= lv.cost;
     const t: Tower = {
       id: this.ids++, pad: padIndex, kind, level: 0, x: pad.x, y: pad.y, cdT: 0.3, buildT: BUILD_TIME, buildDur: BUILD_TIME,
       invested: lv.cost, rallyX: pad.x, rallyY: pad.y, soldiers: [], respawn: [], shotSeq: 0, aimX: pad.x + 1, aimY: pad.y + 1, alive: true,
+      beam: null, beamT: 0,
     };
     const r = this.nearestRoad(pad.x, pad.y);
     t.rallyX = r.x;
@@ -414,14 +495,23 @@ export class World {
     this.events.push({ type: 'wave', index: i, boss: this.isBossWave(i), bonus });
   }
 
+  /** A foe's bounty on the wave now arriving: some levels pay less over their last few waves, when all is built. */
+  private payFor(bounty: number): number {
+    const late = this.level.latePay;
+    if (late === undefined || this.waveIndex <= 0) return bounty;
+    const u = Math.max(0, (this.waveIndex / Math.max(1, this.level.waves.length - 1) - 0.65) / 0.35);
+    return Math.max(1, Math.round(bounty * (1 + (late - 1) * u)));
+  }
+
   spawnEnemy(kind: EnemyKind, path: number, d: number, lane: number, hpMul: number, split = false): Enemy {
     const def = ENEMIES[kind];
     const hp = Math.round(def.hp * hpMul * this.hpScale * this.level.hp);
     const e: Enemy = {
       id: this.ids++, kind, def, path, d, lane, x: 0, y: 0, tx: 1, ty: 0, hp, maxHp: hp, alive: true, flying: !!def.flying,
       slowT: 0, slowAmt: 0, blocker: null, engaged: false, atkT: def.melee.cd * 0.5, atkSeq: 0, healT: def.heal ? def.heal.cd * 0.6 : 0,
-      healSeq: 0, hitSeq: 0, lastHit: 'physical', age: 0, knock: 0, bounty: def.bounty, split,
+      healSeq: 0, hitSeq: 0, lastHit: 'physical', age: 0, knock: 0, bounty: this.payFor(def.bounty), split,
       mslow: 0, vuln: 1, hurtT: 9, mad: false, sumT: def.summon ? def.summon.cd * 0.7 : 0, sumSeq: 0, forked: false, atWall: false, ph: (this.ids * 0.377) % 1,
+      pose: null, poseT: 0, poseSeq: 0, roared: false, shaken: false, swing: -1, melt: 0, meltT: 0, mark: 0, markT: 0, groundT: 0,
     };
     this.place(e);
     this.enemies.push(e);
@@ -439,10 +529,12 @@ export class World {
   }
 
   // ------------------------------------------------------------------------------------------ combat helpers
-  damage(e: Enemy, amount: number, kind: DamageKind): void {
+  /** Hurt a foe. `pierce` is the share of its armour the blow goes straight through. */
+  damage(e: Enemy, amount: number, kind: DamageKind, pierce = 0): void {
     if (!e.alive) return;
-    const res = kind === 'physical' ? e.def.armor : kind === 'magic' ? e.def.mres : 0;
-    const dmg = Math.max(1, amount * (1 - res) * e.vuln);
+    let res = kind === 'physical' ? e.def.armor : kind === 'magic' ? e.def.mres : 0;
+    if (kind === 'physical') res *= (1 - pierce) * (e.meltT > 0 ? 1 - e.melt : 1);
+    const dmg = Math.max(1, amount * (1 - res) * e.vuln * (e.markT > 0 ? 1 + e.mark : 1));
     e.hp -= dmg;
     e.hitSeq++;
     e.hurtT = 0;
@@ -455,7 +547,25 @@ export class World {
     if (rage && !e.mad && e.hp <= e.maxHp * rage.at) {
       e.mad = true;
       this.events.push({ type: 'enrage', enemy: e });
+      this.startPose(e, 'rage');
+    } else if (e.def.boss && !e.shaken && e.hp <= e.maxHp * 0.5) {
+      e.shaken = true;
+      this.startPose(e, 'hurt');
     }
+  }
+
+  /** Hold a foe on the spot for one of its drawn moments. Whatever blow it had started does not land. */
+  private startPose(e: Enemy, pose: Pose): void {
+    e.pose = pose;
+    e.poseT = POSE_TIME[pose];
+    e.poseSeq++;
+    e.swing = -1;
+    this.events.push({ type: 'pose', enemy: e, pose });
+  }
+
+  /** A blast or a shove rocks a foe back on its heels, unless it is already in the middle of something bigger. */
+  private stagger(e: Enemy): void {
+    if (!e.def.boss && !e.pose) this.startPose(e, 'stagger');
   }
 
   /** Throw a walker back down its road, out of any fight it was in. */
@@ -463,6 +573,30 @@ export class World {
     if (e.blocker) this.release(e.blocker);
     for (const s of this.soldiers) if (s.target === e) this.release(s);
     e.knock = Math.max(e.knock, metres);
+    this.stagger(e);
+  }
+
+  /** Soften a foe's armour for a while (heat or cold water); the deeper of two softenings wins. */
+  soften(e: Enemy, amount: number, secs: number): void {
+    if (e.meltT <= 0) e.melt = 0;
+    e.melt = Math.max(e.melt, amount);
+    e.meltT = Math.max(e.meltT, secs);
+  }
+
+  /** A harpooned flyer is dragged down to the road, where guards can stop it and shells can reach it. */
+  private ground(e: Enemy, secs: number): void {
+    if (e.def.boss || !e.def.flying) return;
+    if (e.flying) this.events.push({ type: 'grounded', enemy: e, up: false });
+    e.flying = false;
+    e.groundT = Math.max(e.groundT, secs);
+  }
+
+  private liftOff(e: Enemy): void {
+    e.groundT = 0;
+    e.flying = true;
+    if (e.blocker) this.release(e.blocker);
+    for (const s of this.soldiers) if (s.target === e) this.release(s);
+    this.events.push({ type: 'grounded', enemy: e, up: true });
   }
 
   /** The ferry has moved the tower that stands on it. */
@@ -509,7 +643,7 @@ export class World {
 
   private makeSoldier(kind: SoldierKind, tower: Tower | null, slot: number, x: number, y: number, hp: number, armor: number, dmg: [number, number], cd: number): Soldier {
     const s: Soldier = {
-      id: this.ids++, kind, tower, slot, x, y, hx: x, hy: y, hp, maxHp: hp, armor, dmg, cd, atkT: cd * 0.4, atkSeq: 0, hitSeq: 0,
+      id: this.ids++, kind, tower, slot, x, y, hx: x, hy: y, hp, maxHp: hp, armor, dmg, cd, atkT: cd * 0.4, atkSeq: 0, hitSeq: 0, swing: -1,
       target: null, blocking: false, state: 'walk', alive: true, life: Infinity, calm: 99, faceX: 1, vx: 0, vy: 0, age: 0,
     };
     this.soldiers.push(s);
@@ -597,10 +731,12 @@ export class World {
     this.stepSoldiers(dt);
     this.stepTowers(dt);
     this.stepShots(dt);
+    this.stepSwarms(dt);
 
     // sweep the dead
     for (let i = this.enemies.length - 1; i >= 0; i--) if (!this.enemies[i].alive) this.enemies.splice(i, 1);
     for (let i = this.shots.length - 1; i >= 0; i--) if (!this.shots[i].alive) this.shots.splice(i, 1);
+    for (let i = this.swarms.length - 1; i >= 0; i--) if (!this.swarms[i].alive) this.swarms.splice(i, 1);
 
     if (this.lives <= 0) {
       this.lives = 0;
@@ -617,27 +753,46 @@ export class World {
       if (!e.alive) continue;
       e.age += dt;
       if (e.slowT > 0) e.slowT -= dt;
+      if (e.meltT > 0) e.meltT -= dt;
+      if (e.markT > 0) e.markT -= dt;
+      if (e.groundT > 0) {
+        e.groundT -= dt;
+        if (e.groundT <= 0) this.liftOff(e);
+      }
       if (e.knock > 0) {
         const back = Math.min(e.knock, 5 * dt);
         e.d = Math.max(0, e.d - back);
         e.knock -= back;
+      }
+      if (e.poseT > 0) {
+        e.poseT -= dt;
+        if (e.poseT <= 0) {
+          e.poseT = 0;
+          e.pose = null;
+        }
       }
       const b = e.blocker;
       if (b && !b.alive) {
         e.blocker = null;
         e.engaged = false;
       }
+      // the big one stops to announce itself once it is in sight
+      if (e.def.boss && !e.roared && e.d >= ROAR_AT && !e.engaged && e.poseT <= 0) {
+        e.roared = true;
+        this.startPose(e, 'roar');
+      }
+      if (e.swing > 0) {
+        e.swing -= dt;
+        if (e.swing <= 0) this.landBlow(e);
+      }
+      const posing = e.poseT > 0;
       if (e.blocker && e.engaged) {
-        e.atkT -= dt;
-        if (e.atkT <= 0) {
-          e.atkT = e.def.melee.cd;
-          e.atkSeq++;
-          const s = e.blocker;
-          s.hp -= this.roll(e.def.melee.dmg) * (1 - s.armor);
-          s.hitSeq++;
-          s.calm = 0;
-          this.events.push({ type: 'melee', x: s.x, y: s.y, by: 'enemy' });
-          if (s.hp <= 0) this.removeSoldier(s, false);
+        if (!posing) {
+          e.atkT -= dt;
+          if (e.atkT <= 0) {
+            e.atkT = e.def.melee.cd;
+            this.swingAt(e);
+          }
         }
       } else {
         this.mech.route(e);
@@ -645,20 +800,23 @@ export class World {
         if (stop !== Infinity && e.d >= stop - 1e-3) {
           // the ice is in the way: stand and hack at it
           e.atWall = true;
-          e.atkT -= dt;
-          if (e.atkT <= 0) {
-            e.atkT = e.def.melee.cd;
-            e.atkSeq++;
-            this.mech.hitWall(this.roll(e.def.melee.dmg) * (e.def.boss ? 4 : 1.6));
+          if (!posing) {
+            e.atkT -= dt;
+            if (e.atkT <= 0) {
+              e.atkT = e.def.melee.cd;
+              this.swingAt(e);
+            }
           }
         } else {
           e.atWall = false;
-          let go = this.speedOf(e) * dt;
-          if (e.def.hop) {
-            const ph = hopPhase(e);
-            go = ph >= HOP_AIR[0] && ph < HOP_AIR[1] ? go / (HOP_AIR[1] - HOP_AIR[0]) : 0;
+          if (!posing) {
+            let go = this.speedOf(e) * dt;
+            if (e.def.hop) {
+              const ph = hopPhase(e);
+              go = ph >= HOP_AIR[0] && ph < HOP_AIR[1] ? go / (HOP_AIR[1] - HOP_AIR[0]) : 0;
+            }
+            e.d = Math.min(e.d + go, stop);
           }
-          e.d = Math.min(e.d + go, stop);
         }
         if (e.d >= this.paths[e.path].length - this.layout.gate) {
           e.alive = false;
@@ -670,13 +828,14 @@ export class World {
       }
       e.hurtT += dt;
       const regen = e.def.regen;
-      if (regen && e.hurtT > 2.5 && e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * regen * dt);
+      if (regen && e.hurtT > 2.5 && e.hp < e.maxHp && e.markT <= 0) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * regen * dt);
       const sm = e.def.summon;
-      if (sm) {
+      if (sm && !posing) {
         e.sumT -= dt;
         if (e.sumT <= 0 && e.d > 3 && e.d < this.paths[e.path].length - 4) {
           e.sumT = sm.cd;
           e.sumSeq++;
+          this.startPose(e, 'summon');
           const helpers: Enemy[] = [];
           for (let i = 0; i < sm.count; i++) {
             const lane = clampAbs(e.lane + (i - (sm.count - 1) / 2) * 0.7, 1);
@@ -689,7 +848,7 @@ export class World {
         }
       }
       const h = e.def.heal;
-      if (h) {
+      if (h && e.poseT <= 0) {
         e.healT -= dt;
         if (e.healT <= 0) {
           const got: Enemy[] = [];
@@ -704,10 +863,31 @@ export class World {
             e.healT = h.cd;
             e.healSeq++;
             this.events.push({ type: 'heal', enemy: e, targets: got });
+            this.startPose(e, 'cast');
           } else e.healT = 0.5;
         }
       }
       this.place(e);
+    }
+  }
+
+  private swingAt(e: Enemy): void {
+    e.atkSeq++;
+    e.swing = swingTime(e.def);
+  }
+
+  /** The drawn blow comes down: whoever is still in front of it takes it. */
+  private landBlow(e: Enemy): void {
+    e.swing = -1;
+    if (e.blocker && e.engaged) {
+      const s = e.blocker;
+      s.hp -= this.roll(e.def.melee.dmg) * (1 - s.armor);
+      s.hitSeq++;
+      s.calm = 0;
+      this.events.push({ type: 'melee', x: s.x, y: s.y, by: 'enemy' });
+      if (s.hp <= 0) this.removeSoldier(s, false);
+    } else if (e.atWall) {
+      this.mech.hitWall(this.roll(e.def.melee.dmg) * (e.def.boss ? 4 : 1.6));
     }
   }
 
@@ -721,6 +901,17 @@ export class World {
         if (s.life <= 0) {
           this.removeSoldier(s, true);
           continue;
+        }
+      }
+      if (s.swing > 0) {
+        s.swing -= dt;
+        if (s.swing <= 0) {
+          s.swing = -1;
+          const t = s.target;
+          if (t && t.alive && Math.hypot(t.x - s.x, t.y - s.y) <= CONTACT + 0.3) {
+            this.events.push({ type: 'melee', x: t.x, y: t.y, by: 'soldier' });
+            this.damage(t, this.roll(s.dmg), 'physical');
+          }
         }
       }
       let e = s.target;
@@ -799,8 +990,7 @@ export class World {
           if (s.atkT <= 0) {
             s.atkT = s.cd;
             s.atkSeq++;
-            this.events.push({ type: 'melee', x: e.x, y: e.y, by: 'soldier' });
-            this.damage(e, this.roll(s.dmg), 'physical');
+            s.swing = SWING;
           }
         }
       } else if (s.state === 'idle' && s.calm > 3 && s.hp < s.maxHp) {
@@ -850,10 +1040,27 @@ export class World {
         }
         continue;
       }
+      if (t.kind === 'hearth') {
+        this.stepHearth(t, lv, dt);
+        continue;
+      }
+      if (t.kind === 'mirror') {
+        this.stepMirror(t, lv, dt);
+        continue;
+      }
       t.cdT -= dt * this.mech.hasteOf(t);
       if (t.cdT > 0) continue;
       const def = TOWERS[t.kind];
-      const e = this.pick(t, lv.range, def.hitsAir);
+      if (t.kind === 'orrery') {
+        const got = this.markFoes(t, lv);
+        t.cdT = got.length ? lv.cd : 0.1;
+        if (got.length) {
+          t.shotSeq++;
+          this.events.push({ type: 'marked', tower: t, targets: got });
+        }
+        continue;
+      }
+      const e = t.kind === 'heron' ? this.pickHeron(t, lv.range) : t.kind === 'beehive' ? this.pickPack(t, lv.range) : this.pick(t, lv.range, def.hitsAir);
       if (!e) {
         t.cdT = 0.08;
         continue;
@@ -870,9 +1077,9 @@ export class World {
         };
         this.shots.push(shot);
         this.events.push({ type: 'shoot', tower: t, shot });
-      } else if (t.kind === 'bombard') {
+      } else if (t.kind === 'bombard' || t.kind === 'quench') {
         const dist = Math.hypot(e.x - t.x, e.y - t.y);
-        const dur = 0.8 + dist * 0.05;
+        const dur = t.kind === 'quench' ? 0.45 + dist * 0.04 : 0.8 + dist * 0.05;
         // lead the target: where will it be when the shell comes down?
         let ax = e.x;
         let ay = e.y;
@@ -885,11 +1092,45 @@ export class World {
         t.aimX = ax;
         t.aimY = ay;
         const shot: Shot = {
-          id: this.ids++, kind: 'shell', sx: t.x, sy: t.y, x: t.x, y: t.y, tx: ax, ty: ay, t: 0, dur, target: null, tower: t,
+          id: this.ids++, kind: t.kind === 'quench' ? 'jet' : 'shell', sx: t.x, sy: t.y, x: t.x, y: t.y, tx: ax, ty: ay, t: 0, dur, target: null, tower: t,
           dmg: this.roll(lv.dmg), splash: lv.splash ?? 1.5, level: t.level, alive: true,
         };
         this.shots.push(shot);
         this.events.push({ type: 'shoot', tower: t, shot });
+      } else if (t.kind === 'heron') {
+        const dist = Math.hypot(e.x - t.x, e.y - t.y);
+        const shot: Shot = {
+          id: this.ids++, kind: 'heron', sx: t.x, sy: t.y, x: t.x, y: t.y, tx: e.x, ty: e.y, t: 0, dur: Math.max(0.25, dist / HERON_SPEED),
+          target: e, tower: t, dmg: this.roll(lv.dmg), splash: 0, level: t.level, alive: true,
+        };
+        this.shots.push(shot);
+        this.events.push({ type: 'shoot', tower: t, shot });
+      } else if (t.kind === 'harpoon') {
+        // aim where the foe will be, and fly on past it through whatever else is in the line
+        let ax = e.x;
+        let ay = e.y;
+        if (!e.engaged) {
+          const p = this.paths[e.path];
+          p.sample(Math.min(p.length, e.d + this.speedOf(e) * (Math.hypot(e.x - t.x, e.y - t.y) / HARPOON_SPEED)), e.lane * LANE_PX, tmp);
+          ax = tmp.x;
+          ay = tmp.y;
+        }
+        const a = Math.atan2(ay - t.y, ax - t.x);
+        const len = lv.range + 1.5;
+        t.aimX = ax;
+        t.aimY = ay;
+        const shot: Shot = {
+          id: this.ids++, kind: 'harpoon', sx: t.x, sy: t.y, x: t.x, y: t.y, tx: t.x + Math.cos(a) * len, ty: t.y + Math.sin(a) * len, t: 0,
+          dur: len / HARPOON_SPEED, target: e, tower: t, dmg: this.roll(lv.dmg), splash: 0, level: t.level, alive: true, hit: [],
+        };
+        this.shots.push(shot);
+        this.events.push({ type: 'shoot', tower: t, shot });
+      } else if (t.kind === 'beehive') {
+        this.swarms.push({
+          id: this.ids++, tower: t, x: t.x, y: t.y, target: e, life: lv.dur ?? 3, tick: 0, arrived: false, home: false, dmg: lv.dmg, r: lv.splash ?? 1.1,
+          level: t.level, alive: true,
+        });
+        this.events.push({ type: 'shoot', tower: t, shot: null });
       } else {
         // storm spire: the bolt lands at once and leaps on
         const chain: Enemy[] = [e];
@@ -924,13 +1165,174 @@ export class World {
     }
   }
 
+  /** A hearth's heat is always on: armour softens on everything near it, and every half second it singes them. */
+  private stepHearth(t: Tower, lv: TowerLevel, dt: number): void {
+    t.cdT -= dt * this.mech.hasteOf(t);
+    const tick = t.cdT <= 0;
+    if (tick) t.cdT = lv.cd;
+    const r2 = lv.range * lv.range;
+    let any = false;
+    for (const e of this.enemies) {
+      if (!e.alive || e.flying || e.d < 0.4) continue;
+      const dx = e.x - t.x;
+      const dy = e.y - t.y;
+      if (dx * dx + dy * dy > r2) continue;
+      this.soften(e, lv.melt ?? 0.4, HEAT_LINGER);
+      if (tick) {
+        this.damage(e, this.roll(lv.dmg), 'magic');
+        any = true;
+      }
+    }
+    if (any) t.shotSeq++;
+  }
+
+  /** A sun mirror holds its ray on one foe, hotter the longer it holds, and only lets go when the foe does. */
+  private stepMirror(t: Tower, lv: TowerLevel, dt: number): void {
+    const b = t.beam;
+    if (b && (!b.alive || Math.hypot(b.x - t.x, b.y - t.y) > lv.range + 0.3)) t.beam = null;
+    if (!t.beam) {
+      t.beam = this.pick(t, lv.range, true);
+      t.beamT = 0;
+      if (t.beam) t.shotSeq++;
+    }
+    const e = t.beam;
+    if (!e) return;
+    t.beamT += dt;
+    t.aimX = e.x;
+    t.aimY = e.y;
+    t.cdT -= dt * this.mech.hasteOf(t);
+    if (t.cdT > 0) return;
+    t.cdT = lv.cd;
+    const heat = 1 + ((lv.ramp ?? 3) - 1) * Math.min(1, t.beamT / RAY_WARM);
+    this.damage(e, lv.dmg[0] * lv.cd * heat, 'true');
+  }
+
+  /** The orrery marks the foes nearest the lantern (the ones every tower is shooting at), bosses first, that are not already marked. */
+  private markFoes(t: Tower, lv: TowerLevel): Enemy[] {
+    const r2 = lv.range * lv.range;
+    const cand: Enemy[] = [];
+    for (const e of this.enemies) {
+      if (!e.alive || e.d < 0.4 || e.markT > 1) continue;
+      const dx = e.x - t.x;
+      const dy = e.y - t.y;
+      if (dx * dx + dy * dy <= r2) cand.push(e);
+    }
+    const rem = (e: Enemy): number => (e.def.boss ? -1000 : 0) + this.paths[e.path].length - e.d;
+    cand.sort((a, b) => rem(a) - rem(b));
+    const got = cand.slice(0, lv.targets ?? 2);
+    for (const e of got) {
+      e.mark = Math.max(e.markT > 0 ? e.mark : 0, lv.mark ?? 0.25);
+      e.markT = lv.dur ?? 4;
+    }
+    return got;
+  }
+
+  /** The heron goes for healers first, then whatever is nearest the lantern. */
+  private pickHeron(t: Tower, range: number): Enemy | null {
+    let best: Enemy | null = null;
+    let bestScore = -Infinity;
+    const r2 = range * range;
+    for (const e of this.enemies) {
+      if (!e.alive || e.d < 0.4) continue;
+      const dx = e.x - t.x;
+      const dy = e.y - t.y;
+      if (dx * dx + dy * dy > r2) continue;
+      const score = (e.def.heal ? 2000 : 0) - (this.paths[e.path].length - e.d);
+      if (score > bestScore) {
+        bestScore = score;
+        best = e;
+      }
+    }
+    return best;
+  }
+
+  /** Bees go for the thickest knot of foes that no other swarm is already on. */
+  private pickPack(t: Tower, range: number): Enemy | null {
+    let best: Enemy | null = null;
+    let bestScore = -Infinity;
+    const r2 = range * range;
+    for (const e of this.enemies) {
+      if (!e.alive || e.d < 0.4) continue;
+      const dx = e.x - t.x;
+      const dy = e.y - t.y;
+      if (dx * dx + dy * dy > r2) continue;
+      let n = 0;
+      for (const o of this.enemies) if (o.alive && Math.hypot(o.x - e.x, o.y - e.y) < 1.6) n++;
+      for (const sw of this.swarms) if (sw.alive && sw.target === e) n -= 3;
+      const score = n * 10 - (this.paths[e.path].length - e.d) * 0.1;
+      if (score > bestScore) {
+        bestScore = score;
+        best = e;
+      }
+    }
+    return best;
+  }
+
+  /** True while a hopper is in the air. */
+  midLeap(e: Enemy): boolean {
+    if (!e.def.hop) return false;
+    const ph = hopPhase(e);
+    return ph >= HOP_AIR[0] && ph < HOP_AIR[1];
+  }
+
+  private stepSwarms(dt: number): void {
+    for (const s of this.swarms) {
+      if (!s.alive) continue;
+      let e = s.target;
+      if (!s.home && (!e || !e.alive)) {
+        // its foe is gone: on to the nearest of the pack, or home if there is none
+        e = null;
+        let nd = SWARM_HOP;
+        for (const o of this.enemies) {
+          if (!o.alive || o.d < 0.4) continue;
+          const d = Math.hypot(o.x - s.x, o.y - s.y);
+          if (d < nd) {
+            nd = d;
+            e = o;
+          }
+        }
+        s.target = e;
+        if (!e) s.home = true;
+      }
+      const gx = s.home ? s.tower.x : e!.x;
+      const gy = s.home ? s.tower.y : e!.y;
+      const dx = gx - s.x;
+      const dy = gy - s.y;
+      const d = Math.hypot(dx, dy);
+      const stepLen = SWARM_SPEED * dt;
+      if (d > stepLen) {
+        s.x += (dx / d) * stepLen;
+        s.y += (dy / d) * stepLen;
+      } else {
+        s.x = gx;
+        s.y = gy;
+      }
+      if (s.home) {
+        if (d <= stepLen || !s.tower.alive) s.alive = false;
+        continue;
+      }
+      if (!s.arrived && d < 0.6) s.arrived = true;
+      if (!s.arrived) continue;
+      s.life -= dt;
+      s.tick -= dt;
+      if (s.tick <= 0) {
+        s.tick = STING;
+        for (const o of this.enemies) {
+          if (!o.alive || Math.hypot(o.x - s.x, o.y - s.y) - o.def.radius * 0.5 > s.r) continue;
+          this.damage(o, this.roll(s.dmg), 'physical');
+        }
+      }
+      if (s.life <= 0) s.home = true;
+    }
+  }
+
   private stepShots(dt: number): void {
     for (const s of this.shots) {
       if (!s.alive) continue;
       s.t += dt;
       if (s.t < 0) continue;
       const u = Math.min(1, s.t / s.dur);
-      if (s.kind === 'arrow') {
+      if (s.kind === 'arrow' || s.kind === 'heron') {
         const e = s.target;
         if (e && e.alive) {
           s.tx = e.x;
@@ -940,9 +1342,62 @@ export class World {
         s.y = s.sy + (s.ty - s.sy) * u;
         if (u >= 1) {
           s.alive = false;
-          const hit = !!e && e.alive;
-          this.events.push({ type: 'arrowEnd', x: s.tx, y: s.ty, hit, enemy: hit ? e : null });
-          if (hit) this.damage(e!, s.dmg, 'physical');
+          let hit = !!e && e.alive;
+          if (s.kind === 'heron') {
+            // its prey fell before it got there: it takes the nearest one beside it instead
+            let prey = hit ? e : null;
+            if (!prey) {
+              let nd = 1.6;
+              for (const o of this.enemies) {
+                const d = Math.hypot(o.x - s.tx, o.y - s.ty);
+                if (o.alive && d < nd) {
+                  nd = d;
+                  prey = o;
+                }
+              }
+              hit = !!prey;
+            }
+            this.events.push({ type: 'strike', tower: s.tower, enemy: prey, x: prey ? prey.x : s.tx, y: prey ? prey.y : s.ty, hit });
+            // healers are what it hunts, and a hopper in mid-leap cannot dodge
+            if (prey) this.damage(prey, s.dmg * (prey.def.heal || this.midLeap(prey) ? 2 : 1), 'physical');
+          } else {
+            this.events.push({ type: 'arrowEnd', x: s.tx, y: s.ty, hit, enemy: hit ? e : null });
+            if (hit) this.damage(e!, s.dmg, 'physical');
+          }
+        }
+      } else if (s.kind === 'harpoon') {
+        const px = s.x;
+        const py = s.y;
+        s.x = s.sx + (s.tx - s.sx) * u;
+        s.y = s.sy + (s.ty - s.sy) * u;
+        const lv = TOWERS[s.tower?.kind ?? 'harpoon'].levels[s.level];
+        const hit = s.hit!;
+        for (const e of this.enemies) {
+          if (!e.alive || e.d < 0.4 || hit.includes(e)) continue;
+          if (segDist(px, py, s.x, s.y, e.x, e.y) > e.def.radius + 0.3) continue;
+          hit.push(e);
+          this.events.push({ type: 'pierce', enemy: e });
+          if (e.flying) this.ground(e, lv.ground ?? 3);
+          this.damage(e, s.dmg * Math.pow(0.82, hit.length - 1), 'physical', lv.pierce ?? 0.5);
+        }
+        if (u >= 1) s.alive = false;
+      } else if (s.kind === 'jet') {
+        s.x = s.sx + (s.tx - s.sx) * u;
+        s.y = s.sy + (s.ty - s.sy) * u;
+        if (u >= 1) {
+          s.alive = false;
+          const lv = TOWERS.quench.levels[s.level];
+          this.events.push({ type: 'blast', x: s.tx, y: s.ty, r: s.splash, from: 'jet', level: s.level });
+          for (const e of this.enemies) {
+            if (!e.alive || e.flying) continue;
+            if (Math.hypot(e.x - s.tx, e.y - s.ty) - e.def.radius * 0.6 > s.splash) continue;
+            const slow = (lv.slow ?? 0.3) * (e.def.boss ? 0.5 : 1);
+            if (slow >= e.slowAmt || e.slowT <= 0) e.slowAmt = slow;
+            e.slowT = Math.max(e.slowT, lv.slowTime ?? 2);
+            // slag cools brittle
+            this.soften(e, Math.min(0.9, (lv.melt ?? 0.4) * (e.def.hot ? 1.6 : 1)), lv.dur ?? 4);
+            this.damage(e, s.dmg, 'physical');
+          }
         }
       } else {
         s.x = s.sx + (s.tx - s.sx) * u;
@@ -956,13 +1411,25 @@ export class World {
             const dd = Math.hypot(e.x - s.tx, e.y - s.ty) - e.def.radius * 0.6;
             if (dd > s.splash) continue;
             const f = 1 - 0.5 * Math.max(0, dd) / s.splash;
-            if (!e.def.boss && !e.engaged) e.knock = Math.max(e.knock, 0.35 * f);
+            if (!e.def.boss && !e.engaged) {
+              e.knock = Math.max(e.knock, 0.35 * f);
+              this.stagger(e);
+            }
             this.damage(e, s.dmg * f, meteor ? 'true' : 'physical');
           }
         }
       }
     }
   }
+}
+
+/** Distance from point (x, y) to the segment from (ax, ay) to (bx, by). */
+function segDist(ax: number, ay: number, bx: number, by: number, x: number, y: number): number {
+  const vx = bx - ax;
+  const vy = by - ay;
+  const l2 = vx * vx + vy * vy;
+  const u = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / l2)) : 0;
+  return Math.hypot(ax + vx * u - x, ay + vy * u - y);
 }
 
 function clampAbs(v: number, m: number): number {

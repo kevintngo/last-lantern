@@ -1,7 +1,7 @@
 /**
  * Headless balance runs. Not part of the game: a scripted commander plays every level so wave numbers can be tuned.
  */
-import { MECH, TOWERS } from '../../src/data/defs';
+import { MECH, TOWERS, uniqueTower } from '../../src/data/defs';
 import { LEVELS, layoutFor } from '../../src/data/levels';
 import type { Difficulty, TowerKind, Variant } from '../../src/data/types';
 import { World } from '../../src/sim/world';
@@ -90,10 +90,14 @@ function usePower(w: World): void {
 /** Per-wave detail of the most recent run: lives lost to each wave, and how far its foes got (0 to 1). */
 export let last: { leaks: number[]; press: number[] } = { leaks: [], press: [] };
 
-export function run(levelIndex: number, variant: Variant, diff: Difficulty, style: Style, seed: number) {
+export function run(levelIndex: number, variant: Variant, diff: Difficulty, style: Style, seed: number, own = true) {
   const level = LEVELS[levelIndex];
-  const w = new World(level, layoutFor(level.id, variant), diff, seed);
+  const w = new World(level, layoutFor(level.id, variant), diff, seed, variant);
   const order: TowerKind[] = style === 'good' ? ['archer', 'guard', 'storm', 'archer', 'bombard', 'archer', 'storm', 'guard', 'bombard', 'archer', 'storm', 'bombard'] : ['archer'];
+  // the level's own tower goes up sixth, once the basics stand and the first upgrades are in
+  // (the orrery only multiplies what is already there, so it comes later still)
+  const u = own && style === 'good' ? uniqueTower(level.id) : null;
+  if (u) order.splice(u === 'orrery' ? 7 : 5, 0, u);
   let built = 0;
   let think = 0;
   let maxT = 0;
@@ -110,8 +114,16 @@ export function run(levelIndex: number, variant: Variant, diff: Difficulty, styl
       think = 0.5;
       // spend: upgrade when a tower can be raised for less than a new one would cost, otherwise build
       for (let guard = 0; guard < 6; guard++) {
-        const free = pads.find((i) => !w.pads[i].tower);
         const kind = order[built % order.length];
+        // a hearth is kept well away from the ice wall it would thaw
+        const ws = kind === 'hearth' ? w.mech.wallSpot : null;
+        const far = (i: number): boolean => !ws || Math.hypot(w.pads[i].x - ws.x, w.pads[i].y - ws.y) > TOWERS.hearth.levels[2].range + 1.5;
+        const free = pads.find((i) => !w.pads[i].tower && far(i));
+        if (free === undefined && ws && pads.some((i) => !w.pads[i].tower)) {
+          // nowhere safe for it on this layout: leave it out
+          built++;
+          continue;
+        }
         const buildCost = free !== undefined ? TOWERS[kind].levels[0].cost : Infinity;
         let up: { t: (typeof w.towers)[number]; cost: number } | null = null;
         if (style === 'good') {

@@ -25,6 +25,12 @@ export interface TowerMarks {
   crystal?: number[];
   door?: number[];
   glow?: number[];
+  /** The level towers' own parts: the hive's door, the heron's perch, the sun mirror, the quench spout, the orrery. */
+  hive?: number[];
+  perch?: number[];
+  mirror?: number[];
+  nozzle?: number[];
+  orrery?: number[];
   height: number;
 }
 
@@ -40,6 +46,10 @@ const raw = atlasData as unknown as {
   anims: Record<string, RawAnim>;
   towers: Record<string, TowerMarks>;
   heights?: Record<string, number>;
+  /** Metres one walk cycle carries a character forward, at the height it was drawn. */
+  strides?: Record<string, number>;
+  /** Sprite sets that have a drawn close-up for the interface (assets/ui/portraits). */
+  portraits?: string[];
 };
 
 /** How many textures the sprite shader can have bound at once (see batch.ts). */
@@ -81,6 +91,7 @@ export class Atlas {
   readonly white: Anim;
   readonly dot: Anim;
   private readonly slotOf = new Map<string, number>();
+  private readonly faces = new Set(raw.portraits ?? []);
   private readonly bySheet = new Map<string, Anim[]>();
   private readonly blank: THREE.Texture;
   private readonly firstCast: number;
@@ -190,5 +201,15 @@ export class Atlas {
   /** Metres tall a character's sheet was drawn at. */
   heightOf(sprite: string): number {
     return raw.heights?.[sprite] ?? 1.3;
+  }
+
+  /** Metres one walk cycle carries a character forward, at the height it was drawn; 0 if not measured. */
+  strideOf(sprite: string): number {
+    return raw.strides?.[sprite] ?? 0;
+  }
+
+  /** True if this sprite set has a drawn close-up for the interface. */
+  hasFace(sprite: string): boolean {
+    return this.faces.has(sprite);
   }
 }

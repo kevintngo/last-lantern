@@ -87,11 +87,7 @@ class Sheet:
     def add(self, key, frames, anchors, ppm, dur=0.09, extra=None):
         self.items.append((key, frames, anchors, ppm, dur, extra or {}))
 
-    def pack(self, anims):
-        rects = []
-        for key, frames, anchors, ppm, dur, extra in self.items:
-            for i, f in enumerate(frames):
-                rects.append((key, i, f))
+    def layout(self, rects, maxw):
         order = sorted(range(len(rects)), key=lambda i: -rects[i][2].height)
         x = y = PAD
         rowh = 0
@@ -101,7 +97,7 @@ class Sheet:
             f = rects[i][2]
             w = f.width + (f.width & 1)
             h = f.height + (f.height & 1)
-            if x + w + PAD > self.maxw:
+            if x + w + PAD > maxw:
                 x = PAD
                 y += rowh + PAD
                 rowh = 0
@@ -109,7 +105,17 @@ class Sheet:
             x += w + PAD
             rowh = max(rowh, h)
             W = max(W, x)
-        H = y + rowh + PAD
+        return pos, W, y + rowh + PAD
+
+    def pack(self, anims):
+        rects = []
+        for key, frames, anchors, ppm, dur, extra in self.items:
+            for i, f in enumerate(frames):
+                rects.append((key, i, f))
+        pos, W, H = self.layout(rects, self.maxw)
+        if H > 4096:
+            # a big cast member with many drawings: go wide rather than past what every GPU takes
+            pos, W, H = self.layout(rects, 4096)
         W += W & 1
         H += H & 1
         W = (W + 3) // 4 * 4
@@ -159,6 +165,8 @@ def cut(frames, scale, anchor_fn):
 CHARS = {
     "snuffer": (1.3, 1.0), "wickrat": (0.8, 1.0), "dampling": (1.05, 1.0), "ironlid": (2.2, 0.9), "hexer": (2.1, 0.9),
     "boss": (4.2, 0.62), "gloombat": (1.05, 1.0), "wickguard": (1.6, 1.0), "lamplighter": (1.8, 1.0), "archer": (1.55, 1.0),
+    # Mosswater's own tower keeps a heron
+    "heron": (1.15, 1.0),
 }
 # the per-level casts are drawn at the size the game shows them: heights come straight from src/data/defs.ts
 FLYERS = set()
@@ -183,9 +191,56 @@ def _read_defs():
 
 
 _read_defs()
+FLYERS.add("heron")
 # per-animation size corrections found by eye (a view where the model sheet came out bigger or smaller)
 FUDGE = {"wickrat.walk_front": 1.25, "wickrat.walk_back": 1.2, "wickrat.attack": 1.2, "wickrat.death": 1.3,
          "dampling.walk_side": 1.0, "gloombat.fly_front": 1.0}
+# the ones that do not walk on two legs: their loops keep the body's own sway
+FOUR = {"wickrat", "thistlekin", "rimestoat", "scuttler", "scarabling", "slagskink", "duskhound"}
+NOT_BIPED = FOUR | {"dampling", "bogtoad", "gloombat"}
+
+
+def torso_x(a, bb):
+    """Centre of the middle band of a figure: the body, without the swing of arms, legs and weapons."""
+    x0, y0, x1, y1 = bb
+    h = y1 - y0
+    band = a[int(y0 + h * 0.3):int(y0 + h * 0.62), :, 3].astype(np.float64)
+    s = band.sum()
+    return float((band.sum(axis=0) * np.arange(a.shape[1])).sum() / s) if s > 0 else (x0 + x1) / 2
+
+
+def step_span(a, bb):
+    """Distance between the two feet in the bottom band of a drawing, in source pixels; None if they are not apart."""
+    x0, y0, x1, y1 = bb
+    band = a[int(y1 - (y1 - y0) * 0.07):y1, :, 3] > 60
+    cols = band.any(axis=0)
+    runs, i = [], 0
+    while i < len(cols):
+        if cols[i]:
+            j = i
+            while j < len(cols) and cols[j]:
+                j += 1
+            if j - i > 4:
+                runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if len(runs) < 2:
+        return None
+    return (runs[-1][0] + runs[-1][1]) / 2 - (runs[0][0] + runs[0][1]) / 2
+
+
+def stride(ch, arrs, bbs, ref_h, height):
+    """Metres one walk cycle (two steps) carries this character, measured from the side walk where the feet are apart."""
+    spans = [s for s in (step_span(a, b) for a, b in zip(arrs, bbs) if b) if s]
+    lo, hi, guess = (1.8, 2.6, 2.3) if ch in FOUR else (0.8, 1.2, 1.0) if ch == "dampling" else (0.7, 1.1, 0.9)
+    if not spans:
+        return round(guess * height, 3)
+    m = 2 * max(spans) * height / ref_h
+    return round(min(hi * height, max(lo * height, m)), 3)
+
+
+STRIDES = {}
 
 
 def pack_chars(anims, sheets, only=None):
@@ -215,7 +270,16 @@ def pack_chars(anims, sheets, only=None):
                     ref_h = float(np.percentile(hs, 25))
                 cx = float(np.median([centroid_x(a) for a in arrs]))
                 ground = float(np.percentile([b[3] for b in bbs if b], 85))
-                anchor = lambda i, cx=cx, ground=ground: (cx, ground)
+                if ch not in NOT_BIPED and ch not in FLYERS and all(bbs):
+                    # a walk on the spot keeps its body over its feet: take out most of the drift between drawings
+                    tx = [torso_x(a, b) for a, b in zip(arrs, bbs)]
+                    med = float(np.median(tx))
+                    offs = [0.8 * (t - med) for t in tx]
+                    anchor = lambda i, cx=cx, ground=ground, offs=offs: (cx + offs[i], ground)
+                else:
+                    anchor = lambda i, cx=cx, ground=ground: (cx, ground)
+                if an == "walk_side" and ch not in HOPPERS and all(bbs):
+                    STRIDES[ch] = stride(ch, arrs, bbs, ref_h, height)
             else:
                 b0 = bbs[0]
                 ref_h = b0[3] - b0[1]
@@ -306,31 +370,41 @@ def foot_metrics(a):
     return float(cols.min()), float(cols.max() + 1), float(y1)
 
 
+def tower_marks():
+    path = os.path.join(ROOT, "tools", "tower_marks.json")
+    return json.load(open(path)) if os.path.exists(path) else {}
+
+
+def add_tower(sh, name, foot, marks, meta):
+    """One building, stood on its pad by the width of its foot, with its marked points in metres from the anchor."""
+    im = Image.open(os.path.join(SRC, "towers", name + ".png")).convert("RGBA")
+    a = np.asarray(im)
+    fx0, fx1, bottom = foot_metrics(a)
+    fw = fx1 - fx0
+    res = 1.0
+    scale = foot * PPU * res / fw
+    ax = (fx0 + fx1) / 2
+    ay = bottom - fw * 0.2
+    imgs, anchors = cut([im], scale, lambda i: (ax, ay))
+    sh.add("tower." + name, imgs, anchors, PPU * res)
+    # marked points (archers, brazier, gun deck, crystal, door) from fractions of the source image to metres from the anchor
+    mk = {}
+    for k, pts in marks.get(name, {}).items():
+        if isinstance(pts, (int, float)):
+            mk[k] = pts
+            continue
+        one = isinstance(pts[0], (int, float))
+        conv = [[round((p[0] * im.width - ax) * scale / (PPU * res), 3), round((p[1] * im.height - ay) * scale / (PPU * res), 3)] for p in ([pts] if one else pts)]
+        mk[k] = conv[0] if one else conv
+    mk["height"] = round((ay - bbox(a)[1]) * scale / (PPU * res), 3)
+    meta[name] = mk
+
+
 def pack_towers(anims, sheets, meta):
     sh = Sheet("towers")
-    marks = json.load(open(os.path.join(ROOT, "tools", "tower_marks.json"))) if os.path.exists(os.path.join(ROOT, "tools", "tower_marks.json")) else {}
+    marks = tower_marks()
     for name, foot in TOWER_FOOT.items():
-        im = Image.open(os.path.join(SRC, "towers", name + ".png")).convert("RGBA")
-        a = np.asarray(im)
-        fx0, fx1, bottom = foot_metrics(a)
-        fw = fx1 - fx0
-        res = 1.0
-        scale = foot * PPU * res / fw
-        ax = (fx0 + fx1) / 2
-        ay = bottom - fw * 0.2
-        imgs, anchors = cut([im], scale, lambda i: (ax, ay))
-        sh.add("tower." + name, imgs, anchors, PPU * res)
-        # marked points (archers, brazier, gun deck, crystal, door) from fractions of the source image to metres from the anchor
-        mk = {}
-        for k, pts in marks.get(name, {}).items():
-            if isinstance(pts, (int, float)):
-                mk[k] = pts
-                continue
-            one = isinstance(pts[0], (int, float))
-            conv = [[round((p[0] * im.width - ax) * scale / (PPU * res), 3), round((p[1] * im.height - ay) * scale / (PPU * res), 3)] for p in ([pts] if one else pts)]
-            mk[k] = conv[0] if one else conv
-        mk["height"] = round((ay - bbox(a)[1]) * scale / (PPU * res), 3)
-        meta[name] = mk
+        add_tower(sh, name, foot, marks, meta)
     sc = Image.open(os.path.join(SRC, "props", "scaffold.png")).convert("RGBA")
     a = np.asarray(sc)
     fx0, fx1, bottom = foot_metrics(a)
@@ -359,6 +433,71 @@ def pack_towers(anims, sheets, meta):
             sh.add("prop." + n, imgs, anchors, PPU)
     sheets["towers"] = sh.pack(anims)
     print("towers", sheets["towers"])
+
+
+# ----------------------------------------------------------------------------------------------- each level's own tower
+# level: (tower kind, metres across the foot of tiers I to III, the extra pieces on its sheet)
+UNIQUE = {
+    "marigold": ("beehive", (1.65, 1.76, 1.96), ["bee"]),
+    "mosswater": ("heron", (1.34, 1.75, 1.9), []),
+    "frostspire": ("hearth", (1.85, 2.05, 2.25), []),
+    "saltwind": ("harpoon", (1.2, 2.09, 2.15), ["harpoon", "hgun"]),
+    "dunehold": ("mirror", (0.95, 1.65, 2.25), []),
+    "kilnrock": ("quench", (1.72, 1.88, 1.95), ["drop", "splash"]),
+    "starfall": ("orrery", (1.81, 1.95, 1.77), ["star"]),
+}
+# the 2 x 2 prop sheet for them: name -> (cell, metres across, anchor as a fraction of the drawing's box)
+UNIQUE_PROPS = {"harpoon": ((0, 0), 1.25, (0.9, 0.5)), "bee": ((0, 1), 0.2, (0.5, 0.5)), "star": ((1, 0), 0.34, (0.5, 0.5)),
+                "drop": ((1, 1), 0.16, (0.5, 0.5))}
+# the harpoon guns turn like the cannons: metres across the whole frame
+HGUN = {"hgun_1": 1.55, "hgun_2": 1.8, "hgun_3": 2.1}
+
+
+def pack_unique(anims, sheets, meta):
+    marks = tower_marks()
+    props = Image.open(os.path.join(SRC, "props", "unique.png")).convert("RGBA")
+    cw, chh = props.width / 2, props.height / 2
+    for level, (kind, feet, extras) in UNIQUE.items():
+        if not all(os.path.exists(os.path.join(SRC, "towers", f"{kind}_{t}.png")) for t in (1, 2, 3)):
+            print("unique: no drawings yet for", kind)
+            continue
+        sh = Sheet("u_" + level)
+        for t, foot in enumerate(feet, 1):
+            add_tower(sh, f"{kind}_{t}", foot, marks, meta)
+        for ex in extras:
+            if ex in UNIQUE_PROPS:
+                (r, c), size, (fx, fy) = UNIQUE_PROPS[ex]
+                cell = props.crop((int(c * cw), int(r * chh), int((c + 1) * cw), int((r + 1) * chh)))
+                bb = bbox(np.asarray(cell))
+                w = bb[2] - bb[0]
+                res = 2.0 if ex in ("bee", "drop", "star") else 1.0
+                scale = size * PPU * res / w
+                anchor = (bb[0] + w * fx, bb[1] + (bb[3] - bb[1]) * fy)
+                imgs, anchors = cut([cell], scale, lambda i, anchor=anchor: anchor)
+                sh.add("prop." + ex, imgs, anchors, PPU * res)
+            elif ex == "hgun":
+                for name, size in HGUN.items():
+                    frames, dur = gif_frames(os.path.join(SRC, "fx", name + ".gif"))
+                    W = frames[0].width
+                    for f in frames:
+                        m = 6
+                        f.paste((0, 0, 0, 0), (0, 0, W, m))
+                        f.paste((0, 0, 0, 0), (0, 0, m, f.height))
+                        f.paste((0, 0, 0, 0), (W - m, 0, W, f.height))
+                    bbs = [bbox(np.asarray(f)) for f in frames]
+                    cx = float(np.median([centroid_x(np.asarray(f)) for f in frames]))
+                    bot = float(np.median([b[3] for b in bbs if b]))
+                    top = float(np.median([b[1] for b in bbs if b]))
+                    ay = bot - (bot - top) * 0.2
+                    imgs, anchors = cut(frames, size * PPU / W, lambda i, cx=cx, ay=ay: (cx, ay))
+                    sh.add("fx." + name, imgs, anchors, PPU, dur)
+            elif ex == "splash":
+                frames, dur = gif_frames(os.path.join(SRC, "fx", "splash.gif"))
+                W = frames[0].width
+                imgs, anchors = cut(frames, 2.2 * PPU * 0.8 / W, lambda i: (0.5 * W, 0.74 * frames[0].height))
+                sh.add("fx.splash", imgs, anchors, PPU * 0.8, dur)
+        sheets["u_" + level] = sh.pack(anims)
+        print("unique", level, sheets["u_" + level])
 
 
 # ----------------------------------------------------------------------------------------------- each level's own mechanism
@@ -429,6 +568,8 @@ def pack_maps():
 ICONS_A = [["lantern", "coin", "horn", "snuffer"], ["hourglass", "star", "lock", "sword"], ["shield", "bolt", "bomb", "bow"]]
 ICONS_B = [["pause", "play", "fast", "gear", "sound"], ["music", "up", "bag", "flag", "back"], ["restart", "home", "close", "ember", "watch"]]
 ICONS_C = [["p_watchfires", "p_bale", "p_fork", "p_icewall"], ["p_ferry", "p_sun", "p_vents", "p_lens"]]
+# the sheet's eighth cell (a honey dipper) only filled out the grid, so it is not cut
+ICONS_D = [["u_beehive", "u_heron", "u_hearth", "u_harpoon"], ["u_mirror", "u_quench", "u_orrery", None]]
 
 
 def trim(im, pad=4):
@@ -439,7 +580,7 @@ def trim(im, pad=4):
 def pack_ui():
     d = os.path.join(OUT, "ui")
     os.makedirs(os.path.join(d, "icons"), exist_ok=True)
-    for fn, grid in (("icons_a.png", ICONS_A), ("icons_b.png", ICONS_B), ("icons_c.png", ICONS_C)):
+    for fn, grid in (("icons_a.png", ICONS_A), ("icons_b.png", ICONS_B), ("icons_c.png", ICONS_C), ("icons_d.png", ICONS_D)):
         if not os.path.exists(os.path.join(SRC, "ui", fn)):
             print("ui: no drawing yet for", fn)
             continue
@@ -448,6 +589,8 @@ def pack_ui():
         cw, chh = im.width / cols, im.height / rows
         for r in range(rows):
             for c in range(cols):
+                if grid[r][c] is None:
+                    continue
                 cell = trim(im.crop((int(c * cw), int(r * chh), int((c + 1) * cw), int((r + 1) * chh))))
                 s = 160 / max(cell.size)
                 cell = bleed(resize_rgba(cell, s), 3)
@@ -462,6 +605,36 @@ def pack_ui():
     # the corrected paintings (archer's bow, the goblins' march) replace the first concept versions
     Image.open(os.path.join(SRC, "ui", "title_wide2.png")).convert("RGB").save(os.path.join(d, "title_wide.webp"), quality=90, method=6)
     Image.open(os.path.join(SRC, "ui", "title_tall_fixed.png")).convert("RGB").save(os.path.join(d, "title_tall.webp"), quality=90, method=6)
+
+
+PORTRAIT_PX = 256
+
+
+def pack_portraits():
+    """Each foe's close-up, trimmed to a square and written as its own small image for the interface."""
+    src = os.path.join(SRC, "portraits")
+    out = os.path.join(OUT, "ui", "portraits")
+    if not os.path.isdir(src):
+        return []
+    os.makedirs(out, exist_ok=True)
+    done = []
+    for fn in sorted(os.listdir(src)):
+        if not fn.endswith(".png"):
+            continue
+        im = Image.open(os.path.join(src, fn)).convert("RGBA")
+        bb = bbox(np.asarray(im))
+        if not bb:
+            continue
+        x0, y0, x1, y1 = bb
+        side = max(x1 - x0, y1 - y0)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        sq.paste(im.crop((x0, y0, x1, y1)), (int(side / 2 - (x1 - x0) / 2), int(side / 2 - (y1 - y0) / 2)))
+        small = bleed(resize_rgba(sq, PORTRAIT_PX / side), 3)
+        small.save(os.path.join(out, fn[:-4] + ".webp"), quality=90, method=6, exact=True)
+        done.append(fn[:-4])
+    print("portraits", len(done))
+    return done
 
 
 def main():
@@ -481,11 +654,15 @@ def main():
     if "towers" in what:
         data["towers"] = {}
         pack_towers(anims, sheets, data["towers"])
+        pack_unique(anims, sheets, data["towers"])
     if "mech" in what:
         pack_mech(anims, sheets)
     if "ui" in what:
         pack_ui()
+    if "portraits" in what or "chars" in what:
+        data["portraits"] = pack_portraits()
     data["heights"] = {ch: h for ch, (h, _) in CHARS.items()}
+    data["strides"] = {**data.get("strides", {}), **STRIDES}
     os.makedirs(os.path.dirname(ATLAS_JSON), exist_ok=True)
     json.dump(data, open(ATLAS_JSON, "w"), separators=(",", ":"))
     print("atlas.json", os.path.getsize(ATLAS_JSON) // 1024, "KB,", len(anims), "anims")

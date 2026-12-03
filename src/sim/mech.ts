@@ -448,7 +448,9 @@ export class Mech {
         const wl = this.wall;
         if (!wl) break;
         wl.age += dt;
-        wl.life -= dt;
+        // a hearth built too near it thaws it from the side
+        const warm = w.towers.some((t) => t.kind === 'hearth' && t.buildT <= 0 && Math.hypot(t.x - wl.x, t.y - wl.y) <= w.towerLevel(t).range + 1);
+        wl.life -= dt * (warm ? 2.5 : 1);
         if (wl.life <= 0) this.breakWall();
         break;
       }

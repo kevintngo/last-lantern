@@ -31,13 +31,25 @@ who hold a stretch of road for a while. Each land also has a power of its own:
 | Kilnrock Foundry | **Great Bellows**: all three furnace grates in the road blow at once |
 | Starfall Observatory | **The Great Lens**: a beam that burns and slows, and follows where you point |
 
+Every land but Emberfall Pass has a tower of its own too, the fifth choice when you build:
+
+| Land | Tower |
+| --- | --- |
+| Marigold Vale | **Beehive**: a swarm that chases one foe and stings everything packed around it |
+| Mosswater Mire | **Heron Roost**: a heron flies out and spears one foe, healers first |
+| Frostspire Summit | **Hearth**: heat that softens the armour of everything walking past, and thaws your Ice Wall |
+| Saltwind Quay | **Harpoon Gun**: a harpoon through a whole line of foes; it drags flyers down to the road |
+| Dunehold | **Sun Mirror**: a thin ray of sunlight that burns through armour and grows hotter the longer it holds |
+| Kilnrock Foundry | **Quench Tower**: cold water that slows a crowd and cracks its armour, and slag twice as deep |
+| Starfall Observatory | **Orrery**: marks the foes nearest the lantern; they take more from everything and cannot mend |
+
 Every land is open from the start, at three difficulties: Story, Normal and Veteran.
 
 ## Controls
 
 | | Mouse or touch | Keyboard | Gamepad |
 | --- | --- | --- | --- |
-| Build | Tap an empty pad, then a tower | Choose a pad (arrow keys or mouse), then 1 to 4 | D-pad to a pad, left and right to choose, A |
+| Build | Tap an empty pad, then a tower | Choose a pad (arrow keys or mouse), then 1 to 5 | D-pad to a pad, left and right to choose, A |
 | Upgrade | Tap the tower, then Upgrade | U or Enter | A |
 | Sell | Tap the tower, then Sell | X, Delete or Backspace | X |
 | Move a Guard Post's guards | Tap the post, then Move the guards | R | Y |
@@ -49,7 +61,7 @@ Every land is open from the start, at three difficulties: Story, Normal and Vete
 | Zoom and pan | Wheel or pinch to zoom; drag to pan once zoomed in | | Right stick pans |
 | Back | Right-click | Esc | B |
 
-Keys 1 to 4 are the Archer Roost, Guard Post, Storm Spire and Bombard.
+Keys 1 to 4 are the Archer Roost, Guard Post, Storm Spire and Bombard; 5 is the land's own tower.
 
 ## Running it
 

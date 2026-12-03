@@ -137,7 +137,7 @@ export class Input {
       return;
     }
     if (!g) return;
-    if (k >= '1' && k <= '4') g.pickKind(Number(k) - 1);
+    if (k >= '1' && k <= '5') g.pickKind(Number(k) - 1);
     else if (k === ' ') {
       g.callWave();
       e.preventDefault();
@@ -238,7 +238,7 @@ export class Input {
   private nav(g: Game, dir: string): void {
     if (g.sel.pad >= 0 && (dir === 'l' || dir === 'r')) {
       // cycle the build options
-      const order = ['archer', 'guard', 'storm', 'bombard'] as const;
+      const order = g.buildKinds;
       const i = g.preview ? order.indexOf(g.preview) : -1;
       const n = (i + (dir === 'r' ? 1 : order.length - 1) + (i < 0 && dir === 'l' ? 1 : 0)) % order.length;
       g.preview = order[n];
