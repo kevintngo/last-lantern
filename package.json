@@ -2,6 +2,13 @@
   "name": "the-last-lantern",
   "private": true,
   "version": "0.1.0",
+  "description": "A hand-drawn tower defense game for the browser.",
+  "license": "MIT",
+  "homepage": "https://kevintngo.github.io/last-lantern/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevintngo/last-lantern.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

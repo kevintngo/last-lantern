@@ -8,5 +8,8 @@ tools/.uploads.json
 art-src/
 trailer/
 
+# Generation batches written by the tools/make_*_spec.py scripts
+tools/specs/
+
 .DS_Store
 __pycache__/

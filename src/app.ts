@@ -106,7 +106,7 @@ export class App {
       Object.assign(window as unknown as Record<string, unknown>, {
         ll: this,
         llErrors: errors,
-        /** Run the game forward by hand: the browser pane does not animate while it is hidden. */
+        /** Run the game forward by hand, for testing in a tab the browser is not animating (a hidden one, say). */
         llStep: (frames = 60, dt = 1 / 60) => {
           for (let i = 0; i < frames; i++) this.frame(dt);
           return this.game ? { t: +this.game.world.time.toFixed(2), wave: this.game.world.waveIndex, lives: this.game.world.lives, gold: this.game.world.gold, foes: this.game.world.enemies.length, state: this.game.world.state } : null;

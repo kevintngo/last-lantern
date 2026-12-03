@@ -4,7 +4,8 @@ import { chromium } from 'playwright-core';
 import os from 'node:os';
 
 const [url, out, mode = 'gpu'] = process.argv.slice(2);
-const CFT = os.homedir() + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+// Chrome for Testing, whose GPU path draws WebGL 2 headless. Set CHROME to the executable of another build.
+const CFT = process.env.CHROME || os.homedir() + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 const args = ['--hide-scrollbars', '--mute-audio', '--autoplay-policy=no-user-gesture-required'];
 if (mode === 'swiftshader') args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
 else args.push('--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist');

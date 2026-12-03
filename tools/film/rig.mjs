@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const CFT = os.homedir() + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+// Chrome for Testing, whose GPU path draws WebGL 2 headless. Set CHROME to the executable of another build.
+const CFT = process.env.CHROME || os.homedir() + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 export const FRAME = 1000 / 60;
 
 // ------------------------------------------------------------------------------------------------ the page's clock

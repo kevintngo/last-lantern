@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Write tools/specs/maps2.json: the paintings for levels 5 to 8 (see tools/layouts.py for their layouts).
+"""Write tools/specs/maps2_<wide|tall>.json: the paintings for levels 5 to 8 (see tools/layouts.py for their layouts).
 
-    python3 tools/make_map_spec2.py [wide|tall]
+    python3 tools/make_map_spec.py [wide|tall]
 
-The wide painting of each level is made first; the tall one is then painted with the wide one as its style guide.
+The prompts build on those of the first four levels, read from tools/specs/maps.json. The wide painting of each level
+is made first; the tall one is then painted with the wide one as its style guide.
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -90,7 +92,7 @@ def main():
             tail = f" At the very top, a narrow band of {k['top']}; at the very bottom, {k['bottom']}."
             size = {"width": 1920, "height": 3840}
         assert STYLE_OLD not in head
-        head = head.replace("in the look of a 1990s Disney Renaissance theatrical feature", "in the look of a 1990s traditional hand-drawn theatrical animated feature")
+        head = re.sub(r"in the look of a 1990s [^,.]*? theatrical feature", "in the look of a 1990s traditional hand-drawn theatrical animated feature", head)
         if k.get("legend"):
             marker = "the flat background colour is free ground for scenery."
             assert marker in head
