@@ -14,7 +14,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [0.6, 0.62, 0.9], warm: [1.0, 0.74, 0.44], lightGain: 1.0, shadowDir: [-0.8, 0.4], shadowLen: 1.0,
       shadowColor: [0.05, 0.04, 0.17], shadowAlpha: 0.64, grade: { lift: [0.0, 0.0, 0.012], gain: [1.0, 1.0, 1.0], sat: 1.04 },
       bg: { wb: [1, 1, 1], lo: [1, 1, 1], hi: [1, 1, 1], sat: 1 }, cel: { own: 0.6, ink: 0.5 },
-      backdrop: [0.08, 0.07, 0.18], weather: 'embers', music: 'emberfall', ambience: 'wind',
+      backdrop: [0.08, 0.07, 0.18], weather: 'embers', music: 'emberfall',
     },
     waves: [
       w(12, g('snuffer', 6, 1.7)),
@@ -37,7 +37,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [1.0, 0.88, 0.78], warm: [1.0, 0.82, 0.55], lightGain: 0.4, shadowDir: [-0.8, 0.36], shadowLen: 1.15,
       shadowColor: [0.3, 0.1, 0.16], shadowAlpha: 0.5, grade: { lift: [0.01, 0.0, 0.0], gain: [1.0, 1.0, 1.0], sat: 1.03 },
       bg: { wb: [0.94, 1.03, 1.08], lo: [0.98, 1, 1.14], hi: [0.9, 0.97, 1.4], sat: 0.96 }, cel: { own: 0.65, ink: 0.5 },
-      backdrop: [0.25, 0.1, 0.08], weather: 'leaves', music: 'marigold', ambience: 'fields',
+      backdrop: [0.25, 0.1, 0.08], weather: 'leaves', music: 'marigold',
     },
     waves: [
       w(12, g('strawjack', 6, 1.4, 0, 0), g('strawjack', 5, 1.5, 3, 1)),
@@ -62,7 +62,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [0.7, 0.84, 0.86], warm: [1.0, 0.8, 0.48], lightGain: 0.8, shadowDir: [-0.7, 0.42], shadowLen: 0.95,
       shadowColor: [0.03, 0.1, 0.14], shadowAlpha: 0.56, grade: { lift: [0.0, 0.006, 0.01], gain: [1.0, 1.0, 1.0], sat: 1.04 },
       bg: { wb: [0.98, 1, 1.02], lo: [1, 1, 1], hi: [0.88, 0.95, 1.15], sat: 1 }, cel: { own: 0.6, ink: 0.5 },
-      backdrop: [0.05, 0.12, 0.14], weather: 'fireflies', music: 'mosswater', ambience: 'swamp',
+      backdrop: [0.05, 0.12, 0.14], weather: 'fireflies', music: 'mosswater',
     },
     waves: [
       w(12, g('droplet', 10, 1.0)),
@@ -87,7 +87,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [0.84, 0.88, 1.0], warm: [1.0, 0.82, 0.58], lightGain: 0.5, shadowDir: [-0.8, 0.38], shadowLen: 1.05,
       shadowColor: [0.2, 0.26, 0.6], shadowAlpha: 0.5, grade: { lift: [0.0, 0.0, 0.01], gain: [1.0, 1.0, 1.0], sat: 1.03 },
       bg: { wb: [1, 1, 1], lo: [1, 1, 1], hi: [1, 1, 1], sat: 1 }, cel: { own: 0.6, ink: 0.7 },
-      backdrop: [0.3, 0.32, 0.5], weather: 'snow', music: 'frostspire', ambience: 'blizzard',
+      backdrop: [0.3, 0.32, 0.5], weather: 'snow', music: 'frostspire',
     },
     waves: [
       w(12, g('frostling', 8, 1.2, 0, 0), g('rimestoat', 6, 0.6, 5, 1)),
@@ -114,7 +114,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [1.0, 0.86, 0.84], warm: [1.0, 0.8, 0.52], lightGain: 0.42, shadowDir: [-0.8, 0.36], shadowLen: 1.15,
       shadowColor: [0.24, 0.12, 0.32], shadowAlpha: 0.5, grade: { lift: [0.008, 0.0, 0.004], gain: [1.0, 1.0, 1.0], sat: 1.03 },
       bg: { wb: [0.98, 1.02, 1.02], lo: [1, 0.98, 1.1], hi: [0.9, 0.96, 1.25], sat: 0.97 }, cel: { own: 0.65, ink: 0.5 },
-      backdrop: [0.2, 0.1, 0.16], weather: 'petals', music: 'saltwind', ambience: 'harbour',
+      backdrop: [0.2, 0.1, 0.16], weather: 'petals', music: 'saltwind',
     },
     waves: [
       w(12, g('bilgegob', 8, 1.2, 0, 0)),
@@ -141,7 +141,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [1.0, 0.94, 0.82], warm: [1.0, 0.86, 0.58], lightGain: 0.25, shadowDir: [-0.75, 0.4], shadowLen: 1.2,
       shadowColor: [0.36, 0.16, 0.22], shadowAlpha: 0.5, grade: { lift: [0.008, 0.002, 0.0], gain: [1.0, 1.0, 1.0], sat: 1.03 },
       bg: { wb: [0.96, 1.03, 1.08], lo: [1, 1, 1.12], hi: [0.9, 0.96, 1.4], sat: 0.96 }, cel: { own: 0.65, ink: 0.5 },
-      backdrop: [0.3, 0.16, 0.08], weather: 'sand', music: 'dunehold', ambience: 'desert',
+      backdrop: [0.3, 0.16, 0.08], weather: 'sand', music: 'dunehold',
     },
     waves: [
       w(12, g('dustcap', 8, 1.2)),
@@ -169,7 +169,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [0.78, 0.64, 0.68], warm: [1.0, 0.68, 0.38], lightGain: 0.9, shadowDir: [-0.7, 0.42], shadowLen: 0.95,
       shadowColor: [0.1, 0.03, 0.07], shadowAlpha: 0.6, grade: { lift: [0.01, 0.0, 0.0], gain: [1.0, 1.0, 1.0], sat: 1.04 },
       bg: { wb: [1, 1, 1], lo: [1, 1, 1], hi: [1, 1, 1], sat: 1 }, cel: { own: 0.7, ink: 0.4 },
-      backdrop: [0.14, 0.05, 0.08], weather: 'embers', music: 'kilnrock', ambience: 'forge',
+      backdrop: [0.14, 0.05, 0.08], weather: 'embers', music: 'kilnrock',
     },
     waves: [
       w(12, g('sootling', 8, 1.2, 0, 0), g('sootling', 4, 1.4, 4, 1)),
@@ -197,7 +197,7 @@ export const LEVELS: LevelDef[] = [
       ambient: [0.64, 0.72, 0.94], warm: [1.0, 0.8, 0.55], lightGain: 0.95, shadowDir: [-0.7, 0.42], shadowLen: 1.0,
       shadowColor: [0.05, 0.06, 0.2], shadowAlpha: 0.6, grade: { lift: [0.0, 0.004, 0.012], gain: [1.0, 1.0, 1.0], sat: 1.05 },
       bg: { wb: [1, 1, 1], lo: [1, 1, 1], hi: [1, 1, 1], sat: 1 }, cel: { own: 0.6, ink: 0.5 },
-      backdrop: [0.07, 0.08, 0.2], weather: 'stars', music: 'starfall', ambience: 'summit',
+      backdrop: [0.07, 0.08, 0.2], weather: 'stars', music: 'starfall',
     },
     waves: [
       w(12, g('shadeling', 6, 1.2, 0, 0), g('shadeling', 6, 1.2, 2, 2)),

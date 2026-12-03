@@ -186,7 +186,6 @@ export class App {
     game.resize(true);
     game.frame(0);
     this.audio.music(level.theme.music);
-    this.audio.ambience(level.theme.ambience);
     this.hud.show(true);
     await this.screens.fade(false);
     this.busy = false;
@@ -206,8 +205,6 @@ export class App {
     this.game = null;
     this.r.clearMap();
     this.audio.music('menu');
-    this.audio.ambience(null);
-    this.audio.fire(0);
     this.screens.show(which);
     await this.screens.fade(false);
     this.busy = false;
@@ -348,9 +345,6 @@ export class App {
           this.audio.music(g.level.theme.music);
         }
       }
-      let fires = 1;
-      for (const t of w.towers) if (t.kind === 'archer' && t.buildT <= 0) fires++;
-      this.audio.fire(g.ended ? 0 : fires / 5);
     }
   }
 }

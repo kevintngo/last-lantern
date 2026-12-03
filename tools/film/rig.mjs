@@ -79,7 +79,6 @@ const DIRECTOR = `(() => {
       if (!a.__film) {
         a.sfx = (name, pan = 0, gain = 1) => { D.sfx.push({ t: window.__film.now, name, pan, gain, sx: null }); };
         a.music = () => {};
-        a.ambience = () => {};
         a.__film = true;
       }
       window.ll.hud.onFoe = () => {};

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trim, level and encode the generated audio from art-src/audio into public/assets/audio, then set the mix.
 
-    python3 tools/audio.py [sfx] [loops] [music] [mix]
+    python3 tools/audio.py [sfx] [music] [mix]
 
 `mix` measures how loud every finished file really sounds (BS.1770 K-weighted loudness) and writes the playback
 gain of each sound into src/data/sounds.json so that it lands on its "lufs" target there. The targets are the
@@ -128,7 +128,7 @@ def stem(path):
 
 
 def main():
-    what = set(sys.argv[1:]) or {"sfx", "loops", "music", "mix"}
+    what = set(sys.argv[1:]) or {"sfx", "music", "mix"}
     if "sfx" in what:
         groups = {}
         for p in sorted(glob.glob(os.path.join(SRC, "sfx/*.mp3"))):
@@ -141,12 +141,6 @@ def main():
                 a = a * 10 ** ((min(ls) - l) / 20)
                 encode(a, os.path.join(OUT, "sfx", os.path.basename(p)), 96)
                 print(f"sfx   {os.path.basename(p):22s} {len(a) / SR:5.2f}s  {min(ls):6.1f} LUFS")
-    if "loops" in what:
-        for p in sorted(glob.glob(os.path.join(SRC, "loops/*.mp3"))):
-            a = decode(p, 2)
-            a = a * min(10 ** (-1.5 / 20) / (np.abs(a).max() or 1.0), 10 ** ((-24.0 - loud_whole(a)) / 20))
-            encode(a, os.path.join(OUT, "loops", os.path.basename(p)), 112)
-            print(f"loop  {os.path.basename(p):22s} {len(a) / SR:5.2f}s")
     if "music" in what:
         for p in sorted(glob.glob(os.path.join(SRC, "music/*.mp3"))):
             a = trim(decode(p, 2), -45.0, -45.0)
@@ -162,7 +156,7 @@ def mix():
     path = os.path.join(ROOT, "src/data/sounds.json")
     data = json.load(open(path))
     rows = []
-    for kind, measure, ch in (("sfx", loud_peak, 1), ("loops", loud_whole, 2), ("music", loud_whole, 2)):
+    for kind, measure, ch in (("sfx", loud_peak, 1), ("music", loud_whole, 2)):
         for name, d in data[kind].items():
             files = sorted(glob.glob(os.path.join(OUT, kind, name + ("_*.mp3" if kind == "sfx" else ".mp3"))))
             if not files:

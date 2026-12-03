@@ -47,17 +47,6 @@
     "enrage": { "n": 2, "gain": 0.262, "lufs": -28, "gap": 0.4, "text": "a big cartoon goblin brute losing his temper, a short furious snort and bellow, comic", "dur": 0.9 },
     "summon": { "n": 1, "gain": 0.324, "lufs": -29, "gap": 0.6, "text": "a gruff cartoon monster chief barking one short order, answered by a quick cackle of little goblins", "dur": 1.2 }
   },
-  "loops": {
-    "wind": { "gain": 0.233, "lufs": -37, "text": "cold mountain night wind blowing through a rocky pass, gentle steady gusts, no music", "dur": 20 },
-    "fields": { "gain": 0.228, "lufs": -37, "text": "soft warm breeze through a field of tall dry wheat, gentle rustling stalks, calm and steady, no music", "dur": 20, "influence": 0.6 },
-    "swamp": { "gain": 0.233, "lufs": -37, "text": "a soft breeze through tall reeds over still dark water, gentle slow water movement, quiet and steady, no music", "dur": 20 },
-    "blizzard": { "gain": 0.262, "lufs": -36, "text": "high mountain snow wind, steady icy gusts and soft whistling, no music", "dur": 20 },
-    "fire": { "gain": 0.74, "lufs": -38, "text": "iron brazier fire crackling steadily, warm close fire pops and flutter, no music", "dur": 12 },
-    "harbour": { "gain": 0.234, "lufs": -37, "text": "slow gentle swell washing softly against a stone sea wall, calm open sea, steady and quiet, no music", "dur": 20, "influence": 0.6 },
-    "desert": { "gain": 0.235, "lufs": -37, "text": "dry desert wind over sand dunes at dusk, soft hissing sand and an occasional low gust, no music", "dur": 20 },
-    "forge": { "gain": 0.235, "lufs": -37, "text": "deep low furnace roar in a vast stone hall, steady breathing fire and warm rumbling room tone, calm and constant, no music", "dur": 20, "influence": 0.6 },
-    "summit": { "gain": 0.235, "lufs": -37, "text": "calm high mountain night ambience, thin cold wind, faint glassy wind chimes now and then, no music", "dur": 20 }
-  },
   "music": {
     "menu": { "gain": 0.47, "lufs": -24, "ms": 70000, "text": "Warm orchestral overture in the style of a 1990s hand-drawn animated fantasy film: gentle solo french horn theme over strings and harp, hopeful and a little wistful, celesta sparkles like lantern light, slow waltz feel, cinematic, instrumental" },
     "emberfall": { "gain": 0.522, "lufs": -26, "ms": 90000, "text": "Adventurous orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: night on a mountain pass, steady marching pizzicato strings and snare, mischievous bassoon and clarinet for sneaking goblins, noble french horn theme for the defenders, medium tempo, loopable, instrumental" },

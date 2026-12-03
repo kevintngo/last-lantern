@@ -206,7 +206,6 @@ export interface LevelTheme {
   /** Drifting bits in the air: embers, leaves, fireflies or snow. */
   weather: 'embers' | 'leaves' | 'fireflies' | 'snow' | 'petals' | 'sand' | 'stars';
   music: string;
-  ambience: string;
 }
 
 export interface LevelDef {

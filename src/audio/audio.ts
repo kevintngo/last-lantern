@@ -10,7 +10,6 @@ interface LoopDef {
 }
 
 const SFX = sounds.sfx as unknown as Record<string, SfxDef>;
-const LOOPS = sounds.loops as unknown as Record<string, LoopDef>;
 const MUSIC = sounds.music as unknown as Record<string, LoopDef>;
 const BASE = import.meta.env.BASE_URL + 'assets/audio/';
 
@@ -87,12 +86,11 @@ class Loop {
   }
 }
 
-/** Everything you hear: one-shot effects with variations, looping ambience, and music that crossfades between places. */
+/** Everything you hear: one-shot effects with variations, and music that crossfades between places. */
 export class AudioEngine {
   private ctx: AudioContext | null = null;
   private sfxBus!: GainNode;
   private musicBus!: GainNode;
-  private ambBus!: GainNode;
   private readonly buffers = new Map<string, AudioBuffer | null>();
   private readonly pending = new Map<string, Promise<AudioBuffer | null>>();
   private readonly last = new Map<string, number>();
@@ -102,10 +100,6 @@ export class AudioEngine {
   private soundOn = true;
   private wantMusic: string | null = null;
   private curMusic: { name: string; loop: Loop } | null = null;
-  private wantAmb: string | null = null;
-  private curAmb: { name: string; loop: Loop } | null = null;
-  private fireLoop: Loop | null = null;
-  private fireLevel = 0;
   private duckUntil = 0;
 
   /** Call from a real tap or key press: browsers will not make a sound before one. */
@@ -128,10 +122,8 @@ export class AudioEngine {
       mix.connect(master);
       this.sfxBus = ctx.createGain();
       this.musicBus = ctx.createGain();
-      this.ambBus = ctx.createGain();
       this.sfxBus.connect(mix);
       this.musicBus.connect(mix);
-      this.ambBus.connect(mix);
       this.applySwitches(0);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) void ctx.suspend();
@@ -139,8 +131,6 @@ export class AudioEngine {
       });
       this.preload();
       if (this.wantMusic) this.music(this.wantMusic);
-      if (this.wantAmb) this.ambience(this.wantAmb);
-      if (this.fireLevel > 0) this.fire(this.fireLevel);
     }
     if (this.ctx.state === 'suspended' && !document.hidden) void this.ctx.resume();
   }
@@ -155,7 +145,6 @@ export class AudioEngine {
     const t = this.ctx!.currentTime;
     this.musicBus.gain.setTargetAtTime(this.musicOn ? 1 : 0, t, over / 3 + 0.001);
     this.sfxBus.gain.setTargetAtTime(this.soundOn ? 1 : 0, t, over / 3 + 0.001);
-    this.ambBus.gain.setTargetAtTime(this.soundOn ? 1 : 0, t, over / 3 + 0.001);
   }
 
   private load(path: string): Promise<AudioBuffer | null> {
@@ -256,46 +245,6 @@ export class AudioEngine {
           this.pending.delete(k);
         }
       }
-    });
-  }
-
-  ambience(name: string | null): void {
-    this.wantAmb = name;
-    const ctx = this.ctx;
-    if (!ctx) return;
-    if (this.curAmb?.name === name) return;
-    if (this.curAmb) {
-      this.curAmb.loop.stop(1.5);
-      this.curAmb = null;
-    }
-    if (!name || !LOOPS[name]) return;
-    void this.load(`loops/${name}.mp3`).then((buf) => {
-      if (!buf || this.wantAmb !== name || this.curAmb) return;
-      const loop = new Loop(ctx, buf, this.ambBus, 2.0, LOOPS[name].gain);
-      loop.start(1.5);
-      this.curAmb = { name, loop };
-    });
-  }
-
-  /** How much fire is burning on the field, 0 to 1: the crackle of the braziers follows it. */
-  fire(level: number): void {
-    this.fireLevel = level;
-    const ctx = this.ctx;
-    if (!ctx) return;
-    if (level <= 0) {
-      this.fireLoop?.stop(1);
-      this.fireLoop = null;
-      return;
-    }
-    const lv = LOOPS.fire.gain * (0.35 + 0.65 * Math.min(1, level));
-    if (this.fireLoop) {
-      this.fireLoop.setLevel(lv);
-      return;
-    }
-    void this.load('loops/fire.mp3').then((buf) => {
-      if (!buf || this.fireLoop || this.fireLevel <= 0) return;
-      this.fireLoop = new Loop(ctx, buf, this.ambBus, 1.5, lv);
-      this.fireLoop.start(1.2);
     });
   }
 }
