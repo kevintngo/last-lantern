@@ -49,13 +49,13 @@
   },
   "loops": {
     "wind": { "gain": 0.233, "lufs": -37, "text": "cold mountain night wind blowing through a rocky pass, gentle steady gusts, no music", "dur": 20 },
-    "fields": { "gain": 0.232, "lufs": -37, "text": "golden evening farmland ambience, soft breeze through wheat, crickets and a few distant birds, no music", "dur": 20 },
-    "swamp": { "gain": 0.234, "lufs": -37, "text": "night swamp ambience, frogs croaking, crickets, gentle water drips and bubbles, no music", "dur": 20 },
+    "fields": { "gain": 0.228, "lufs": -37, "text": "soft warm breeze through a field of tall dry wheat, gentle rustling stalks, calm and steady, no music", "dur": 20, "influence": 0.6 },
+    "swamp": { "gain": 0.233, "lufs": -37, "text": "a soft breeze through tall reeds over still dark water, gentle slow water movement, quiet and steady, no music", "dur": 20 },
     "blizzard": { "gain": 0.262, "lufs": -36, "text": "high mountain snow wind, steady icy gusts and soft whistling, no music", "dur": 20 },
     "fire": { "gain": 0.74, "lufs": -38, "text": "iron brazier fire crackling steadily, warm close fire pops and flutter, no music", "dur": 12 },
-    "harbour": { "gain": 0.235, "lufs": -37, "text": "evening harbour ambience, gentle waves lapping on a stone quay, moored boats creaking, a few distant gulls, no music", "dur": 20 },
+    "harbour": { "gain": 0.234, "lufs": -37, "text": "slow gentle swell washing softly against a stone sea wall, calm open sea, steady and quiet, no music", "dur": 20, "influence": 0.6 },
     "desert": { "gain": 0.235, "lufs": -37, "text": "dry desert wind over sand dunes at dusk, soft hissing sand and an occasional low gust, no music", "dur": 20 },
-    "forge": { "gain": 0.236, "lufs": -37, "text": "deep underground foundry ambience, low furnace rumble, slow distant hammer blows on an anvil echoing, lava bubbling, no music", "dur": 20 },
+    "forge": { "gain": 0.235, "lufs": -37, "text": "deep low furnace roar in a vast stone hall, steady breathing fire and warm rumbling room tone, calm and constant, no music", "dur": 20, "influence": 0.6 },
     "summit": { "gain": 0.235, "lufs": -37, "text": "calm high mountain night ambience, thin cold wind, faint glassy wind chimes now and then, no music", "dur": 20 }
   },
   "music": {
