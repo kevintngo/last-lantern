@@ -1,0 +1,382 @@
+[
+ {
+  "name": "strawjack_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/strawjack_walk_side.gif",
+  "input": {
+   "prompt": "Using the character STRAWJACK, the lanky little scarecrow come to life: a burlap-sack head with a stitched zigzag frown and two mismatched button eyes, a floppy patched straw hat, a ragged teal coat stuffed with yellow straw that pokes out at the cuffs and collar, thin stick legs, and a wooden rake, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a loose floppy shambling walk, arms flopping, wisps of straw trailing, the rake resting on his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "strawjack_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/strawjack_death.gif",
+  "input": {
+   "prompt": "Using the character STRAWJACK, the lanky little scarecrow come to life: a burlap-sack head with a stitched zigzag frown and two mismatched button eyes, a floppy patched straw hat, a ragged teal coat stuffed with yellow straw that pokes out at the cuffs and collar, thin stick legs, and a wooden rake, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he is knocked backward and bursts apart into a puff of loose straw, his empty coat and hat flutter down into a little heap, then the heap fades; the last frame is only a few drifting straws. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "strawjack_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/strawjack_attack.gif",
+  "input": {
+   "prompt": "Using the character STRAWJACK, the lanky little scarecrow come to life: a burlap-sack head with a stitched zigzag frown and two mismatched button eyes, a floppy patched straw hat, a ragged teal coat stuffed with yellow straw that pokes out at the cuffs and collar, thin stick legs, and a wooden rake, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he swings the wooden rake up over his head and whacks it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "strawjack_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/strawjack_walk_front.gif",
+  "input": {
+   "prompt": "Using the character STRAWJACK, the lanky little scarecrow come to life: a burlap-sack head with a stitched zigzag frown and two mismatched button eyes, a floppy patched straw hat, a ragged teal coat stuffed with yellow straw that pokes out at the cuffs and collar, thin stick legs, and a wooden rake, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a loose floppy shambling walk, arms flopping, wisps of straw trailing, the rake resting on his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "thistlekin_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/thistlekin_walk_side.gif",
+  "input": {
+   "prompt": "Using the character THISTLEKIN, the small round thistle-burr creature: a spiky ball body of green and violet prickles with a tuft of bright pink thistle-flower hair on top, big mischievous yellow eyes, a wide toothy grin and tiny quick green legs, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping run cycle on the spot (treadmill, it stays centred), a frantic scurrying sprint on its tiny legs, the spiky body bouncing and leaning forward, the pink tuft streaming back. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "thistlekin_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/thistlekin_death.gif",
+  "input": {
+   "prompt": "Using the character THISTLEKIN, the small round thistle-burr creature: a spiky ball body of green and violet prickles with a tuft of bright pink thistle-flower hair on top, big mischievous yellow eyes, a wide toothy grin and tiny quick green legs, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is flipped into the air, spins, and pops into a burst of white thistledown seeds that drift away; the last frame is only two or three floating seeds. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "thistlekin_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/thistlekin_attack.gif",
+  "input": {
+   "prompt": "Using the character THISTLEKIN, the small round thistle-burr creature: a spiky ball body of green and violet prickles with a tuft of bright pink thistle-flower hair on top, big mischievous yellow eyes, a wide toothy grin and tiny quick green legs, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: it tucks its head down and jabs forward in a spiky head-butt. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "thistlekin_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/thistlekin_walk_front.gif",
+  "input": {
+   "prompt": "Using the character THISTLEKIN, the small round thistle-burr creature: a spiky ball body of green and violet prickles with a tuft of bright pink thistle-flower hair on top, big mischievous yellow eyes, a wide toothy grin and tiny quick green legs, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping run cycle on the spot (treadmill, it stays centred), a frantic scurrying sprint on its tiny legs, the spiky body bouncing and leaning forward, the pink tuft streaming back. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gourdbrute_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gourdbrute_walk_side.gif",
+  "input": {
+   "prompt": "Using the character GOURDBRUTE, the big burly green vine creature wearing a hollowed-out orange pumpkin as body armour (thick vine arms and legs stick out of holes in the pumpkin) and half a pumpkin shell with a curly stem as a helmet, angry yellow eyes glaring out, with a knobbly wooden gourd club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the pumpkin armour rocking from side to side, the gourd club over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gourdbrute_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gourdbrute_death.gif",
+  "input": {
+   "prompt": "Using the character GOURDBRUTE, the big burly green vine creature wearing a hollowed-out orange pumpkin as body armour (thick vine arms and legs stick out of holes in the pumpkin) and half a pumpkin shell with a curly stem as a helmet, angry yellow eyes glaring out, with a knobbly wooden gourd club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he staggers, the pumpkin armour cracks and splits into two halves that fall away, the vine body inside wilts and curls down into a little heap of leaves, then the heap fades; the last frame is only a few leaves. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gourdbrute_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gourdbrute_attack.gif",
+  "input": {
+   "prompt": "Using the character GOURDBRUTE, the big burly green vine creature wearing a hollowed-out orange pumpkin as body armour (thick vine arms and legs stick out of holes in the pumpkin) and half a pumpkin shell with a curly stem as a helmet, angry yellow eyes glaring out, with a knobbly wooden gourd club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he heaves the gourd club up over his head with both arms and smashes it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gourdbrute_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gourdbrute_walk_front.gif",
+  "input": {
+   "prompt": "Using the character GOURDBRUTE, the big burly green vine creature wearing a hollowed-out orange pumpkin as body armour (thick vine arms and legs stick out of holes in the pumpkin) and half a pumpkin shell with a curly stem as a helmet, angry yellow eyes glaring out, with a knobbly wooden gourd club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the pumpkin armour rocking from side to side, the gourd club over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rookwing_fly_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rookwing_fly_side.gif",
+  "input": {
+   "prompt": "Using the character ROOKWING, the scruffy blue-black rook with a big grey beak, ragged wing feathers and a tiny tattered straw hat, carrying a small dented tin watering can in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the small tin watering can swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rookwing_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rookwing_death.gif",
+  "input": {
+   "prompt": "Using the character ROOKWING, the scruffy blue-black rook with a big grey beak, ragged wing feathers and a tiny tattered straw hat, carrying a small dented tin watering can in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is bumped, spins head over heels with crossed eyes, drops the watering can, and bursts into a little puff of black feathers; the last frame is only two or three drifting feathers. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rookwing_fly_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rookwing_fly_front.gif",
+  "input": {
+   "prompt": "Using the character ROOKWING, the scruffy blue-black rook with a big grey beak, ragged wing feathers and a tiny tattered straw hat, carrying a small dented tin watering can in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the small tin watering can swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "barleymow_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/barleymow_walk_side.gif",
+  "input": {
+   "prompt": "Using the character BARON BARLEYMOW, the enormous shaggy giant made of a golden haystack: a huge rounded mound of hay for a body with thick hay arms and short legs, a carved wooden barn-board mask for a face with two dark eye holes and a jagged mouth, a battered black top hat with a little rook's nest on it, a red patchwork scarf, and a giant wooden threshing flail, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a ponderous swaying stomp, hay swishing, planting the long flail handle like a walking staff with every other step. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "barleymow_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/barleymow_death.gif",
+  "input": {
+   "prompt": "Using the character BARON BARLEYMOW, the enormous shaggy giant made of a golden haystack: a huge rounded mound of hay for a body with thick hay arms and short legs, a carved wooden barn-board mask for a face with two dark eye holes and a jagged mouth, a battered black top hat with a little rook's nest on it, a red patchwork scarf, and a giant wooden threshing flail, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he staggers, his top hat falls off, the wooden mask slips, and the whole haystack slumps and collapses into a wide loose heap of hay with a great puff of chaff, then fades; the last frame is only drifting straws. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "barleymow_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/barleymow_attack.gif",
+  "input": {
+   "prompt": "Using the character BARON BARLEYMOW, the enormous shaggy giant made of a golden haystack: a huge rounded mound of hay for a body with thick hay arms and short legs, a carved wooden barn-board mask for a face with two dark eye holes and a jagged mouth, a battered black top hat with a little rook's nest on it, a red patchwork scarf, and a giant wooden threshing flail, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he raises the giant threshing flail high with both arms and slams it down in front of him like a hammer. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "barleymow_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/barleymow_walk_front.gif",
+  "input": {
+   "prompt": "Using the character BARON BARLEYMOW, the enormous shaggy giant made of a golden haystack: a huge rounded mound of hay for a body with thick hay arms and short legs, a carved wooden barn-board mask for a face with two dark eye holes and a jagged mouth, a battered black top hat with a little rook's nest on it, a red patchwork scarf, and a giant wooden threshing flail, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a ponderous swaying stomp, hay swishing, planting the long flail handle like a walking staff with every other step. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ }
+]

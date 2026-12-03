@@ -1,0 +1,236 @@
+[
+ {
+  "name": "sfx_brazier_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/brazier_1.mp3",
+  "input": {
+   "text": "an iron fire brazier catching alight, quick soft whoosh of flames and a warm crackle, short",
+   "duration_seconds": 1.3,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bale_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bale_1.mp3",
+  "input": {
+   "text": "a huge round hay bale rolling fast down a dirt road, deep bumping rumble with rustling straw, cartoon film sound effect",
+   "duration_seconds": 2.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_signpost_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/signpost_1.mp3",
+  "input": {
+   "text": "an old wooden signpost arm creaking round on its post, then a small iron lantern clinks on its hook",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_ice_wall_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/ice_wall_1.mp3",
+  "input": {
+   "text": "ice freezing fast and cracking upward into a wall, crisp crystalline crackle with a frosty glassy chime at the end",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_ice_break_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/ice_break_1.mp3",
+  "input": {
+   "text": "a wall of ice shattering, a glassy crash and a scatter of tinkling shards",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_ferry_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/ferry_1.mp3",
+  "input": {
+   "text": "a wooden raft pushing off across calm harbour water, rope creak, one small ship's bell ding and water lapping",
+   "duration_seconds": 1.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_sun_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/sun_1.mp3",
+  "input": {
+   "text": "sunlight breaking through, a warm shimmering harp glissando rising into a soft bright gong, magical, short",
+   "duration_seconds": 1.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_vent_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/vent_1.mp3",
+  "input": {
+   "text": "a furnace vent erupting, a roaring jet of fire blasting upward out of an iron grate, short",
+   "duration_seconds": 2.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_vent_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/vent_2.mp3",
+  "input": {
+   "text": "a furnace vent erupting, a roaring jet of fire blasting upward out of an iron grate, short",
+   "duration_seconds": 2.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_vent_warn_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/vent_warn_1.mp3",
+  "input": {
+   "text": "steam hissing out of an iron floor grate, a short rising hiss over a faint low rumble",
+   "duration_seconds": 1.3,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bellows_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bellows_1.mp3",
+  "input": {
+   "text": "a giant blacksmith's bellows pumped once, a deep leathery whoosh of air and a furnace roaring up",
+   "duration_seconds": 1.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_lens_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/lens_1.mp3",
+  "input": {
+   "text": "a beam of concentrated starlight switching on, crystalline rising hum with a bright glassy ping",
+   "duration_seconds": 1.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_enrage_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/enrage_1.mp3",
+  "input": {
+   "text": "a big cartoon goblin brute losing his temper, a short furious snort and bellow, comic",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_enrage_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/enrage_2.mp3",
+  "input": {
+   "text": "a big cartoon goblin brute losing his temper, a short furious snort and bellow, comic",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_summon_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/summon_1.mp3",
+  "input": {
+   "text": "a gruff cartoon monster chief barking one short order, answered by a quick cackle of little goblins",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "loop_harbour",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/harbour.mp3",
+  "input": {
+   "text": "evening harbour ambience, gentle waves lapping on a stone quay, moored boats creaking, a few distant gulls, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_desert",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/desert.mp3",
+  "input": {
+   "text": "dry desert wind over sand dunes at dusk, soft hissing sand and an occasional low gust, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_forge",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/forge.mp3",
+  "input": {
+   "text": "deep underground foundry ambience, low furnace rumble, slow distant hammer blows on an anvil echoing, lava bubbling, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_summit",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/summit.mp3",
+  "input": {
+   "text": "calm high mountain night ambience, thin cold wind, faint glassy wind chimes now and then, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "music_saltwind",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/saltwind.mp3",
+  "input": {
+   "prompt": "Jaunty seafaring orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: a rolling sea-shanty tune on accordion, fiddle and tin whistle over bouncing cellos, comic bassoon and muted trombone for bumbling sea goblins, bold brass answers for the harbour defenders, sunset mood, medium tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_dunehold",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/dunehold.mp3",
+  "input": {
+   "prompt": "Sun-baked desert orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: a winding oboe and clarinet melody over hand drums, tambourine and plucked strings, sly pizzicato for creeping tomb goblins, broad noble horns and strings for the fort, caravan march feel, medium tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_kilnrock",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/kilnrock.mp3",
+  "input": {
+   "prompt": "Fiery foundry orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: anvil strikes and low drums driving a heavy rhythm, growling low brass and bass clarinet for the furnace goblins, urgent strings, heroic trumpet theme breaking through, hot and dangerous but adventurous, driving tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_starfall",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/starfall.mp3",
+  "input": {
+   "prompt": "Majestic night-sky finale orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: twinkling celesta and harp over a wordless choir, a sweeping string theme, shadowy low woodwinds creeping underneath, building to a grand brass statement of the hero theme, the last stand under the stars, steady determined tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ }
+]

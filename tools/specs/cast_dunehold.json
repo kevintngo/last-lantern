@@ -1,0 +1,382 @@
+[
+ {
+  "name": "dustcap_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dustcap_walk_side.gif",
+  "input": {
+   "prompt": "Using the character DUSTCAP, the small sand-coloured desert goblin with long droopy ears and a long nose, wearing an upturned cracked clay pot as a helmet with two eye holes, a faded teal sash round his middle, and a palm-stalk club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a sneaky bouncing march, the palm-stalk club resting on his shoulder, droopy ears flapping. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dustcap_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dustcap_death.gif",
+  "input": {
+   "prompt": "Using the character DUSTCAP, the small sand-coloured desert goblin with long droopy ears and a long nose, wearing an upturned cracked clay pot as a helmet with two eye holes, a faded teal sash round his middle, and a palm-stalk club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he is knocked backward, his clay-pot helmet flips up and comes down over him, cracks in two, and he crumbles into a little pile of sand that blows away; the last frame is only a wisp of sand. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dustcap_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dustcap_attack.gif",
+  "input": {
+   "prompt": "Using the character DUSTCAP, the small sand-coloured desert goblin with long droopy ears and a long nose, wearing an upturned cracked clay pot as a helmet with two eye holes, a faded teal sash round his middle, and a palm-stalk club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he swings the palm-stalk club up over his head and bonks it down hard in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dustcap_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dustcap_walk_front.gif",
+  "input": {
+   "prompt": "Using the character DUSTCAP, the small sand-coloured desert goblin with long droopy ears and a long nose, wearing an upturned cracked clay pot as a helmet with two eye holes, a faded teal sash round his middle, and a palm-stalk club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a sneaky bouncing march, the palm-stalk club resting on his shoulder, droopy ears flapping. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scarabling_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scarabling_walk_side.gif",
+  "input": {
+   "prompt": "Using the character SCARABLING, the shiny scarab beetle the size of a dog, with a domed turquoise-blue wing case edged in gold, a small forked horn, black legs and angry orange eyes, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping run cycle on the spot (treadmill, it stays centred), a fast six-legged scurry, the domed body rocking, the legs rippling one after another. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scarabling_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scarabling_death.gif",
+  "input": {
+   "prompt": "Using the character SCARABLING, the shiny scarab beetle the size of a dog, with a domed turquoise-blue wing case edged in gold, a small forked horn, black legs and angry orange eyes, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is flipped onto its back with its legs waving, spins round, and pops into a puff of golden sand; the last frame is only a few grains. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scarabling_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scarabling_attack.gif",
+  "input": {
+   "prompt": "Using the character SCARABLING, the shiny scarab beetle the size of a dog, with a domed turquoise-blue wing case edged in gold, a small forked horn, black legs and angry orange eyes, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: it lowers its head and jabs upward with its forked horn. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scarabling_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scarabling_walk_front.gif",
+  "input": {
+   "prompt": "Using the character SCARABLING, the shiny scarab beetle the size of a dog, with a domed turquoise-blue wing case edged in gold, a small forked horn, black legs and angry orange eyes, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping run cycle on the spot (treadmill, it stays centred), a fast six-legged scurry, the domed body rocking, the legs rippling one after another. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "urnback_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/urnback_walk_side.gif",
+  "input": {
+   "prompt": "Using the character URNBACK, the big burly brute who wears a huge terracotta urn with a teal zigzag band over his whole body like a barrel: only his thick sandy-brown arms and legs stick out of holes in it, and two angry eyes glare out of the urn's neck; he carries a broken stone column as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy waddling stomp, the big urn rocking from side to side, the stone column over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "urnback_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/urnback_death.gif",
+  "input": {
+   "prompt": "Using the character URNBACK, the big burly brute who wears a huge terracotta urn with a teal zigzag band over his whole body like a barrel: only his thick sandy-brown arms and legs stick out of holes in it, and two angry eyes glare out of the urn's neck; he carries a broken stone column as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: the urn cracks and bursts into flying shards, showing a skinny little goblin inside who looks down, gasps, covers himself with his hands and scurries off in a puff of dust; the last frame is only fading dust. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "urnback_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/urnback_attack.gif",
+  "input": {
+   "prompt": "Using the character URNBACK, the big burly brute who wears a huge terracotta urn with a teal zigzag band over his whole body like a barrel: only his thick sandy-brown arms and legs stick out of holes in it, and two angry eyes glare out of the urn's neck; he carries a broken stone column as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he heaves the broken stone column up over his head with both arms and smashes it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "urnback_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/urnback_walk_front.gif",
+  "input": {
+   "prompt": "Using the character URNBACK, the big burly brute who wears a huge terracotta urn with a teal zigzag band over his whole body like a barrel: only his thick sandy-brown arms and legs stick out of holes in it, and two angry eyes glare out of the urn's neck; he carries a broken stone column as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy waddling stomp, the big urn rocking from side to side, the stone column over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "kitehawk_fly_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/kitehawk_fly_side.gif",
+  "input": {
+   "prompt": "Using the character KITEHAWK, the tawny desert vulture with a bald pink head, a white ruff of neck feathers and broad ragged wings, carrying a round water gourd in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the round water gourd swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "kitehawk_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/kitehawk_death.gif",
+  "input": {
+   "prompt": "Using the character KITEHAWK, the tawny desert vulture with a bald pink head, a white ruff of neck feathers and broad ragged wings, carrying a round water gourd in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is bumped, spins head over heels with crossed eyes, drops the water gourd, and bursts into a little puff of tawny feathers; the last frame is only two or three drifting feathers. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "kitehawk_fly_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/kitehawk_fly_front.gif",
+  "input": {
+   "prompt": "Using the character KITEHAWK, the tawny desert vulture with a bald pink head, a white ruff of neck feathers and broad ragged wings, carrying a round water gourd in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the round water gourd swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "colossus_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/colossus_walk_side.gif",
+  "input": {
+   "prompt": "Using the character THE DUNE COLOSSUS, the enormous living statue of cracked golden sandstone: a broad-shouldered ancient stone giant with a carved square beard and a tall carved crown, one eye a dark hollow, deep cracks with sand pouring out of them, worn chipped legs, and a broken fluted stone column carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow grinding stomp, sand trickling from its joints with every step, the stone column over its shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "colossus_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/colossus_death.gif",
+  "input": {
+   "prompt": "Using the character THE DUNE COLOSSUS, the enormous living statue of cracked golden sandstone: a broad-shouldered ancient stone giant with a carved square beard and a tall carved crown, one eye a dark hollow, deep cracks with sand pouring out of them, worn chipped legs, and a broken fluted stone column carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it stops, cracks spread across its whole body, and it crumbles from the top down into a great heap of sand and rubble with a cloud of dust, then fades; the last frame is only drifting dust. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "colossus_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/colossus_attack.gif",
+  "input": {
+   "prompt": "Using the character THE DUNE COLOSSUS, the enormous living statue of cracked golden sandstone: a broad-shouldered ancient stone giant with a carved square beard and a tall carved crown, one eye a dark hollow, deep cracks with sand pouring out of them, worn chipped legs, and a broken fluted stone column carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: it raises the stone column high with both arms and smashes it down in front of it. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "colossus_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/colossus_walk_front.gif",
+  "input": {
+   "prompt": "Using the character THE DUNE COLOSSUS, the enormous living statue of cracked golden sandstone: a broad-shouldered ancient stone giant with a carved square beard and a tall carved crown, one eye a dark hollow, deep cracks with sand pouring out of them, worn chipped legs, and a broken fluted stone column carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow grinding stomp, sand trickling from its joints with every step, the stone column over its shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ }
+]

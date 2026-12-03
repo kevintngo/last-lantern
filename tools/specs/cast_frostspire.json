@@ -1,0 +1,382 @@
+[
+ {
+  "name": "frostling_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/frostling_walk_side.gif",
+  "input": {
+   "prompt": "Using the character FROSTLING, the small pale-blue ice imp with a big head, pointed ears, two short icicle horns, round white eyes, a ragged white fur scarf and mittens, and a big icicle carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a bouncy tiptoe march, the icicle club resting on his shoulder, scarf ends bobbing behind. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "frostling_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/frostling_death.gif",
+  "input": {
+   "prompt": "Using the character FROSTLING, the small pale-blue ice imp with a big head, pointed ears, two short icicle horns, round white eyes, a ragged white fur scarf and mittens, and a big icicle carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he is knocked backward, freezes solid into a little ice statue, the statue cracks and shatters into ice chips that scatter; the last frame is only a few chips. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "frostling_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/frostling_attack.gif",
+  "input": {
+   "prompt": "Using the character FROSTLING, the small pale-blue ice imp with a big head, pointed ears, two short icicle horns, round white eyes, a ragged white fur scarf and mittens, and a big icicle carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he swings the icicle club up over his head and bonks it down hard in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "frostling_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/frostling_walk_front.gif",
+  "input": {
+   "prompt": "Using the character FROSTLING, the small pale-blue ice imp with a big head, pointed ears, two short icicle horns, round white eyes, a ragged white fur scarf and mittens, and a big icicle carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a bouncy tiptoe march, the icicle club resting on his shoulder, scarf ends bobbing behind. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rimestoat_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rimestoat_walk_side.gif",
+  "input": {
+   "prompt": "Using the character RIMESTOAT, the sleek long-bodied snow-white stoat with a black-tipped tail, pale icy-blue ears and paws, sharp little teeth and a mean squint, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping run cycle on the spot (treadmill, it stays centred), a fast bounding gallop on all four legs with clearly stretched-out and gathered arched poses, the long tail streaming behind. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rimestoat_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rimestoat_death.gif",
+  "input": {
+   "prompt": "Using the character RIMESTOAT, the sleek long-bodied snow-white stoat with a black-tipped tail, pale icy-blue ears and paws, sharp little teeth and a mean squint, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is flipped into the air, lands on its back with its legs up, twitches once, then puffs into a small burst of snow; the last frame is only a few snowflakes. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rimestoat_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rimestoat_attack.gif",
+  "input": {
+   "prompt": "Using the character RIMESTOAT, the sleek long-bodied snow-white stoat with a black-tipped tail, pale icy-blue ears and paws, sharp little teeth and a mean squint, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: it rears back and snaps forward with a quick bite. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rimestoat_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rimestoat_walk_front.gif",
+  "input": {
+   "prompt": "Using the character RIMESTOAT, the sleek long-bodied snow-white stoat with a black-tipped tail, pale icy-blue ears and paws, sharp little teeth and a mean squint, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping run cycle on the spot (treadmill, it stays centred), a fast bounding gallop on all four legs with clearly stretched-out and gathered arched poses, the long tail streaming behind. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "icehelm_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/icehelm_walk_side.gif",
+  "input": {
+   "prompt": "Using the character ICEHELM, the hulking barrel-chested blue-grey brute in armour made of ice: a square block of clear blue ice as a helmet with a narrow eye slit, big ice-slab shoulder plates, a round shield cut from a frozen pond with a fish frozen inside it, and a mace that is a spiked ball of ice on a wooden handle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the round ice shield held in front, the ice mace over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "icehelm_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/icehelm_death.gif",
+  "input": {
+   "prompt": "Using the character ICEHELM, the hulking barrel-chested blue-grey brute in armour made of ice: a square block of clear blue ice as a helmet with a narrow eye slit, big ice-slab shoulder plates, a round shield cut from a frozen pond with a fish frozen inside it, and a mace that is a spiked ball of ice on a wooden handle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he staggers, his ice armour cracks all over and shatters off him in flying chunks, he collapses into a heap of ice blocks, then the heap melts away; the last frame is only a small puddle. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "icehelm_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/icehelm_attack.gif",
+  "input": {
+   "prompt": "Using the character ICEHELM, the hulking barrel-chested blue-grey brute in armour made of ice: a square block of clear blue ice as a helmet with a narrow eye slit, big ice-slab shoulder plates, a round shield cut from a frozen pond with a fish frozen inside it, and a mace that is a spiked ball of ice on a wooden handle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he heaves the ice mace up over his head with both arms and smashes it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "icehelm_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/icehelm_walk_front.gif",
+  "input": {
+   "prompt": "Using the character ICEHELM, the hulking barrel-chested blue-grey brute in armour made of ice: a square block of clear blue ice as a helmet with a narrow eye slit, big ice-slab shoulder plates, a round shield cut from a frozen pond with a fish frozen inside it, and a mace that is a spiked ball of ice on a wooden handle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the round ice shield held in front, the ice mace over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "hailwing_fly_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/hailwing_fly_side.gif",
+  "input": {
+   "prompt": "Using the character HAILWING, the round fluffy snowy owl with white feathers tipped in pale blue, big yellow eyes and stern feathery eyebrows, carrying a large snowball in its talons, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the big snowball swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "hailwing_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/hailwing_death.gif",
+  "input": {
+   "prompt": "Using the character HAILWING, the round fluffy snowy owl with white feathers tipped in pale blue, big yellow eyes and stern feathery eyebrows, carrying a large snowball in its talons, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is bumped, spins head over heels with crossed eyes, drops the snowball, and bursts into a puff of white feathers and snowflakes; the last frame is only two or three drifting feathers. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "hailwing_fly_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/hailwing_fly_front.gif",
+  "input": {
+   "prompt": "Using the character HAILWING, the round fluffy snowy owl with white feathers tipped in pale blue, big yellow eyes and stern feathery eyebrows, carrying a large snowball in its talons, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the big snowball swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "yeti_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/yeti_walk_side.gif",
+  "input": {
+   "prompt": "Using the character THE HOARFROST YETI, the enormous shaggy white-furred mountain yeti with a blue-grey face, hands and feet, two curling ram horns, a long beard of icicles, small pale-blue eyes under a heavy brow, and a whole frost-covered pine trunk carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a huge heavy lumbering stomp, long arms swinging, shaggy fur swaying, the pine-trunk club dragging over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "yeti_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/yeti_death.gif",
+  "input": {
+   "prompt": "Using the character THE HOARFROST YETI, the enormous shaggy white-furred mountain yeti with a blue-grey face, hands and feet, two curling ram horns, a long beard of icicles, small pale-blue eyes under a heavy brow, and a whole frost-covered pine trunk carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he staggers, frost creeps over him until he freezes into a great ice statue, the statue cracks and collapses into a pile of snow with a big puff, then fades; the last frame is only drifting snowflakes. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "yeti_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/yeti_attack.gif",
+  "input": {
+   "prompt": "Using the character THE HOARFROST YETI, the enormous shaggy white-furred mountain yeti with a blue-grey face, hands and feet, two curling ram horns, a long beard of icicles, small pale-blue eyes under a heavy brow, and a whole frost-covered pine trunk carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he heaves the pine-trunk club up over his head with both arms and smashes it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "yeti_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/yeti_walk_front.gif",
+  "input": {
+   "prompt": "Using the character THE HOARFROST YETI, the enormous shaggy white-furred mountain yeti with a blue-grey face, hands and feet, two curling ram horns, a long beard of icicles, small pale-blue eyes under a heavy brow, and a whole frost-covered pine trunk carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a huge heavy lumbering stomp, long arms swinging, shaggy fur swaying, the pine-trunk club dragging over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ }
+]

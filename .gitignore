@@ -1,0 +1,12 @@
+node_modules
+dist
+tools/.uploads.json
+*.log
+
+# Raw generated art and the trailer's rendered frames stay on the local machine; they are too large for the
+# repository. The game itself only needs what is in public/.
+art-src/
+trailer/
+
+.DS_Store
+__pycache__/

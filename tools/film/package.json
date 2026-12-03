@@ -1,0 +1,9 @@
+{
+  "name": "last-lantern-film",
+  "private": true,
+  "type": "module",
+  "description": "Frame-exact capture of the game for the trailer and screenshots. Not part of the game build.",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

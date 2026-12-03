@@ -1,0 +1,382 @@
+[
+ {
+  "name": "bilgegob_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/bilgegob_walk_side.gif",
+  "input": {
+   "prompt": "Using the character BILGEGOB, the small teal-green sea goblin with fin-shaped ears, a red-and-white striped sailor shirt, a red bandana on his head, a gold earring, bare webbed feet, and a wooden bucket of sea water, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a cocky rolling sailor's swagger, the bucket swinging and slopping at his side. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "bilgegob_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/bilgegob_death.gif",
+  "input": {
+   "prompt": "Using the character BILGEGOB, the small teal-green sea goblin with fin-shaped ears, a red-and-white striped sailor shirt, a red bandana on his head, a gold earring, bare webbed feet, and a wooden bucket of sea water, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he is knocked backward, his bucket flies up and lands upside down over his head, he staggers blindly and falls over, then puffs into sea spray; the last frame is only a few droplets. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "bilgegob_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/bilgegob_attack.gif",
+  "input": {
+   "prompt": "Using the character BILGEGOB, the small teal-green sea goblin with fin-shaped ears, a red-and-white striped sailor shirt, a red bandana on his head, a gold earring, bare webbed feet, and a wooden bucket of sea water, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he swings the heavy bucket up over his head and slams it down in front of him with a splash. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "bilgegob_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/bilgegob_walk_front.gif",
+  "input": {
+   "prompt": "Using the character BILGEGOB, the small teal-green sea goblin with fin-shaped ears, a red-and-white striped sailor shirt, a red bandana on his head, a gold earring, bare webbed feet, and a wooden bucket of sea water, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a cocky rolling sailor's swagger, the bucket swinging and slopping at his side. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scuttler_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scuttler_walk_side.gif",
+  "input": {
+   "prompt": "Using the character SCUTTLER, the bright red-orange crab with a wide flat shell, two eyes on tall stalks, one huge claw and one small claw, six quick pointed legs, and a couple of barnacles on its shell, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping run cycle on the spot (treadmill, it stays centred), a quick scuttle, the six legs rippling one after another, both claws held up and snapping. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scuttler_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scuttler_death.gif",
+  "input": {
+   "prompt": "Using the character SCUTTLER, the bright red-orange crab with a wide flat shell, two eyes on tall stalks, one huge claw and one small claw, six quick pointed legs, and a couple of barnacles on its shell, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is flipped onto its back with its legs waving, spins round like a top, and pops into a puff of sea foam; the last frame is only a few bubbles. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scuttler_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scuttler_attack.gif",
+  "input": {
+   "prompt": "Using the character SCUTTLER, the bright red-orange crab with a wide flat shell, two eyes on tall stalks, one huge claw and one small claw, six quick pointed legs, and a couple of barnacles on its shell, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: it rears up and snaps its huge claw shut in front of it. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scuttler_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scuttler_walk_front.gif",
+  "input": {
+   "prompt": "Using the character SCUTTLER, the bright red-orange crab with a wide flat shell, two eyes on tall stalks, one huge claw and one small claw, six quick pointed legs, and a couple of barnacles on its shell, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping run cycle on the spot (treadmill, it stays centred), a quick scuttle, the six legs rippling one after another, both claws held up and snapping. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "shellback_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/shellback_walk_side.gif",
+  "input": {
+   "prompt": "Using the character SHELLBACK, the big hunched grey-green sea-turtle brute who walks upright: a heavy domed shell crusted with barnacles and seaweed on his back, a hooked beak and a scowl, a ship's wheel worn on one arm as a shield, and a rusty anchor carried as a hammer, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow heavy plodding march, the ship's-wheel shield held in front, the rusty anchor over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "shellback_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/shellback_death.gif",
+  "input": {
+   "prompt": "Using the character SHELLBACK, the big hunched grey-green sea-turtle brute who walks upright: a heavy domed shell crusted with barnacles and seaweed on his back, a hooked beak and a scowl, a ship's wheel worn on one arm as a shield, and a rusty anchor carried as a hammer, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he staggers and topples onto his back, rocks helplessly on his shell with his legs waving, pulls his head and legs inside, and the empty shell spins and fades; the last frame is only a few bubbles. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "shellback_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/shellback_attack.gif",
+  "input": {
+   "prompt": "Using the character SHELLBACK, the big hunched grey-green sea-turtle brute who walks upright: a heavy domed shell crusted with barnacles and seaweed on his back, a hooked beak and a scowl, a ship's wheel worn on one arm as a shield, and a rusty anchor carried as a hammer, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he heaves the rusty anchor up over his head with both arms and smashes it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "shellback_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/shellback_walk_front.gif",
+  "input": {
+   "prompt": "Using the character SHELLBACK, the big hunched grey-green sea-turtle brute who walks upright: a heavy domed shell crusted with barnacles and seaweed on his back, a hooked beak and a scowl, a ship's wheel worn on one arm as a shield, and a rusty anchor carried as a hammer, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow heavy plodding march, the ship's-wheel shield held in front, the rusty anchor over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gullsnatch_fly_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gullsnatch_fly_side.gif",
+  "input": {
+   "prompt": "Using the character GULLSNATCH, the scruffy white-and-grey seagull with a big yellow beak, a black eyepatch and a tiny red bandana, carrying a leaky old leather boot full of water in its feet, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the leaky old boot swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gullsnatch_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gullsnatch_death.gif",
+  "input": {
+   "prompt": "Using the character GULLSNATCH, the scruffy white-and-grey seagull with a big yellow beak, a black eyepatch and a tiny red bandana, carrying a leaky old leather boot full of water in its feet, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: it is bumped, spins head over heels with crossed eyes, drops the boot, and bursts into a little puff of white feathers; the last frame is only two or three drifting feathers. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gullsnatch_fly_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gullsnatch_fly_front.gif",
+  "input": {
+   "prompt": "Using the character GULLSNATCH, the scruffy white-and-grey seagull with a big yellow beak, a black eyepatch and a tiny red bandana, carrying a leaky old leather boot full of water in its feet, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the leaky old boot swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dowse_walk_side",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dowse_walk_side.gif",
+  "input": {
+   "prompt": "Using the character CAPTAIN DOWSE, the enormous barrel-bellied sea-ogre pirate captain with blue-grey skin, a big walrus moustache and two short tusks, a wide black tricorn hat with a kelp plume, a long navy-blue captain's coat with brass buttons, a wide belt with a brass buckle, one wooden peg leg, and a giant ship's anchor carried over his shoulder, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy rolling swagger with a thump of the peg leg on every other step, coat tails swaying, the giant anchor over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dowse_death",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dowse_death.gif",
+  "input": {
+   "prompt": "Using the character CAPTAIN DOWSE, the enormous barrel-bellied sea-ogre pirate captain with blue-grey skin, a big walrus moustache and two short tusks, a wide black tricorn hat with a kelp plume, a long navy-blue captain's coat with brass buttons, a wide belt with a brass buckle, one wooden peg leg, and a giant ship's anchor carried over his shoulder, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. SIDE view facing right. A comic slapstick exit that plays once and stays inside the frame: he staggers, his tricorn hat falls off, he hops on his peg leg, topples backward flat on his back with a great splash of sea water, and fades; the last frame is only ripples and droplets. Strong squash and stretch; gentle and funny. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dowse_attack",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dowse_attack.gif",
+  "input": {
+   "prompt": "Using the character CAPTAIN DOWSE, the enormous barrel-bellied sea-ogre pirate captain with blue-grey skin, a big walrus moustache and two short tusks, a wide black tricorn hat with a kelp plume, a long navy-blue captain's coat with brass buttons, a wide belt with a brass buckle, one wooden peg leg, and a giant ship's anchor carried over his shoulder, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A cartoon action that plays once: he heaves the giant anchor up over his head with both arms and smashes it down in front of him. Frame 1 is a neutral ready stance, frames 2 and 3 are the anticipation (winding up), frame 4 is the fast strike drawn with a bold hand-drawn smear arc, frame 5 is the impact at full extension with squash, frames 6 to 8 recover back to the ready stance of frame 1. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dowse_walk_front",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dowse_walk_front.gif",
+  "input": {
+   "prompt": "Using the character CAPTAIN DOWSE, the enormous barrel-bellied sea-ogre pirate captain with blue-grey skin, a big walrus moustache and two short tusks, a wide black tricorn hat with a kelp plume, a long navy-blue captain's coat with brass buttons, a wide belt with a brass buckle, one wooden peg leg, and a giant ship's anchor carried over his shoulder, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. FRONT view, facing and moving straight toward the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy rolling swagger with a thump of the peg leg on every other step, coat tails swaying, the giant anchor over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ }
+]

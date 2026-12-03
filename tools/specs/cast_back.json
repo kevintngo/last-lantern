@@ -1,0 +1,662 @@
+[
+ {
+  "name": "strawjack_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/strawjack_walk_back.gif",
+  "input": {
+   "prompt": "Using the character STRAWJACK, the lanky little scarecrow come to life: a burlap-sack head with a stitched zigzag frown and two mismatched button eyes, a floppy patched straw hat, a ragged teal coat stuffed with yellow straw that pokes out at the cuffs and collar, thin stick legs, and a wooden rake, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a loose floppy shambling walk, arms flopping, wisps of straw trailing, the rake resting on his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "thistlekin_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/thistlekin_walk_back.gif",
+  "input": {
+   "prompt": "Using the character THISTLEKIN, the small round thistle-burr creature: a spiky ball body of green and violet prickles with a tuft of bright pink thistle-flower hair on top, big mischievous yellow eyes, a wide toothy grin and tiny quick green legs, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping run cycle on the spot (treadmill, it stays centred), a frantic scurrying sprint on its tiny legs, the spiky body bouncing and leaning forward, the pink tuft streaming back. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gourdbrute_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gourdbrute_walk_back.gif",
+  "input": {
+   "prompt": "Using the character GOURDBRUTE, the big burly green vine creature wearing a hollowed-out orange pumpkin as body armour (thick vine arms and legs stick out of holes in the pumpkin) and half a pumpkin shell with a curly stem as a helmet, angry yellow eyes glaring out, with a knobbly wooden gourd club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the pumpkin armour rocking from side to side, the gourd club over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rookwing_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rookwing_fly_back.gif",
+  "input": {
+   "prompt": "Using the character ROOKWING, the scruffy blue-black rook with a big grey beak, ragged wing feathers and a tiny tattered straw hat, carrying a small dented tin watering can in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the small tin watering can swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "barleymow_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/barleymow_walk_back.gif",
+  "input": {
+   "prompt": "Using the character BARON BARLEYMOW, the enormous shaggy giant made of a golden haystack: a huge rounded mound of hay for a body with thick hay arms and short legs, a carved wooden barn-board mask for a face with two dark eye holes and a jagged mouth, a battered black top hat with a little rook's nest on it, a red patchwork scarf, and a giant wooden threshing flail, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a ponderous swaying stomp, hay swishing, planting the long flail handle like a walking staff with every other step. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/marigold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "bogtoad_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/bogtoad_walk_back.gif",
+  "input": {
+   "prompt": "Using the character BOGTOAD, the plump warty olive-green toad with a pale yellow belly, huge bulging orange eyes, a wide grumpy mouth and a small lily pad worn as a cap, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping hop cycle on the spot (it stays centred in the frame, rising and landing in place), a springy leaping hop: it crouches low, springs up and forward with its long back legs stretched out behind, hangs in the air, lands with a wide squash and gathers itself again. A smooth loop of 8 different poses with strong squash and stretch. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/mosswater_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "glimmermoth_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/glimmermoth_fly_back.gif",
+  "input": {
+   "prompt": "Using the character GLIMMERMOTH, the plump fuzzy moth with a cream-white furry body, broad dusty teal-and-violet wings with one big pale eye-spot on each, feathery antennae and big dark eyes, carrying a wet folded lily leaf that drips water, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the wet folded lily leaf swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/mosswater_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "muckmaw_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/muckmaw_walk_back.gif",
+  "input": {
+   "prompt": "Using the character OLD MUCKMAW, the enormous fat swamp-toad king: a huge squat mossy-green toad standing upright on thick hind legs, a pale speckled belly, a very wide mouth with a drooping lower lip, heavy-lidded yellow eyes, mushrooms and reeds growing on his warty back, a crown woven of twisted roots, and a cattail reed held as a sceptre, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy lumbering waddle on his thick hind legs, belly swaying from side to side, the root crown wobbling. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/mosswater_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "frostling_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/frostling_walk_back.gif",
+  "input": {
+   "prompt": "Using the character FROSTLING, the small pale-blue ice imp with a big head, pointed ears, two short icicle horns, round white eyes, a ragged white fur scarf and mittens, and a big icicle carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a bouncy tiptoe march, the icicle club resting on his shoulder, scarf ends bobbing behind. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "rimestoat_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/rimestoat_walk_back.gif",
+  "input": {
+   "prompt": "Using the character RIMESTOAT, the sleek long-bodied snow-white stoat with a black-tipped tail, pale icy-blue ears and paws, sharp little teeth and a mean squint, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping run cycle on the spot (treadmill, it stays centred), a fast bounding gallop on all four legs with clearly stretched-out and gathered arched poses, the long tail streaming behind. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "icehelm_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/icehelm_walk_back.gif",
+  "input": {
+   "prompt": "Using the character ICEHELM, the hulking barrel-chested blue-grey brute in armour made of ice: a square block of clear blue ice as a helmet with a narrow eye slit, big ice-slab shoulder plates, a round shield cut from a frozen pond with a fish frozen inside it, and a mace that is a spiked ball of ice on a wooden handle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the round ice shield held in front, the ice mace over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "hailwing_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/hailwing_fly_back.gif",
+  "input": {
+   "prompt": "Using the character HAILWING, the round fluffy snowy owl with white feathers tipped in pale blue, big yellow eyes and stern feathery eyebrows, carrying a large snowball in its talons, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the big snowball swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "yeti_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/yeti_walk_back.gif",
+  "input": {
+   "prompt": "Using the character THE HOARFROST YETI, the enormous shaggy white-furred mountain yeti with a blue-grey face, hands and feet, two curling ram horns, a long beard of icicles, small pale-blue eyes under a heavy brow, and a whole frost-covered pine trunk carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a huge heavy lumbering stomp, long arms swinging, shaggy fur swaying, the pine-trunk club dragging over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/frostspire_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "bilgegob_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/bilgegob_walk_back.gif",
+  "input": {
+   "prompt": "Using the character BILGEGOB, the small teal-green sea goblin with fin-shaped ears, a red-and-white striped sailor shirt, a red bandana on his head, a gold earring, bare webbed feet, and a wooden bucket of sea water, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a cocky rolling sailor's swagger, the bucket swinging and slopping at his side. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scuttler_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scuttler_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SCUTTLER, the bright red-orange crab with a wide flat shell, two eyes on tall stalks, one huge claw and one small claw, six quick pointed legs, and a couple of barnacles on its shell, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping run cycle on the spot (treadmill, it stays centred), a quick scuttle, the six legs rippling one after another, both claws held up and snapping. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "shellback_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/shellback_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SHELLBACK, the big hunched grey-green sea-turtle brute who walks upright: a heavy domed shell crusted with barnacles and seaweed on his back, a hooked beak and a scowl, a ship's wheel worn on one arm as a shield, and a rusty anchor carried as a hammer, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow heavy plodding march, the ship's-wheel shield held in front, the rusty anchor over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "gullsnatch_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/gullsnatch_fly_back.gif",
+  "input": {
+   "prompt": "Using the character GULLSNATCH, the scruffy white-and-grey seagull with a big yellow beak, a black eyepatch and a tiny red bandana, carrying a leaky old leather boot full of water in its feet, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the leaky old boot swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dowse_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dowse_walk_back.gif",
+  "input": {
+   "prompt": "Using the character CAPTAIN DOWSE, the enormous barrel-bellied sea-ogre pirate captain with blue-grey skin, a big walrus moustache and two short tusks, a wide black tricorn hat with a kelp plume, a long navy-blue captain's coat with brass buttons, a wide belt with a brass buckle, one wooden peg leg, and a giant ship's anchor carried over his shoulder, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy rolling swagger with a thump of the peg leg on every other step, coat tails swaying, the giant anchor over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/saltwind_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "dustcap_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/dustcap_walk_back.gif",
+  "input": {
+   "prompt": "Using the character DUSTCAP, the small sand-coloured desert goblin with long droopy ears and a long nose, wearing an upturned cracked clay pot as a helmet with two eye holes, a faded teal sash round his middle, and a palm-stalk club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a sneaky bouncing march, the palm-stalk club resting on his shoulder, droopy ears flapping. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "scarabling_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/scarabling_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SCARABLING, the shiny scarab beetle the size of a dog, with a domed turquoise-blue wing case edged in gold, a small forked horn, black legs and angry orange eyes, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping run cycle on the spot (treadmill, it stays centred), a fast six-legged scurry, the domed body rocking, the legs rippling one after another. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "urnback_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/urnback_walk_back.gif",
+  "input": {
+   "prompt": "Using the character URNBACK, the big burly brute who wears a huge terracotta urn with a teal zigzag band over his whole body like a barrel: only his thick sandy-brown arms and legs stick out of holes in it, and two angry eyes glare out of the urn's neck; he carries a broken stone column as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy waddling stomp, the big urn rocking from side to side, the stone column over his shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "kitehawk_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/kitehawk_fly_back.gif",
+  "input": {
+   "prompt": "Using the character KITEHAWK, the tawny desert vulture with a bald pink head, a white ruff of neck feathers and broad ragged wings, carrying a round water gourd in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the round water gourd swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "colossus_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/colossus_walk_back.gif",
+  "input": {
+   "prompt": "Using the character THE DUNE COLOSSUS, the enormous living statue of cracked golden sandstone: a broad-shouldered ancient stone giant with a carved square beard and a tall carved crown, one eye a dark hollow, deep cracks with sand pouring out of them, worn chipped legs, and a broken fluted stone column carried as a club, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow grinding stomp, sand trickling from its joints with every step, the stone column over its shoulder. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/dunehold_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "sootling_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/sootling_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SOOTLING, the small soot imp with a round ash-grey body, big round orange eyes, rosy cheeks, pointed ears, a little iron bucket worn as a helmet, a rust-red leather apron, and long iron fire tongs, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a cheeky bouncing march, the long fire tongs resting on his shoulder, little puffs of soot behind his heels. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/kilnrock_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "slagskink_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/slagskink_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SLAGSKINK, the quick low salamander with brick-red skin, a pale orange belly, a row of dark rocky plates along its back, big yellow eyes and a long whip tail, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping run cycle on the spot (treadmill, it stays centred), a fast low sprint on all four legs, the body swinging from side to side in an S shape, the tail whipping behind. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/kilnrock_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "slagback_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/slagback_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SLAGBACK, the hulking grey-violet ogre in foundry armour: an upturned iron crucible as a helmet with a slit to see through, a breastplate made from a round riveted furnace door, thick leather gloves and apron, and a huge blacksmith's sledgehammer, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a heavy stomping march, the sledgehammer over his shoulder, armour plates clanking. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/kilnrock_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "smokewing_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/smokewing_fly_back.gif",
+  "input": {
+   "prompt": "Using the character SMOKEWING, the plump round puff of lilac-grey smoke with a grumpy face, puffed-out cheeks and two small leathery wings, clutching a small leather bellows with a brass nozzle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the small leather bellows swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/kilnrock_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "furnaceking_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/furnaceking_walk_back.gif",
+  "input": {
+   "prompt": "Using the character THE FURNACE KING, the enormous walking cast-iron furnace: a huge pot-bellied iron stove body on short thick legs, a round grated door in his belly showing a dull red glow, two small angry eyes in a slot above it, a crown made of a crooked chimney stack puffing dark smoke, thick riveted iron arms, and a giant long-handled iron ladle, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a clanking heavy stomp, the belly door rattling, a puff of smoke from the chimney crown with each step, the giant ladle planted like a staff. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/kilnrock_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "shadeling_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/shadeling_walk_back.gif",
+  "input": {
+   "prompt": "Using the character SHADELING, the small hooded shadow imp: a soft indigo-violet body like a little cloak with a ragged hem, a deep pointed hood shaped like a candle snuffer with only two big round pale-yellow eyes showing inside it, small dark hands and feet, and a long thin candle snuffer on a stick, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a sneaky tiptoe march, the long candle snuffer resting on his shoulder, the ragged cloak hem swishing. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/starfall_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "duskhound_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/duskhound_walk_back.gif",
+  "input": {
+   "prompt": "Using the character DUSKHOUND, the lean long-legged shadow hound with smoky indigo fur, a pale crescent-moon mark on its forehead, pale yellow eyes, tall pointed ears and a wispy tail that trails off like smoke, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping run cycle on the spot (treadmill, it stays centred), a fast bounding gallop on all four legs with clearly stretched-out and gathered poses, the smoky tail streaming behind. A smooth loop of 8 different poses. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/starfall_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "nightplate_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/nightplate_walk_back.gif",
+  "input": {
+   "prompt": "Using the character NIGHTPLATE, the tall broad knight in dark blue-violet plate armour dotted with tiny silver stars, a closed helmet with a crescent-moon crest and two pale eyes in the visor slit, a tall kite shield showing an eclipse (a black disc with a thin silver ring), and a spiked morning-star mace, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow heavy marching stride, the tall eclipse shield held in front, the mace at his side. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/starfall_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "umbrawing_fly_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/umbrawing_fly_back.gif",
+  "input": {
+   "prompt": "Using the character UMBRAWING, the broad midnight-blue shadow owl with a pale heart-shaped mask face, big round pale-yellow eyes, and wide soft wings whose undersides are sprinkled with tiny stars, carrying a dark iron candle-snuffer cone in its claws, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a flapping flight cycle on the spot, the body bobbing up as the wings beat down. A smooth loop of 8 different poses: wings fully up, half down, level, fully down and cupped, then rising again, the dark iron snuffer cone swinging underneath with drag. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/starfall_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "greatgloom_walk_back",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/greatgloom_walk_back.gif",
+  "input": {
+   "prompt": "Using the character THE GREAT GLOOM, the enormous towering figure of billowing indigo-violet storm cloud wrapped in a vast tattered cloak of night sky speckled with stars, broad shoulders, two huge grasping hands, a shadowy face with two pale crescent eyes and a wide grin, and a crown that is an eclipsed sun (a black disc with a thin ring of silver light) floating above his head, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. BACK view seen from behind, moving straight away from the viewer: a looping walk cycle on the spot (treadmill walk, the character stays centred), a slow menacing striding glide, the great star cloak billowing and trailing wisps behind, long arms swaying. A full cycle of 8 different poses: frames 1 to 4 the right foot steps forward (contact, down, passing, up), frames 5 to 8 the left foot steps forward (contact, down, passing, up); arms swing opposite to the legs. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/casts/starfall_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 90,
+   "quality": "medium"
+  }
+ }
+]

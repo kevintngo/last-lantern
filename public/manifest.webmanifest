@@ -1,0 +1,16 @@
+{
+  "name": "The Last Lantern",
+  "short_name": "Last Lantern",
+  "description": "A hand-drawn tower defense game. Keep the last lantern burning.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#140f24",
+  "theme_color": "#140f24",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

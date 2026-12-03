@@ -1,0 +1,80 @@
+[
+ {
+  "name": "wickguard_idle",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/wickguard_idle.gif",
+  "input": {
+   "prompt": "Using the character WICKGUARD, the stout cheerful ginger-bearded footman in a round kettle helmet with a little lit lantern on top, a mustard-yellow tunic with a leather belt, a round shield with a flame emblem and a short broad sword, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A calm looping idle, a moving hold: he stands guard at ease, shield resting at his side and short sword lowered: his chest and shoulders rise and fall as he breathes, he shifts his weight onto the other foot, turns his head to look back over his shoulder, then faces forward again and settles; the little lantern flame on his helmet flickers. Small, gentle, lifelike movement only; the last frame flows back into the first so it loops. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/ui/cast_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 110,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "lamplighter_idle",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/lamplighter_idle.gif",
+  "input": {
+   "prompt": "Using the character LAMPLIGHTER, the brave young villager with tousled brown hair, a white shirt with rolled sleeves, a brown vest and trousers, holding a pitchfork and a small hand lantern, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A calm looping idle, a moving hold: he stands waiting, the pitchfork planted upright beside him like a staff and the lit hand lantern held low: he breathes, rocks back on his heels, lifts the lantern a little to peer ahead into the dark, lowers it, and settles again. Small, gentle, lifelike movement only; the last frame flows back into the first so it loops. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/ui/cast_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 110,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "archer_idle",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/chars/archer_idle.gif",
+  "input": {
+   "prompt": "Using the character KINDLE ARCHER, the plucky young archer with auburn hair in a russet hooded cloak, with a longbow and a quiver of arrows, from the reference model sheet, draw a hand-drawn cel animation: 8 frames. Strict SIDE view facing right, feet planted in the same spot throughout. A calm looping idle, a moving hold: she stands watch with the longbow lowered and an arrow resting on the string, its tip glowing warm orange: she breathes, scans from one side to the other turning her head, rolls her shoulder, and settles again, her cloak stirring slightly. Small, gentle, lifelike movement only; the last frame flows back into the first so it loops. Exactly the same character on every frame: same design, proportions, colours, costume and size, and the same scale across all frames. Clean tapered hand-inked outline in dark plum ink, flat opaque cel paint colours with one crisp shadow tone, classic 1990s traditional hand-drawn feature animation look. The whole figure fits inside the frame with a little margin, feet near the bottom. Only this one character: no ground, no cast shadow, no other characters, no text. Transparent background.",
+   "image_urls": [
+    "@art-src/ui/cast_sheet.png"
+   ],
+   "image_size": {
+    "width": 832,
+    "height": 832
+   },
+   "background": "transparent",
+   "output_format": "gif",
+   "frame_count": 8,
+   "frame_duration_ms": 110,
+   "quality": "medium"
+  }
+ },
+ {
+  "name": "title_wide2",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/ui/title_wide2.png",
+  "input": {
+   "prompt": "The first image is the title painting to correct. The second image is the model sheet of this game's real cast, with each character's name. Repaint the title painting, keeping its composition, its hand-painted gouache night background, cel-painted characters with clean ink lines, the same hand-lettered gold logo THE LAST LANTERN at the top (spelled and placed exactly as it is now), the ruined keep with the great lantern on its crag, the moon and the mountains. Correct these mistakes. 1. The three defenders standing on the broken wall in the left foreground must be the three defenders from the model sheet, in exactly their costumes and colours, seen from behind and three-quarter back as they look out at the road: the KINDLE ARCHER (rust-orange hooded cape and tunic, brown hair, quiver at the hip); the WICKGUARD (stout, ginger hair and sideburns, mustard-yellow jerkin, iron helmet with a small lit lantern fixed on top, round red shield with a gold flame emblem, short broad sword); and the LAMPLIGHTER (a lanky cheerful young man with curly brown hair, cream shirt, brown waistcoat and red sash, holding a tall three-pronged pitchfork upright in one hand and lifting a lit hand lantern high in the other). There is no girl in a dress. 2. The archer's archery must be drawn correctly. He stands side-on to his target at full draw, as on the model sheet: left arm straight out, left fist gripping the middle of the bow; right hand pulling the bowstring back to the corner of his jaw. The bowstring is one thin taut line from the top tip of the bow to the fingers of his right hand and from those fingers to the bottom tip, a clean sideways V; the string never passes behind his head, shoulder, cape or body. The arrow is nocked on the string at his right hand, lies across the bow just above his left fist, and its tip burns with a small flame. He aims to the right and slightly downward at the goblins on the road, not at the keep and not at the sky. 3. The goblin army on the mountain road are SNUFFER GOBLINS from the model sheet: small green goblins wearing brass candle-snuffer cones as hats and carrying wooden clubs. Every one of them marches up the road towards the keep and its lantern, so the nearest, largest goblins at the lower right are seen from behind and from the side, walking away from us up the road; none walks towards the right edge of the picture. One or two big IRONLIDS (cooking-pot helmet, pot-lid shield, ladle) march among them, and far down the column THE GRAND SNUFFER (huge, crowned, dark red cape, carrying a giant brass candle snuffer on a pole) looms above the rest. No goblin carries a torch or any flame. 4. Small iron lamp posts stand along the road wall. The lamps the goblins have already passed, nearest to us at the lower right, are dark with a thin curl of grey smoke; the lamps ahead of the column, nearer the keep, still burn warm gold. Everyone has correct hands. Rich saturated night colours, warm firelight from the lanterns on the defenders. No other text anywhere.",
+   "image_urls": [
+    "@concept/07-title-screen.png",
+    "@art-src/ui/cast_sheet.png"
+   ],
+   "image_size": {
+    "width": 2048,
+    "height": 1152
+   },
+   "output_format": "png",
+   "quality": "high"
+  }
+ }
+]

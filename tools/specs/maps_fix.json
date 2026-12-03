@@ -1,0 +1,53 @@
+[
+ {
+  "name": "frostspire_wide",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/maps/v2/frostspire_wide.png",
+  "input": {
+   "prompt": "This is a hand-painted gouache background from a classic 1990s traditional animated feature film. A rough flat untextured band of plain colour has been painted over part of it as a guide for a missing piece of road. Repaint that flat band as a finished road in exactly the same style, materials, width, brushwork and lighting as the existing road, joining it seamlessly at both ends so the road is one continuous route: where the band crosses the icy chasm, paint a second short wooden rope bridge like the existing one; remove any pine tree or rock that stands on the band. No flat colour may remain. Also change the emblem on the red banners of the tower to a simple gold lantern emblem. Everything else stays exactly as it is: the same composition and framing, every round stone build platform in the same place and still empty, the same road everywhere else, the same buildings, lantern, props, colours and painterly brushwork. No characters, no creatures, no text, no interface.",
+   "image_urls": [
+    "@art-src/maps/paintover/frostspire_wide.png"
+   ],
+   "image_size": {
+    "width": 3840,
+    "height": 1920
+   },
+   "quality": "high",
+   "output_format": "png"
+  }
+ },
+ {
+  "name": "emberfall_tall",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/maps/v2/emberfall_tall.png",
+  "input": {
+   "prompt": "This is a hand-painted gouache background from a classic 1990s traditional animated feature film. A rough flat untextured band of plain colour has been painted over part of it as a guide for a missing piece of road. Repaint that flat band as a finished road in exactly the same style, materials, width, brushwork and lighting as the existing road, joining it seamlessly at both ends so the road is one continuous route: the road now curves down around the corner of the keep wall and runs straight in through the open gate; remove the rocks that stood in its way. No flat colour may remain. Everything else stays exactly as it is: the same composition and framing, every round stone build platform in the same place and still empty, the same road everywhere else, the same buildings, lantern, props, colours and painterly brushwork. No characters, no creatures, no text, no interface.",
+   "image_urls": [
+    "@art-src/maps/paintover/emberfall_tall.png"
+   ],
+   "image_size": {
+    "width": 1920,
+    "height": 3840
+   },
+   "quality": "high",
+   "output_format": "png"
+  }
+ },
+ {
+  "name": "marigold_tall",
+  "endpoint": "openai/gpt-image-2.6/sunburst/edit",
+  "out": "art-src/maps/v2/marigold_tall.png",
+  "input": {
+   "prompt": "This is a hand-painted gouache background from a classic 1990s traditional animated feature film. A rough flat untextured band of plain colour has been painted over part of it as a guide for a missing piece of road. Repaint that flat band as a finished road in exactly the same style, materials, width, brushwork and lighting as the existing road, joining it seamlessly at both ends so the road is one continuous route: the dirt road now sweeps round and runs straight in through the open castle gate; remove the low broken wall that stood in its way. No flat colour may remain. Everything else stays exactly as it is: the same composition and framing, every round stone build platform in the same place and still empty, the same road everywhere else, the same buildings, lantern, props, colours and painterly brushwork. No characters, no creatures, no text, no interface.",
+   "image_urls": [
+    "@art-src/maps/paintover/marigold_tall.png"
+   ],
+   "image_size": {
+    "width": 1920,
+    "height": 3840
+   },
+   "quality": "high",
+   "output_format": "png"
+  }
+ }
+]

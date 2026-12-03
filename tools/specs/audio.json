@@ -1,0 +1,891 @@
+[
+ {
+  "name": "sfx_bow_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bow_1.mp3",
+  "input": {
+   "text": "single wooden longbow string twang and arrow whoosh release, dry, close, short",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bow_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bow_2.mp3",
+  "input": {
+   "text": "single wooden longbow string twang and arrow whoosh release, dry, close, short",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bow_3",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bow_3.mp3",
+  "input": {
+   "text": "single wooden longbow string twang and arrow whoosh release, dry, close, short",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_arrow_hit_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/arrow_hit_1.mp3",
+  "input": {
+   "text": "arrow thud into leather and cloth, short dull impact, dry",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_arrow_hit_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/arrow_hit_2.mp3",
+  "input": {
+   "text": "arrow thud into leather and cloth, short dull impact, dry",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_cannon_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/cannon_1.mp3",
+  "input": {
+   "text": "old bronze cannon firing, deep punchy boom with a short smoky tail, cartoon film sound effect",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_cannon_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/cannon_2.mp3",
+  "input": {
+   "text": "old bronze cannon firing, deep punchy boom with a short smoky tail, cartoon film sound effect",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_boom_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/boom_1.mp3",
+  "input": {
+   "text": "cannon shell explosion on a dirt road, earthy thump with debris scatter, short",
+   "duration_seconds": 1.3,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_boom_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/boom_2.mp3",
+  "input": {
+   "text": "cannon shell explosion on a dirt road, earthy thump with debris scatter, short",
+   "duration_seconds": 1.3,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_zap_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/zap_1.mp3",
+  "input": {
+   "text": "magical lightning bolt crack with bright electric crackle, short, crystal ring at the end",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_zap_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/zap_2.mp3",
+  "input": {
+   "text": "magical lightning bolt crack with bright electric crackle, short, crystal ring at the end",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_sword_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/sword_1.mp3",
+  "input": {
+   "text": "single sword clash against a shield, bright metallic clang, short, dry",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_sword_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/sword_2.mp3",
+  "input": {
+   "text": "single sword clash against a shield, bright metallic clang, short, dry",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_sword_3",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/sword_3.mp3",
+  "input": {
+   "text": "single sword clash against a shield, bright metallic clang, short, dry",
+   "duration_seconds": 0.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_thud_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/thud_1.mp3",
+  "input": {
+   "text": "wooden club hitting a wooden shield, dull knock, short",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_thud_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/thud_2.mp3",
+  "input": {
+   "text": "wooden club hitting a wooden shield, dull knock, short",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_goblin_die_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/goblin_die_1.mp3",
+  "input": {
+   "text": "small cartoon goblin squeal of defeat, comic yelp, high pitched, short",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_goblin_die_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/goblin_die_2.mp3",
+  "input": {
+   "text": "small cartoon goblin squeal of defeat, comic yelp, high pitched, short",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_goblin_die_3",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/goblin_die_3.mp3",
+  "input": {
+   "text": "small cartoon goblin squeal of defeat, comic yelp, high pitched, short",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_squeak_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/squeak_1.mp3",
+  "input": {
+   "text": "cartoon rat squeak, short high pitched comic squeal",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_squeak_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/squeak_2.mp3",
+  "input": {
+   "text": "cartoon rat squeak, short high pitched comic squeal",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_splash_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/splash_1.mp3",
+  "input": {
+   "text": "wet slime blob bursting, comic squelchy splat, short",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_splash_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/splash_2.mp3",
+  "input": {
+   "text": "wet slime blob bursting, comic squelchy splat, short",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bat_die_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bat_die_1.mp3",
+  "input": {
+   "text": "cartoon bat screech and flapping tumble, short high pitched squeal",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bat_die_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bat_die_2.mp3",
+  "input": {
+   "text": "cartoon bat screech and flapping tumble, short high pitched squeal",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_boss_die_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/boss_die_1.mp3",
+  "input": {
+   "text": "huge cartoon ogre groaning and collapsing with a heavy ground thud, comic, deep voice",
+   "duration_seconds": 2.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_boss_roar_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/boss_roar_1.mp3",
+  "input": {
+   "text": "huge cartoon ogre villain roar, deep and booming, animated film monster",
+   "duration_seconds": 2.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_boss_step_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/boss_step_1.mp3",
+  "input": {
+   "text": "giant heavy footstep on stone, deep earth-shaking thud, single step",
+   "duration_seconds": 0.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_boss_step_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/boss_step_2.mp3",
+  "input": {
+   "text": "giant heavy footstep on stone, deep earth-shaking thud, single step",
+   "duration_seconds": 0.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_soldier_down_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/soldier_down_1.mp3",
+  "input": {
+   "text": "cartoon soldier grunt of defeat with armor clatter falling down, short, male",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_soldier_down_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/soldier_down_2.mp3",
+  "input": {
+   "text": "cartoon soldier grunt of defeat with armor clatter falling down, short, male",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_heal_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/heal_1.mp3",
+  "input": {
+   "text": "soft eerie magical chime shimmer, witch healing spell, short",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_hammer_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/hammer_1.mp3",
+  "input": {
+   "text": "single wooden mallet hammering a nail into timber, one knock, dry, close",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_hammer_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/hammer_2.mp3",
+  "input": {
+   "text": "single wooden mallet hammering a nail into timber, one knock, dry, close",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_hammer_3",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/hammer_3.mp3",
+  "input": {
+   "text": "single wooden mallet hammering a nail into timber, one knock, dry, close",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_build_start_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/build_start_1.mp3",
+  "input": {
+   "text": "wooden planks and stone blocks being dropped and stacked, construction clatter, short",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_build_done_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/build_done_1.mp3",
+  "input": {
+   "text": "satisfying wooden construction finished thunk followed by a small bright bell ding",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_sell_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/sell_1.mp3",
+  "input": {
+   "text": "bag of coins dropped on a wooden table, jingling, short",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_coin_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/coin_1.mp3",
+  "input": {
+   "text": "single gold coin clink into a coin purse, bright, short",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_coin_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/coin_2.mp3",
+  "input": {
+   "text": "single gold coin clink into a coin purse, bright, short",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_coin_3",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/coin_3.mp3",
+  "input": {
+   "text": "single gold coin clink into a coin purse, bright, short",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_horn_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/horn_1.mp3",
+  "input": {
+   "text": "medieval war horn call, one long brassy blast echoing across a mountain valley",
+   "duration_seconds": 2.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_meteor_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/meteor_1.mp3",
+  "input": {
+   "text": "fiery ember meteor whooshing down and bursting on the ground, fire impact, short",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_meteor_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/meteor_2.mp3",
+  "input": {
+   "text": "fiery ember meteor whooshing down and bursting on the ground, fire impact, short",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_spell_ember_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/spell_ember_1.mp3",
+  "input": {
+   "text": "magical fire spell being cast, rising whoosh of flames with a warm shimmering chime",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_spell_watch_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/spell_watch_1.mp3",
+  "input": {
+   "text": "two short hand bell rings and hurried marching boots arriving, call to arms",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_rally_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/rally_1.mp3",
+  "input": {
+   "text": "short military whistle and two quick boot stomps, soldiers acknowledging an order",
+   "duration_seconds": 0.7,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_leak_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/leak_1.mp3",
+  "input": {
+   "text": "a flame guttering and hissing as water douses it, sad low descending tone, short",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_select_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/select_1.mp3",
+  "input": {
+   "text": "soft wooden button click, small tactile tock",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_click_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/click_1.mp3",
+  "input": {
+   "text": "wooden game piece placed on a wooden board, soft tock",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_deny_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/deny_1.mp3",
+  "input": {
+   "text": "dull wooden double knock, negative error sound, short",
+   "duration_seconds": 0.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_star_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/star_1.mp3",
+  "input": {
+   "text": "bright magical chime ding with sparkle, reward star earned, short",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_victory_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/victory_1.mp3",
+  "input": {
+   "text": "triumphant orchestral fanfare, brass and timpani, classic animated film victory sting",
+   "duration_seconds": 4.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_defeat_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/defeat_1.mp3",
+  "input": {
+   "text": "sad orchestral sting, low strings and a single mournful horn fading out, the light goes out",
+   "duration_seconds": 4.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_brazier_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/brazier_1.mp3",
+  "input": {
+   "text": "an iron fire brazier catching alight, quick soft whoosh of flames and a warm crackle, short",
+   "duration_seconds": 1.3,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bale_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bale_1.mp3",
+  "input": {
+   "text": "a huge round hay bale rolling fast down a dirt road, deep bumping rumble with rustling straw, cartoon film sound effect",
+   "duration_seconds": 2.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_signpost_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/signpost_1.mp3",
+  "input": {
+   "text": "an old wooden signpost arm creaking round on its post, then a small iron lantern clinks on its hook",
+   "duration_seconds": 1.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_ice_wall_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/ice_wall_1.mp3",
+  "input": {
+   "text": "ice freezing fast and cracking upward into a wall, crisp crystalline crackle with a frosty glassy chime at the end",
+   "duration_seconds": 1.5,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_ice_break_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/ice_break_1.mp3",
+  "input": {
+   "text": "a wall of ice shattering, a glassy crash and a scatter of tinkling shards",
+   "duration_seconds": 1.4,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_ferry_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/ferry_1.mp3",
+  "input": {
+   "text": "a wooden raft pushing off across calm harbour water, rope creak, one small ship's bell ding and water lapping",
+   "duration_seconds": 1.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_sun_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/sun_1.mp3",
+  "input": {
+   "text": "sunlight breaking through, a warm shimmering harp glissando rising into a soft bright gong, magical, short",
+   "duration_seconds": 1.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_vent_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/vent_1.mp3",
+  "input": {
+   "text": "a furnace vent erupting, a roaring jet of fire blasting upward out of an iron grate, short",
+   "duration_seconds": 2.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_vent_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/vent_2.mp3",
+  "input": {
+   "text": "a furnace vent erupting, a roaring jet of fire blasting upward out of an iron grate, short",
+   "duration_seconds": 2.0,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_vent_warn_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/vent_warn_1.mp3",
+  "input": {
+   "text": "steam hissing out of an iron floor grate, a short rising hiss over a faint low rumble",
+   "duration_seconds": 1.3,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_bellows_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/bellows_1.mp3",
+  "input": {
+   "text": "a giant blacksmith's bellows pumped once, a deep leathery whoosh of air and a furnace roaring up",
+   "duration_seconds": 1.6,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_lens_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/lens_1.mp3",
+  "input": {
+   "text": "a beam of concentrated starlight switching on, crystalline rising hum with a bright glassy ping",
+   "duration_seconds": 1.8,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_enrage_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/enrage_1.mp3",
+  "input": {
+   "text": "a big cartoon goblin brute losing his temper, a short furious snort and bellow, comic",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_enrage_2",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/enrage_2.mp3",
+  "input": {
+   "text": "a big cartoon goblin brute losing his temper, a short furious snort and bellow, comic",
+   "duration_seconds": 0.9,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "sfx_summon_1",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/sfx/summon_1.mp3",
+  "input": {
+   "text": "a gruff cartoon monster chief barking one short order, answered by a quick cackle of little goblins",
+   "duration_seconds": 1.2,
+   "prompt_influence": 0.45
+  }
+ },
+ {
+  "name": "loop_wind",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/wind.mp3",
+  "input": {
+   "text": "cold mountain night wind blowing through a rocky pass, gentle steady gusts, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_fields",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/fields.mp3",
+  "input": {
+   "text": "golden evening farmland ambience, soft breeze through wheat, crickets and a few distant birds, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_swamp",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/swamp.mp3",
+  "input": {
+   "text": "night swamp ambience, frogs croaking, crickets, gentle water drips and bubbles, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_blizzard",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/blizzard.mp3",
+  "input": {
+   "text": "high mountain snow wind, steady icy gusts and soft whistling, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_fire",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/fire.mp3",
+  "input": {
+   "text": "iron brazier fire crackling steadily, warm close fire pops and flutter, no music",
+   "duration_seconds": 12,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_harbour",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/harbour.mp3",
+  "input": {
+   "text": "evening harbour ambience, gentle waves lapping on a stone quay, moored boats creaking, a few distant gulls, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_desert",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/desert.mp3",
+  "input": {
+   "text": "dry desert wind over sand dunes at dusk, soft hissing sand and an occasional low gust, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_forge",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/forge.mp3",
+  "input": {
+   "text": "deep underground foundry ambience, low furnace rumble, slow distant hammer blows on an anvil echoing, lava bubbling, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "loop_summit",
+  "endpoint": "elevenlabs/sound-effects/v3",
+  "out": "art-src/audio/loops/summit.mp3",
+  "input": {
+   "text": "calm high mountain night ambience, thin cold wind, faint glassy wind chimes now and then, no music",
+   "duration_seconds": 20,
+   "prompt_influence": 0.4,
+   "loop": true
+  }
+ },
+ {
+  "name": "music_menu",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/menu.mp3",
+  "input": {
+   "prompt": "Warm orchestral overture in the style of a 1990s hand-drawn animated fantasy film: gentle solo french horn theme over strings and harp, hopeful and a little wistful, celesta sparkles like lantern light, slow waltz feel, cinematic, instrumental",
+   "music_length_ms": 70000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_emberfall",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/emberfall.mp3",
+  "input": {
+   "prompt": "Adventurous orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: night on a mountain pass, steady marching pizzicato strings and snare, mischievous bassoon and clarinet for sneaking goblins, noble french horn theme for the defenders, medium tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_marigold",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/marigold.mp3",
+  "input": {
+   "prompt": "Bright pastoral orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: golden harvest evening, lively folk fiddle and flute over bouncing strings, playful tuba for bumbling goblins, heroic brass answers, medium fast tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_mosswater",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/mosswater.mp3",
+  "input": {
+   "prompt": "Sneaky swamp orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: bass clarinet and contrabassoon creeping melody, marimba and pizzicato, eerie celesta fireflies, building to determined strings and horns, medium tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_frostspire",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/frostspire.mp3",
+  "input": {
+   "prompt": "Grand wintry orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: sleigh bells and glockenspiel over urgent strings, bold brass fanfares, wordless choir pads, the final stand on a snowy summit, driving tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_saltwind",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/saltwind.mp3",
+  "input": {
+   "prompt": "Jaunty seafaring orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: a rolling sea-shanty tune on accordion, fiddle and tin whistle over bouncing cellos, comic bassoon and muted trombone for bumbling sea goblins, bold brass answers for the harbour defenders, sunset mood, medium tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_dunehold",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/dunehold.mp3",
+  "input": {
+   "prompt": "Sun-baked desert orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: a winding oboe and clarinet melody over hand drums, tambourine and plucked strings, sly pizzicato for creeping tomb goblins, broad noble horns and strings for the fort, caravan march feel, medium tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_kilnrock",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/kilnrock.mp3",
+  "input": {
+   "prompt": "Fiery foundry orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: anvil strikes and low drums driving a heavy rhythm, growling low brass and bass clarinet for the furnace goblins, urgent strings, heroic trumpet theme breaking through, hot and dangerous but adventurous, driving tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_starfall",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/starfall.mp3",
+  "input": {
+   "prompt": "Majestic night-sky finale orchestral underscore in the style of a 1990s hand-drawn animated fantasy film: twinkling celesta and harp over a wordless choir, a sweeping string theme, shadowy low woodwinds creeping underneath, building to a grand brass statement of the hero theme, the last stand under the stars, steady determined tempo, loopable, instrumental",
+   "music_length_ms": 90000,
+   "force_instrumental": true
+  }
+ },
+ {
+  "name": "music_boss",
+  "endpoint": "elevenlabs/music/v2.5",
+  "out": "art-src/audio/music/boss.mp3",
+  "input": {
+   "prompt": "Menacing villain march in the style of a 1990s hand-drawn animated fantasy film: heavy low brass and timpani stomps, snarling trombones, frantic strings, comic but dangerous, loopable, instrumental",
+   "music_length_ms": 60000,
+   "force_instrumental": true
+  }
+ }
+]
