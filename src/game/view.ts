@@ -28,6 +28,11 @@ const CANNON_ANGLES = [
 ];
 const FLY_ALT = 1.55;
 /** How high a flyer pinned by a harpoon skims along, metres. */
+/** Flags added to a figure's lift (see batch.ts): INK draws the ink line round it, CEL the edge light as well. */
+const INK = 2;
+const CEL = 3;
+/** The ink the cast was drawn in, for the line round its edge. */
+const INK_COL = [0.1, 0.055, 0.12] as const;
 const LOW_ALT = 0.32;
 /** The heron: how tall it is drawn, metres, how long its stab takes, and how high it bows its flight. */
 const HERON_H = 0.86;
@@ -281,6 +286,8 @@ export interface Selection {
 export class GameView {
   readonly sel: Selection = { hoverPad: -1, pad: -1, tower: null, ghost: null, rally: false, spell: null, pointerX: 0, pointerY: 0, spellOk: true };
   shake = 0;
+  /** The player has asked their system for less motion: no screen shake. */
+  private readonly calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private readonly ev = new Map<number, EnemyView>();
   private readonly sv = new Map<number, SoldierView>();
   private readonly tv = new Map<number, TowerView>();
@@ -391,14 +398,14 @@ export class GameView {
           const y = this.py(en.y);
           if (this.r.atlas.has(name)) {
             this.lightAt(x, y);
-            const tint = this.tintFor(Math.max(this.llv, 0.16), 0.45);
+            const tint = this.tintFor(Math.max(this.llv, 0.16), this.theme.cel.own);
             this.corpses.push({ an: this.r.atlas.get(name), x, y, t: 0, scale: this.heightScale(sprite, en.def.height), flip: v ? v.flip : false, alt: v ? v.alt : en.flying ? FLY_ALT : 0, r: tint[0], g: tint[1], b: tint[2] });
           } else this.spawnFx('puff', x, y, 0.7, y + 2);
           this.ev.delete(en.id);
           if (e.bounty > 0) this.hooks.coin(x, y - en.def.height * this.ppu * 0.5, e.bounty);
           this.hooks.sfx(en.def.boss ? 'boss_die' : VOICE[en.def.voice ?? 'goblin'], x);
           if (en.def.boss) {
-            this.shake = Math.max(this.shake, 1);
+            this.shake = Math.max(this.shake, 0.7);
             this.spawnFx('puff', x, y, 2.2, y + 2);
           }
           break;
@@ -416,7 +423,7 @@ export class GameView {
           const pounce = this.r.atlas.has(atk);
           const an = pounce ? this.r.atlas.get(atk) : this.r.atlas.get(sprite + (en.def.flying ? '.fly_side' : '.walk_side'));
           this.lightAt(x, gy);
-          const tint = this.tintFor(Math.max(this.llv, 0.35), 0.45);
+          const tint = this.tintFor(Math.max(this.llv, 0.35), this.theme.cel.own);
           // the big one only has to reach up; the rest have to jump for it. The big one gloats first.
           const reach = boss ? 0.34 : 1;
           const gloat = sprite + '.gloat';
@@ -431,7 +438,7 @@ export class GameView {
           });
           this.livesInFlight += e.lives;
           if (!en.flying) this.spawnFx('puff', x, gy, boss ? 1.7 : 0.6, gy + 2);
-          this.shake = Math.max(this.shake, boss ? 0.5 : 0.1);
+          if (boss) this.shake = Math.max(this.shake, 0.4);
           this.ev.delete(en.id);
           break;
         }
@@ -441,7 +448,6 @@ export class GameView {
           if (t.kind === 'archer') this.hooks.sfx('bow', tx);
           else if (t.kind === 'bombard') {
             this.hooks.sfx('cannon', tx);
-            this.shake = Math.max(this.shake, 0.12 + t.level * 0.05);
           } else if (t.kind === 'storm') this.hooks.sfx('zap', tx);
           else if (t.kind === 'harpoon' && e.shot) {
             this.hooks.sfx('bow', tx, 0.9);
@@ -540,7 +546,7 @@ export class GameView {
           this.scorch.push({ x, y, t: 0, s: s * 0.8 });
           if (this.scorch.length > 24) this.scorch.shift();
           this.flashes.push({ x, y: y - 40, radius: 560 * s, r: 1, g: 0.72, b: 0.36, power: 0.95, t: 0, dur: 0.38 });
-          this.shake = Math.max(this.shake, e.from === 'meteor' ? 0.3 : 0.22 + e.level * 0.08);
+          if (e.from === 'meteor') this.shake = Math.max(this.shake, 0.25);
           this.hooks.sfx(e.from === 'meteor' ? 'meteor' : 'boom', x);
           break;
         }
@@ -638,7 +644,7 @@ export class GameView {
           const y = this.py(en.y);
           if (e.pose === 'roar') {
             this.hooks.sfx('boss_roar', x);
-            this.shake = Math.max(this.shake, 0.45);
+            this.shake = Math.max(this.shake, 0.4);
             this.spawnFx('puff', x, y, 1.6, y + 2);
           } else if (e.pose === 'hurt') {
             this.shake = Math.max(this.shake, 0.3);
@@ -795,7 +801,7 @@ export class GameView {
     const fh = this.layout.flameH;
     this.livesInFlight = Math.max(0, this.livesInFlight - l.lives);
     this.gutter = 1;
-    this.shake = Math.max(this.shake, l.boss ? 1 : Math.min(0.8, 0.46 + 0.08 * l.lives));
+    this.shake = Math.max(this.shake, l.boss ? 0.7 : 0.5);
     const smoke = this.spawnFx('puff', L[0], L[1] + fh * 0.3, l.boss ? 1.5 : 0.85, 1e5 + 2);
     smoke.tint = 0.45;
     smoke.vy = -80;
@@ -1102,9 +1108,11 @@ export class GameView {
     this.flame += (target - this.flame) * Math.min(1, dt * 2.5);
     this.gutter = Math.max(0, this.gutter - dt * 1.4);
     this.shake = Math.max(0, this.shake - dt * 2.6);
-    const amp = (this.shake * this.shake * 16) / Math.max(0.2, this.r.cam.zoom);
-    this.r.shakeX = (Math.random() - 0.5) * amp;
-    this.r.shakeY = (Math.random() - 0.5) * amp;
+    // a jolt that rocks and settles rather than a buzz of fresh noise every frame; none if motion is turned down
+    const amp = this.calm ? 0 : (this.shake * this.shake * 8) / Math.max(0.2, this.r.cam.zoom);
+    const t = this.time;
+    this.r.shakeX = amp * (0.6 * Math.sin(t * 37) + 0.4 * Math.sin(t * 59 + 1.3));
+    this.r.shakeY = amp * (0.6 * Math.sin(t * 43 + 2.1) + 0.4 * Math.sin(t * 67 + 0.4));
     this.stepMotes(dt);
     const want = this.sel.tower || this.sel.pad >= 0 || this.sel.spell ? 1 : 0;
     this.ringA += (want - this.ringA) * Math.min(1, dt * 12);
@@ -1186,6 +1194,7 @@ export class GameView {
     const am = this.theme.ambient;
     const rimK = clamp(this.lift * 1.5, 0.14, 0.6);
     B.setRim(-this.theme.shadowDir[0], this.theme.shadowDir[1], 1.7 * r.dpr, rimK, lerp(am[0], 1, 0.55), lerp(am[1], 1, 0.55), lerp(am[2], 1, 0.55));
+    B.setInk(INK_COL[0], INK_COL[1], INK_COL[2], this.theme.cel.ink, 1.3 * r.dpr);
     r.beginLights();
     this.lights.length = 0;
     const addLight = (x: number, y: number, radius: number, cr: number, cg: number, cb: number, power: number): void => {
@@ -1259,7 +1268,7 @@ export class GameView {
     // --- the fallen play out their exits
     for (const c of this.corpses) {
       const fr = drawingAt(HOLDS.death, c.an.n, DEATH_TIME, c.t);
-      B.put(c.an, fr, c.x, c.y - c.alt * ppu, c.y + 0.5, c.scale, c.flip, c.r, c.g, c.b, 1, 0, 0, 0, 1, 1, 1 + this.lift);
+      B.put(c.an, fr, c.x, c.y - c.alt * ppu, c.y + 0.5, c.scale, c.flip, c.r, c.g, c.b, 1, 0, 0, 0, 1, 1, CEL + this.lift);
     }
 
     // --- shots
@@ -1356,7 +1365,7 @@ export class GameView {
       if (l.wait > 0 && l.pre) {
         const fr = drawingAt(HOLDS.gloat, l.pre.n, GLOAT_TIME, GLOAT_TIME - l.wait);
         r.shadows.putShadow(l.pre, fr, l.x0, l.y0, l.scale, l.flip, this.lx, this.ly, 0.95);
-        B.put(l.pre, fr, l.x0, l.y0, l.y0 + 0.5, l.scale, l.flip, l.r, l.g, l.b, 1, 0, 0, 0, 1, 1, 1 + this.lift);
+        B.put(l.pre, fr, l.x0, l.y0, l.y0 + 0.5, l.scale, l.flip, l.r, l.g, l.b, 1, 0, 0, 0, 1, 1, CEL + this.lift);
         continue;
       }
       const u = Math.min(1, l.t / l.dur);
@@ -1364,7 +1373,7 @@ export class GameView {
       const y = lerp(l.y0, l.y1, u) - l.arc * 4 * u * (1 - u);
       // stretched along the jump, the way a cel is drawn at speed
       const st = 1 + 0.1 * Math.sin(u * Math.PI);
-      B.put(l.an, l.fr, x, y, 9e4, l.scale * (l.boss ? 1 : lerp(1, 0.86, u)), l.flip, l.r, l.g, l.b, 1, 0, 0, 0, 1, st, 1 + this.lift);
+      B.put(l.an, l.fr, x, y, 9e4, l.scale * (l.boss ? 1 : lerp(1, 0.86, u)), l.flip, l.r, l.g, l.b, 1, 0, 0, 0, 1, st, CEL + this.lift);
     }
     for (const p of this.sparks) {
       const u = p.t / p.life;
@@ -1453,7 +1462,7 @@ export class GameView {
   private mechEvent(what: MechEvent, x: number, y: number): void {
     const ppu = this.ppu;
     const bump = (v: number): void => {
-      this.shake = Math.max(this.shake, v);
+      this.shake = Math.max(this.shake, v * 0.7);
     };
     switch (what) {
       case 'light':
@@ -1882,7 +1891,7 @@ export class GameView {
     if (!an) return;
     this.lightAt(b.x, b.y);
     const tint = this.tintFor(Math.max(this.llv, 0.25), 0.35);
-    B.put(an, fr, b.x, b.y - b.alt, key, sc, b.flip, tint[0], tint[1], tint[2], 1, 0, 0, 0, 1, 1, 1 + this.lift);
+    B.put(an, fr, b.x, b.y - b.alt, key, sc, b.flip, tint[0], tint[1], tint[2], 1, 0, 0, 0, 1, 1, CEL + this.lift);
   }
 
   /** A sun mirror's ray: a thin warm line that runs hotter the longer it holds one foe. */
@@ -2134,7 +2143,7 @@ export class GameView {
     const alpha = sat((e.d + 0.6) / 1.5) * (e.split ? sat(e.age * 4) : 1);
     if (alpha <= 0.01) return;
     this.lightAt(x, y);
-    const tint = this.tintFor(Math.max(this.llv, 0.16), 0.45);
+    const tint = this.tintFor(Math.max(this.llv, 0.16), this.theme.cel.own);
     let tr = tint[0];
     let tg = tint[1];
     let tb = tint[2];
@@ -2202,8 +2211,7 @@ export class GameView {
       fr = e.def.hop && sprite === e.def.sprite ? Math.floor(hopPhase(e) * an.n) % an.n : Math.floor(v.cyc * an.n) % an.n;
       if (dir !== 0) flip = false;
       if (e.def.boss && (fr === 0 || fr === 4) && fr !== v.lastStep) {
-        // every footfall of the big one is felt
-        this.shake = Math.max(this.shake, 0.3);
+        // every footfall of the big one is heard, and kicks up dust
         this.hooks.sfx('boss_step', x);
         this.spawnFx('puff', x + (fr === 0 ? 50 : -50), y, 0.5, y - 1);
       }
@@ -2218,7 +2226,7 @@ export class GameView {
       r.shadows.rect(r.atlas.dot, x - rw, y - rw * 0.32, rw * 2, rw * 0.64, 0, 1, 1, 1, 0.8 * alpha);
     }
     // the big ones are hit by everything at once, so their flash is kept to a warm blink
-    B.put(an, fr, x, y - alt, key, scale, flip, tr, tg, tb, alpha, v.flash * (e.def.boss ? 0.4 : 0.6), 0, 0, 1, 1, 1 + this.lift);
+    B.put(an, fr, x, y - alt, key, scale, flip, tr, tg, tb, alpha, v.flash * (e.def.boss ? 0.4 : 0.6), 0, 0, 1, 1, CEL + this.lift);
     if (e.hp < e.maxHp && alpha > 0.5) {
       const bw = e.def.boss ? 170 : clamp(e.def.radius * ppu * 1.5, 40, 96);
       this.healthBar(x, y - alt - e.def.height * ppu, bw, sat(e.hp / e.maxHp), !!e.def.boss);
@@ -2290,7 +2298,7 @@ export class GameView {
     const alpha = sat(s.age * 4) * life;
     r.shadows.putShadow(an, fr, x, y, scale, flip, this.lx, this.ly, alpha * 0.95);
     r.shadows.rect(r.atlas.dot, x - 50, y - 17, 100, 34, 0, 1, 1, 1, 0.8 * alpha);
-    B.put(an, fr, x, y, y + s.id * 1e-4, scale, flip, tint[0], tint[1], tint[2], alpha, v.flash * 0.55, 0, 0, 1, sy, this.lift * 0.5, lean);
+    B.put(an, fr, x, y, y + s.id * 1e-4, scale, flip, tint[0], tint[1], tint[2], alpha, v.flash * 0.55, 0, 0, 1, sy, INK + this.lift * 0.5, lean);
     if (s.hp < s.maxHp) this.healthBar(x, y - def.height * ppu, 54, sat(s.hp / s.maxHp), false);
   }
 

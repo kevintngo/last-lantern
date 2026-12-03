@@ -58,7 +58,18 @@ uniform vec4 uSpot;
 uniform vec3 uSpotCol;
 uniform vec3 uBackdrop;
 uniform float uTime;
+uniform vec3 uBgWb;
+uniform vec3 uBgLo;
+uniform vec3 uBgHi;
+uniform float uBgSat;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// the painting's own grade: white balance, more of it toward the darkest and the brightest parts, then saturation
+vec3 paint(vec3 c) {
+  float l = dot(c, vec3(0.3, 0.55, 0.15));
+  c *= uBgWb * mix(vec3(1.0), uBgHi, smoothstep(0.3, 0.9, l)) * mix(uBgLo, vec3(1.0), smoothstep(0.05, 0.4, l));
+  float l2 = dot(c, vec3(0.3, 0.55, 0.15));
+  return max(mix(vec3(l2), c, uBgSat), 0.0);
+}
 float ring(vec2 p, vec4 r) {
   if (r.w <= 0.0) return 0.0;
   vec2 d = (p - r.xy) * vec2(1.0, 2.0);
@@ -83,15 +94,15 @@ void main() {
     // around a cel setup. Nothing sharp is carried across the edge, so nothing streaks.
     vec2 m = 1.0 - abs(1.0 - mod(uv, 2.0));
     float k = smoothstep(0.0, 1.0, clamp(outside * 9.0, 0.0, 1.0));
-    vec3 soft = textureLod(uMap, m, 6.0).rgb;
-    vec3 far = mix(textureLod(uMap, m, 7.5).rgb, uBackdrop, 0.6) * 0.5;
+    vec3 soft = paint(textureLod(uMap, m, 6.0).rgb);
+    vec3 far = mix(paint(textureLod(uMap, m, 7.5).rgb), uBackdrop, 0.6) * 0.5;
     col = mix(soft * 0.86, far, k);
   } else {
-    col = texture(uMap, uv).rgb;
+    col = paint(texture(uMap, uv).rgb);
     // the last sliver of the painting goes out of focus too, so the edge is a soft one
     float edge = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y) * (uMapSize.y / uMapSize.x));
     float e = 1.0 - smoothstep(0.0, 0.011, edge);
-    if (e > 0.0) col = mix(col, textureLod(uMap, uv, 6.0).rgb * 0.86, e * e);
+    if (e > 0.0) col = mix(col, paint(textureLod(uMap, uv, 6.0).rgb) * 0.86, e * e);
   }
   float sh = texture(uShadow, vUv).r;
   col = mix(col, uShadowCol + col * 0.3, sh * uShadowA);
@@ -157,7 +168,9 @@ uniform float uFrame;
 uniform float uFilm;
 uniform float uFade;
 uniform vec3 uLift;
+uniform vec3 uGain;
 uniform float uSat;
+uniform float uSoft;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 // film grain: integer-hashed value noise, smoothly interpolated and laid at an angle to the pixel grid,
 // so it has no rows or columns of its own (a per-pixel hash on a square lattice reads as scan lines)
@@ -172,26 +185,23 @@ float vnoise(vec2 p, uint f) {
 void main() {
   vec2 uv = vUv;
   float f = uFrame;
-  // gate weave: the whole picture drifts by a fraction of a pixel from frame to frame
-  vec2 weave = (vec2(hash(vec2(f, 1.7)), hash(vec2(f, 9.2))) - 0.5) * 1.1 / uRes;
-  uv += weave * uFilm;
   vec3 c = texture(uScene, uv).rgb;
   if (uFilm > 0.0) {
-    // lens + print softness
+    // lens + print softness, light enough that the ink lines of the cels stay crisp
     vec2 px = 1.0 / uRes;
     vec3 soft = (texture(uScene, uv + px * vec2(0.9, 0.9)).rgb + texture(uScene, uv + px * vec2(-0.9, 0.9)).rgb
                + texture(uScene, uv + px * vec2(0.9, -0.9)).rgb + texture(uScene, uv + px * vec2(-0.9, -0.9)).rgb) * 0.25;
-    c = mix(c, soft, 0.42 * uFilm);
+    c = mix(c, soft, uSoft * uFilm);
     // halation: bright fire bleeds a little warm light into the emulsion around it
     vec3 bloom = texture(uBloom, uv).rgb;
     c += bloom * vec3(1.0, 0.62, 0.38) * 0.2 * uFilm;
-    // print response: gentle shoulder, slightly lifted warm blacks, a little extra colour
+    // print response: gentle shoulder, slightly lifted blacks, a little extra colour
     float l = dot(c, vec3(0.3, 0.55, 0.15));
     c = mix(vec3(l), c, mix(1.0, 1.07, uFilm) * uSat);
     c = c * (1.0 + 0.06 * uFilm) / (1.0 + 0.06 * uFilm * c);
-    c = c * (1.0 - 0.022 * uFilm) + vec3(0.026, 0.02, 0.016) * uFilm + uLift;
-    // exposure breathing
-    c *= 1.0 + (hash(vec2(f, 3.3)) - 0.5) * 0.014 * uFilm;
+    c = (c * (1.0 - 0.022 * uFilm) + vec3(0.021, 0.02, 0.02) * uFilm) * uGain + uLift;
+    // exposure breathing, barely
+    c *= 1.0 + (hash(vec2(f, 3.3)) - 0.5) * 0.006 * uFilm;
     // grain: two sizes of soft clump, strongest in the mid-tones
     uint fi = uint(f);
     vec2 gp = gl_FragCoord.xy;
@@ -210,7 +220,7 @@ void main() {
     c *= 1.0 - dot(q, q) * 0.42 * uFilm;
   } else {
     float l = dot(c, vec3(0.3, 0.55, 0.15));
-    c = mix(vec3(l), c, uSat) + uLift;
+    c = mix(vec3(l), c, uSat) * uGain + uLift;
   }
   o = vec4(c * uFade, 1.0);
 }`;
@@ -250,6 +260,8 @@ export class Renderer {
   shakeX = 0;
   shakeY = 0;
   film = 1;
+  /** How much the film pass softens the frame (0 none). */
+  soft = 0.2;
   fade = 1;
   readonly tier: Tier;
   readonly mapTier: Tier;
@@ -310,6 +322,7 @@ export class Renderer {
       uShadowCol: { value: new THREE.Vector3(0.1, 0.08, 0.2) }, uShadowA: { value: 0.45 }, uLightGain: { value: 1 },
       uRing: { value: new THREE.Vector4() }, uRing2: { value: new THREE.Vector4() }, uGlow: { value: new THREE.Vector4() }, uDim: { value: new THREE.Vector4() }, uSpot: { value: new THREE.Vector4() }, uSpotCol: { value: new THREE.Vector3(1, 1, 1) },
       uBackdrop: { value: new THREE.Vector3() }, uTime: { value: 0 },
+      uBgWb: { value: new THREE.Vector3(1, 1, 1) }, uBgLo: { value: new THREE.Vector3(1, 1, 1) }, uBgHi: { value: new THREE.Vector3(1, 1, 1) }, uBgSat: { value: 1 },
     });
     this.mapMesh.renderOrder = 0;
     this.world.mesh.renderOrder = 1;
@@ -321,6 +334,7 @@ export class Renderer {
     this.filmMesh = fsMesh(FILM_FRAG, {
       uScene: { value: this.sceneRT.texture }, uBloom: { value: this.bloomA.texture }, uRes: { value: new THREE.Vector2() },
       uFrame: { value: 0 }, uFilm: { value: 1 }, uFade: { value: 1 }, uLift: { value: new THREE.Vector3() }, uSat: { value: 1 },
+      uGain: { value: new THREE.Vector3(1, 1, 1) }, uSoft: { value: 0.2 },
     });
     this.sFilm.add(this.filmMesh);
   }
@@ -367,8 +381,19 @@ export class Renderer {
     u.uShadowA.value = theme.shadowAlpha;
     u.uLightGain.value = theme.lightGain;
     (u.uBackdrop.value as THREE.Vector3).fromArray(theme.backdrop);
+    this.applyGrade(theme);
+  }
+
+  /** Take up a land's grade: the painting's own, and the whole frame's. Cheap, so it can follow a slider. */
+  applyGrade(theme: LevelTheme): void {
+    const u = (this.mapMesh.material as THREE.RawShaderMaterial).uniforms;
+    (u.uBgWb.value as THREE.Vector3).fromArray(theme.bg.wb);
+    (u.uBgLo.value as THREE.Vector3).fromArray(theme.bg.lo);
+    (u.uBgHi.value as THREE.Vector3).fromArray(theme.bg.hi);
+    u.uBgSat.value = theme.bg.sat;
     const fu = (this.filmMesh.material as THREE.RawShaderMaterial).uniforms;
     (fu.uLift.value as THREE.Vector3).fromArray(theme.grade.lift);
+    (fu.uGain.value as THREE.Vector3).fromArray(theme.grade.gain);
     fu.uSat.value = theme.grade.sat;
   }
 
@@ -473,6 +498,7 @@ export class Renderer {
     (fu.uRes.value as THREE.Vector2).set(this.sceneRT.width, this.sceneRT.height);
     fu.uFrame.value = Math.floor(time * 24) % 4096;
     fu.uFilm.value = this.film;
+    fu.uSoft.value = this.soft;
     fu.uFade.value = this.fade;
     gl.setRenderTarget(null);
     gl.render(this.sFilm, this.dummy);

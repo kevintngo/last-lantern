@@ -104,6 +104,7 @@ export class App {
         ce(...a);
       };
       void import('./debug/fit');
+      void import('./debug/grade');
       Object.assign(window as unknown as Record<string, unknown>, {
         ll: this,
         llErrors: errors,

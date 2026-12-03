@@ -30,14 +30,21 @@ const FRAG = (n: number) => /* glsl */ `precision highp float;
 uniform sampler2D uTex[${n}];
 uniform vec4 uRim;
 uniform vec3 uRimCol;
+uniform vec4 uInk;
+uniform float uInkW;
 in vec2 vUv;
 in vec4 vTint;
 in vec4 vFx;
 out vec4 o;
 ${sampler(n)}
 void main() {
+  // one screen pixel across and down, in the drawing's own coordinates (taken here, where every pixel runs)
+  vec2 ddx = dFdx(vUv);
+  vec2 ddy = dFdy(vUv);
   vec4 t = pick(vFx.z, vUv);
   vec3 c = t.rgb;
+  // vFx.w: the lift in its fraction; its whole part holds flags, 1 = edge light, 2 = ink line
+  float flags = floor(vFx.w);
   float lift = fract(vFx.w);
   if (lift > 0.0) {
     // lift: open up the dark paints and keep their colour, so a figure still reads against a night background
@@ -48,12 +55,21 @@ void main() {
     c = mix(vec3(l), u, 1.0 + 0.3 * lift) * ta;
   }
   vec3 rgb = c * vTint.rgb;
-  if (vFx.w >= 1.0) {
+  if (mod(flags, 2.0) >= 1.0) {
     // edge light: a thin line of moonlight (or sun) along the side of the figure that faces it,
     // painted the way a tone matte was on a cel
-    vec2 off = (dFdx(vUv) * uRim.x + dFdy(vUv) * uRim.y) * uRim.z;
+    vec2 off = (ddx * uRim.x + ddy * uRim.y) * uRim.z;
     float open = 1.0 - pick(vFx.z, vUv + off).a;
     rgb += uRimCol * (t.a * open * uRim.w);
+  }
+  if (flags >= 2.0 && uInk.w > 0.0) {
+    // ink line: the drawing's own outline is thinned away when it is shrunk to play size, so the edge of the
+    // figure is inked again, the same width on screen at any zoom. It is how a cel stands off a painted background.
+    vec2 ox = ddx * uInkW;
+    vec2 oy = ddy * uInkW;
+    float inner = min(min(pick(vFx.z, vUv + ox).a, pick(vFx.z, vUv - ox).a), min(pick(vFx.z, vUv + oy).a, pick(vFx.z, vUv - oy).a));
+    float edge = clamp(t.a - inner, 0.0, 1.0);
+    rgb = mix(rgb, uInk.rgb * t.a, edge * uInk.w);
   }
   // hit flash: a warm overexposed cel, as if the frame was shot with the light too close
   rgb = mix(rgb, vec3(1.0, 0.93, 0.78) * t.a, vFx.x);
@@ -117,6 +133,7 @@ export class SpriteBatch {
       uniforms: {
         uTex: { value: textures }, uCam: { value: new THREE.Vector2() }, uScale: { value: new THREE.Vector2(1, 1) },
         uRim: { value: new THREE.Vector4(0.7, 0.7, 2, 0) }, uRimCol: { value: new THREE.Vector3(1, 1, 1) },
+        uInk: { value: new THREE.Vector4(0.1, 0.06, 0.12, 0) }, uInkW: { value: 1.5 },
       },
       transparent: true,
       depthTest: false,
@@ -142,6 +159,12 @@ export class SpriteBatch {
     const m = Math.hypot(dx, dy) || 1;
     (this.material.uniforms.uRim.value as THREE.Vector4).set(dx / m, dy / m, width, strength);
     (this.material.uniforms.uRimCol.value as THREE.Vector3).set(r, g, b);
+  }
+
+  /** Ink line for figures drawn with the ink flag (`lift` + 2): colour, strength (0..1) and width in buffer pixels. */
+  setInk(r: number, g: number, b: number, strength: number, width: number): void {
+    (this.material.uniforms.uInk.value as THREE.Vector4).set(r, g, b, strength);
+    this.material.uniforms.uInkW.value = width;
   }
 
   /** Raw quad: four corners (top-left, top-right, bottom-left, bottom-right) in map pixels. */

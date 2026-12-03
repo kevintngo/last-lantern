@@ -188,8 +188,20 @@ export interface LevelTheme {
   shadowLen: number;
   shadowColor: [number, number, number];
   shadowAlpha: number;
-  /** Final colour grade. */
+  /** Final colour grade, over the whole frame. */
   grade: { lift: [number, number, number]; gain: [number, number, number]; sat: number };
+  /**
+   * The painting alone, before anything is drawn on it, so the cast stands off it the way cels stand off a painted
+   * background. `wb` multiplies every colour; `lo` and `hi` multiply in on top toward the darkest and the brightest
+   * parts (to take a yellow wash out of shadows, skies and pale stone and leave the middle tones be); `sat` is its
+   * saturation.
+   */
+  bg: { wb: [number, number, number]; lo: [number, number, number]; hi: [number, number, number]; sat: number };
+  /**
+   * The cast against the painting: `own` is how much of its own paint a figure keeps away from fire (the rest takes
+   * the ambient colour), `ink` how dark the line drawn round its edge is (0 none, 1 the ink colour itself).
+   */
+  cel: { own: number; ink: number };
   backdrop: [number, number, number];
   /** Drifting bits in the air: embers, leaves, fireflies or snow. */
   weather: 'embers' | 'leaves' | 'fireflies' | 'snow' | 'petals' | 'sand' | 'stars';
